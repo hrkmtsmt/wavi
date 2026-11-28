@@ -340,7 +340,7 @@ a:hover {
   align-items: center;
   gap: 0.44cqw;
   padding: 0 0.89cqw;
-  border-radius: 0.44cqw;
+  border-radius: 0.67cqw;
   border: 0.12cqw dashed rgba(47, 111, 224, 0.65);
   background: rgba(255, 255, 255, 0.6);
   white-space: nowrap;
@@ -408,7 +408,7 @@ a:hover {
   display: flex;
   align-items: center;
   padding: 0 0.89cqw;
-  border-radius: 0.44cqw;
+  border-radius: 0.67cqw;
   background: linear-gradient(180deg, #3a3a3e, #08080a);
   color: #ffffff;
   font-weight: 700;
