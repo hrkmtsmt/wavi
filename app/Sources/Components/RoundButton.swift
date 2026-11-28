@@ -20,8 +20,8 @@ struct RoundButton: View {
             content
                 .foregroundStyle(isSelected ? Palette.onInk : Palette.ink)
                 .frame(width: Space.s40, height: Space.s40)
-                .contentShape(RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
-                .glassSurface(isSelected ? .ink : level, shape: .control, interactive: true)
+                .contentShape(RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
+                .glassSurface(isSelected ? .ink : level, shape: .squareButton, interactive: true)
         }
         .buttonStyle(.plain)
         .clickable()

@@ -23,7 +23,7 @@ nonisolated enum Radius {
     static let r4: CGFloat = 4
     /// Controls: buttons, tabs, chips and the items of a switch.
     static let r8: CGFloat = 8
-    /// Bars and tracks that hold controls.
+    /// Bars and tracks that hold controls, and the 40pt square buttons beside them.
     static let r16: CGFloat = 16
     /// Panels and overlays.
     static let r24: CGFloat = 24

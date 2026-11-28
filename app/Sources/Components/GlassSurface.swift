@@ -2,8 +2,10 @@ import SwiftUI
 
 /// Shape of a glass surface.
 enum GlassShape {
-    /// A control: button, tab, chip (`radius-8`).
+    /// A 32pt control: button, tab, chip (`radius-8`).
     case control
+    /// A 40pt square button, the same height as the bars beside it (`radius-16`).
+    case squareButton
     /// A bar or track that holds controls (`radius-16`).
     case container
     /// A panel (`radius-24`).
@@ -16,7 +18,7 @@ enum GlassShape {
     var radius: CGFloat {
         switch self {
         case .control: Radius.r8
-        case .container: Radius.r16
+        case .squareButton, .container: Radius.r16
         case .panel: Radius.r24
         }
     }
