@@ -21,6 +21,7 @@ struct StatusBar: View {
                 }
                 PillButton(
                     title: store.isCopied ? strings.copied : strings.copy,
+                    shape: .nested,
                     systemImage: store.isCopied ? "checkmark" : "doc.on.doc",
                     isDone: store.isCopied,
                     reservedTitles: [strings.copy, strings.copied]

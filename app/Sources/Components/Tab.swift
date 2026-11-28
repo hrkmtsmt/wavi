@@ -52,9 +52,9 @@ struct Tab: View {
         }
         .padding(.horizontal, Space.s16)
         .frame(height: Space.s32)
-        .glassSurface(.bar, shape: .control)
+        .glassSurface(.bar, shape: .nested)
         .overlay {
-            RoundedRectangle(cornerRadius: Radius.r8, style: .continuous)
+            RoundedRectangle(cornerRadius: Radius.r12, style: .continuous)
                 .strokeBorder(Palette.stateDrop.opacity(0.65), style: StrokeStyle(lineWidth: Space.s2, dash: [Space.s4, Space.s4]))
         }
     }

@@ -3,6 +3,8 @@ import SwiftUI
 /// A 32pt ink-glass button: the main "something happens" action on screen. States: normal, done (green content), disabled (35% opacity via `.disabled`).
 struct PillButton: View {
     let title: String
+    /// `.nested` inside a bar, `.control` on its own.
+    var shape: GlassShape = .control
     var systemImage: String?
     var isDone = false
     /// Every title the button switches between (for example "Copy" and "Done"). The button is as wide as the widest one, with its content centered, so it keeps one size and the spare room splits evenly on both sides instead of the bar around it moving.
@@ -22,8 +24,8 @@ struct PillButton: View {
             .foregroundStyle(isDone ? Palette.stateCopied : Palette.onInk)
             .padding(.horizontal, Space.s16)
             .frame(height: Space.s32)
-            .contentShape(RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
-            .glassSurface(.ink, shape: .control, interactive: isEnabled)
+            .contentShape(shape.shape)
+            .glassSurface(.ink, shape: shape, interactive: isEnabled)
             .opacity(isEnabled ? 1 : 0.35)
         }
         .buttonStyle(.plain)

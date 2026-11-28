@@ -62,7 +62,7 @@ struct PillGroupItem: View {
                 .padding(.horizontal, Space.s16)
                 .frame(height: Space.s32)
                 .raised(isSelected)
-                .contentShape(RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Radius.r12, style: .continuous))
         }
         .buttonStyle(.plain)
         .clickable()
@@ -86,7 +86,7 @@ extension View {
 /// The white "raised" background behind the selected item of a PillGroup.
 private struct RaisedBackground: View {
     var body: some View {
-        RoundedRectangle(cornerRadius: Radius.r8, style: .continuous)
+        RoundedRectangle(cornerRadius: Radius.r12, style: .continuous)
             .fill(Palette.paper)
             .shadow(color: RaisedShadow.color, radius: RaisedShadow.radius, y: RaisedShadow.y)
     }
