@@ -4,7 +4,7 @@ import SwiftUI
 enum GlassShape {
     /// A 32pt control: button, tab, chip (`radius-8`).
     case control
-    /// A 32pt control inside a bar or track (`radius-12`), concentric with the bar's corners.
+    /// A 32pt control inside a bar or track, concentric with the bar's corners, and chips (`radius-12`).
     case nested
     /// A 40pt square button, the same height as the bars beside it (`radius-16`).
     case squareButton
