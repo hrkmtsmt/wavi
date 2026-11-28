@@ -349,7 +349,7 @@ a:hover {
 .glass-round {
   width: 2.22cqw;
   height: 2.22cqw;
-  border-radius: 0.44cqw;
+  border-radius: 0.89cqw;
   background: rgba(255, 255, 255, 0.38);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 0.45cqw 0.9cqw -0.45cqw rgba(10, 14, 30, 0.22);
   display: flex;
@@ -418,7 +418,7 @@ a:hover {
 .status-round {
   width: 2.22cqw;
   height: 2.22cqw;
-  border-radius: 0.44cqw;
+  border-radius: 0.89cqw;
   background: rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 0.9cqw 1.8cqw -0.9cqw rgba(10, 14, 30, 0.4);
   display: flex;
