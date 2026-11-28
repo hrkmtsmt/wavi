@@ -74,7 +74,7 @@ a:hover {
   gap: 8px;
 }
 
-/* The 32px round buttons in the header: the GitHub link, the language link and the light/dark toggle. */
+/* The 32px square buttons in the header: the GitHub link, the language link and the light/dark toggle. */
 .icon-button {
   width: 32px;
   height: 32px;
@@ -82,7 +82,7 @@ a:hover {
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 8px;
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
@@ -143,7 +143,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   padding: 0 24px;
-  border-radius: 9999px;
+  border-radius: 8px;
   background: var(--button-background);
   color: var(--button-text);
   font-family: var(--mono);
@@ -328,7 +328,7 @@ a:hover {
 .glass-track {
   display: flex;
   padding: 0.22cqw;
-  border-radius: 9999px;
+  border-radius: 0.89cqw;
   background: rgba(255, 255, 255, 0.38);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 0.45cqw 0.9cqw -0.45cqw rgba(10, 14, 30, 0.22);
 }
@@ -340,7 +340,7 @@ a:hover {
   align-items: center;
   gap: 0.44cqw;
   padding: 0 0.89cqw;
-  border-radius: 9999px;
+  border-radius: 0.44cqw;
   border: 0.12cqw dashed rgba(47, 111, 224, 0.65);
   background: rgba(255, 255, 255, 0.6);
   white-space: nowrap;
@@ -349,7 +349,7 @@ a:hover {
 .glass-round {
   width: 2.22cqw;
   height: 2.22cqw;
-  border-radius: 9999px;
+  border-radius: 0.44cqw;
   background: rgba(255, 255, 255, 0.38);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 0.45cqw 0.9cqw -0.45cqw rgba(10, 14, 30, 0.22);
   display: flex;
@@ -385,30 +385,30 @@ a:hover {
   white-space: nowrap;
 }
 
-.status-pill {
+.status-bar {
   display: flex;
   align-items: center;
   gap: 0.89cqw;
   padding: 0.22cqw 0.22cqw 0.22cqw 0.89cqw;
-  border-radius: 9999px;
+  border-radius: 0.89cqw;
   background: rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 0.9cqw 1.8cqw -0.9cqw rgba(10, 14, 30, 0.4);
 }
 
-.status-pill .muted {
+.status-bar .muted {
   color: var(--ink-muted);
 }
 
-.status-pill .size {
+.status-bar .size {
   font-size: 1.1cqw;
 }
 
-.status-pill .copy {
+.status-bar .copy {
   height: 1.78cqw;
   display: flex;
   align-items: center;
   padding: 0 0.89cqw;
-  border-radius: 9999px;
+  border-radius: 0.44cqw;
   background: linear-gradient(180deg, #3a3a3e, #08080a);
   color: #ffffff;
   font-weight: 700;
@@ -418,7 +418,7 @@ a:hover {
 .status-round {
   width: 2.22cqw;
   height: 2.22cqw;
-  border-radius: 9999px;
+  border-radius: 0.44cqw;
   background: rgba(255, 255, 255, 0.6);
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 0.9cqw 1.8cqw -0.9cqw rgba(10, 14, 30, 0.4);
   display: flex;
@@ -480,7 +480,7 @@ a:hover {
   align-items: center;
   gap: 8px 16px;
   padding: 16px 24px;
-  border-radius: 9999px;
+  border-radius: 16px;
   background: var(--paper);
   box-shadow: inset 0 1px 0 var(--keys-rim), 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px -16px rgba(20, 22, 28, 0.3);
   font-family: var(--mono);
