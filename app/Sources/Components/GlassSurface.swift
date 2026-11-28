@@ -2,9 +2,7 @@ import SwiftUI
 
 /// Shape of a glass surface.
 enum GlassShape {
-    /// A 32pt control: button, tab, chip (`radius-8`).
-    case control
-    /// A 32pt control inside a bar or track, concentric with the bar's corners, and chips (`radius-12`).
+    /// A 32pt control: button, tab, chip (`radius-12`). Inside a 16-radius bar with 4pt of padding, its corners run parallel to the bar's.
     case nested
     /// A 40pt square button, the same height as the bars beside it (`radius-16`).
     case squareButton
@@ -19,7 +17,6 @@ enum GlassShape {
 
     var radius: CGFloat {
         switch self {
-        case .control: Radius.r8
         case .nested: Radius.r12
         case .squareButton, .container: Radius.r16
         case .panel: Radius.r24
@@ -52,7 +49,7 @@ struct GlassSurface: ViewModifier {
 }
 
 extension View {
-    func glassSurface(_ level: GlassLevel, shape: GlassShape = .control, interactive: Bool = false) -> some View {
+    func glassSurface(_ level: GlassLevel, shape: GlassShape = .nested, interactive: Bool = false) -> some View {
         modifier(GlassSurface(level: level, shape: shape, isInteractive: interactive))
     }
 }

@@ -21,9 +21,9 @@ nonisolated enum Space {
 nonisolated enum Radius {
     /// Small close buttons (16pt).
     static let r4: CGFloat = 4
-    /// Controls: buttons, tabs, chips and the items of a switch.
+    /// Key caps and the panel ×.
     static let r8: CGFloat = 8
-    /// Controls inside a 16-radius bar or track with 4pt of padding, so their corners run parallel to the bar's (16 - 4). Chips use it too.
+    /// 32pt controls: buttons, tabs, chips and the items of a switch. Inside a 16-radius bar or track with 4pt of padding, their corners run parallel to the bar's (16 - 4).
     static let r12: CGFloat = 12
     /// Bars and tracks that hold controls, and the 40pt square buttons beside them.
     static let r16: CGFloat = 16
