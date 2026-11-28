@@ -32,7 +32,7 @@ struct StatusBar: View {
             .padding(.leading, Space.s16)
             .padding([.top, .bottom, .trailing], Space.s4)
             .fixedSize()
-            .glassSurface(.bar, shape: .capsule)
+            .glassSurface(.bar, shape: .container)
 
             RoundButton(
                 label: .character("?"),

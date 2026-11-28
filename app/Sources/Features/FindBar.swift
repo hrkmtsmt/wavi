@@ -39,7 +39,7 @@ struct FindBar: View {
         }
         .padding(Space.s4)
         .frame(width: Space.s80 * 6)
-        .glassSurface(.bar, shape: .capsule)
+        .glassSurface(.bar, shape: .container)
         .onAppear { focusField() }
         .onChange(of: find.focusRequest) { focusField() }
         .onChange(of: find.query) { find.search(in: document.text) }

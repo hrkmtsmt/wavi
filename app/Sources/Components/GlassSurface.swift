@@ -2,15 +2,22 @@ import SwiftUI
 
 /// Shape of a glass surface.
 enum GlassShape {
-    /// Pill shape (`radius-full`).
-    case capsule
-    /// Rounded rectangle (`radius-24`). Panels and the window only.
-    case rounded
+    /// A control: button, tab, chip (`radius-8`).
+    case control
+    /// A bar or track that holds controls (`radius-16`).
+    case container
+    /// A panel (`radius-24`).
+    case panel
 
     var shape: AnyShape {
+        AnyShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+    }
+
+    var radius: CGFloat {
         switch self {
-        case .capsule: AnyShape(Capsule())
-        case .rounded: AnyShape(RoundedRectangle(cornerRadius: Radius.r24, style: .continuous))
+        case .control: Radius.r8
+        case .container: Radius.r16
+        case .panel: Radius.r24
         }
     }
 }
@@ -40,7 +47,7 @@ struct GlassSurface: ViewModifier {
 }
 
 extension View {
-    func glassSurface(_ level: GlassLevel, shape: GlassShape = .capsule, interactive: Bool = false) -> some View {
+    func glassSurface(_ level: GlassLevel, shape: GlassShape = .control, interactive: Bool = false) -> some View {
         modifier(GlassSurface(level: level, shape: shape, isInteractive: interactive))
     }
 }

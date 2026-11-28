@@ -19,8 +19,13 @@ nonisolated enum Space {
 
 /// Corner radii.
 nonisolated enum Radius {
+    /// Small close buttons (16pt).
+    static let r4: CGFloat = 4
+    /// Controls: buttons, tabs, chips and the items of a switch.
     static let r8: CGFloat = 8
+    /// Bars and tracks that hold controls.
     static let r16: CGFloat = 16
+    /// Panels and overlays.
     static let r24: CGFloat = 24
 }
 
@@ -34,7 +39,7 @@ enum Palette {
     /// Weakest text. One of only two grays allowed for text.
     static let inkSubtle = dynamic(light: 0x6B6B70, dark: 0x8E8E93)
     static let hairline = dynamic(light: 0xE4E4E7, dark: 0x3A3A3C)
-    /// Ink glass: black buttons, selected round buttons, chips that are on.
+    /// Ink glass: black buttons, selected round buttons (RoundButton), chips that are on.
     static let buttonGlass = Color(nsColor: NSColor(hex: 0x161618))
     /// Text on ink glass.
     static let onInk = Color.white
@@ -122,7 +127,7 @@ enum RaisedShadow {
 nonisolated enum Timing {
     /// How long the "done" state of a PillButton stays.
     static let doneDuration: Duration = .milliseconds(1600)
-    /// Tabs growing in, shrinking away and the raised pill moving to the new selection. Neighbours and the "+" button slide with the same curve.
+    /// Tabs growing in, shrinking away and the raised background moving to the new selection. Neighbours and the "+" button slide with the same curve.
     static let tabBar: Animation = .smooth(duration: 0.25)
 }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A 40pt round glass button holding a 16pt icon or a single bold character.
+/// A 40pt rounded-square glass button holding a 16pt icon or a single bold character.
 struct RoundButton: View {
     enum Label {
         case symbol(String)
@@ -20,8 +20,8 @@ struct RoundButton: View {
             content
                 .foregroundStyle(isSelected ? Palette.onInk : Palette.ink)
                 .frame(width: Space.s40, height: Space.s40)
-                .contentShape(Circle())
-                .glassSurface(isSelected ? .ink : level, shape: .capsule, interactive: true)
+                .contentShape(RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
+                .glassSurface(isSelected ? .ink : level, shape: .control, interactive: true)
         }
         .buttonStyle(.plain)
         .clickable()
