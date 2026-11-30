@@ -57,7 +57,7 @@ export function Showcase({ copy }: { copy: Copy }) {
           <b>{copy.releaseToOpen}</b>
         </div>
         <div className="wavi-status">
-          <span className="status-pill">
+          <span className="status-bar">
             <span className="muted">TEXT</span>
             <b className="size">0 B</b>
             <span className="muted">{copy.zeroLines}</span>
