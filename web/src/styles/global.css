@@ -67,22 +67,22 @@ a:hover {
   font-weight: 700;
 }
 
-/* 8px between the icon buttons, on top of the 8px around each 16px icon. */
+/* 8px between the icon buttons, on top of the 16px around each 16px icon. */
 .header-end {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-/* The 32px square buttons in the header: the GitHub link, the language link and the light/dark toggle. */
+/* The 48px square buttons in the header, as tall as the download button and as round: the GitHub link, the language link and the light/dark toggle. */
 .icon-button {
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 8px;
+  border-radius: 16px;
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
