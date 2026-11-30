@@ -5,12 +5,12 @@ import { LanguageLink } from "./LanguageLink";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** Icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right, as 32px icon buttons. Every UI icon is a 16px Octicon, GitHub's own set, so the GitHub mark and the rest match. */
+/** Icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right, as 48px icon buttons. Every UI icon is a 16px Octicon, GitHub's own set, so the GitHub mark and the rest match. */
 export function Header({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
     <header className="header">
       <a className="logo" href="#top">
-        <Logo size={32} />
+        <Logo size={40} />
         <span>Wavi</span>
       </a>
       <div className="header-end">
