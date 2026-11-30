@@ -20,15 +20,22 @@ const image = new URL("/og.png", Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Google Analytics 4, with the Google tag (gtag.js) as Google gives it: https://developers.google.com/tag-platform/gtagjs. is:inline keeps Astro from bundling it. -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-KFMR7DPW99"></script>
+    <!-- Google Analytics 4 with the Google tag (gtag.js): https://developers.google.com/tag-platform/gtagjs. It loads only on the production domain, so visits to npm run dev or preview on localhost aren't measured; the host is checked in the browser because preview serves the same build as production. is:inline keeps Astro from bundling it. -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      if (location.hostname === "wavi.hrkmtsmt.dev") {
+        const id = "G-KFMR7DPW99";
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+        document.head.append(tag);
+        window.dataLayer = window.dataLayer || [];
+        const gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", id);
       }
-      gtag("js", new Date());
-      gtag("config", "G-KFMR7DPW99");
     </script>
     <meta name="color-scheme" content="light dark" />
     <title>{text.title}</title>
