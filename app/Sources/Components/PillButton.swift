@@ -22,8 +22,8 @@ struct PillButton: View {
             .foregroundStyle(isDone ? Palette.stateCopied : Palette.onInk)
             .padding(.horizontal, Space.s16)
             .frame(height: Space.s32)
-            .contentShape(Capsule())
-            .glassSurface(.ink, shape: .capsule, interactive: isEnabled)
+            .contentShape(GlassShape.nested.shape)
+            .glassSurface(.ink, shape: .nested, interactive: isEnabled)
             .opacity(isEnabled ? 1 : 0.35)
         }
         .buttonStyle(.plain)

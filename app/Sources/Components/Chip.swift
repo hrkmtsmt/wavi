@@ -13,8 +13,8 @@ struct Chip: View {
                 .foregroundStyle(isOn ? Palette.onInk : Palette.ink)
                 .padding(.horizontal, Space.s16)
                 .frame(height: Space.s32)
-                .contentShape(Capsule())
-                .glassSurface(isOn ? .ink : .bar, shape: .capsule, interactive: true)
+                .contentShape(GlassShape.nested.shape)
+                .glassSurface(isOn ? .ink : .bar, shape: .nested, interactive: true)
         }
         .buttonStyle(.plain)
         .clickable()

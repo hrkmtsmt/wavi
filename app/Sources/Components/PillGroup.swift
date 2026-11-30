@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A capsule container whose single selected item floats up in white. The tab bar and the appearance / language switches are this same component.
+/// A rounded container whose single selected item floats up in white. The tab bar and the appearance / language switches are this same component.
 struct PillGroup<Content: View>: View {
     var style: PillGroupStyle = .glass
     @ViewBuilder let content: Content
@@ -10,7 +10,7 @@ struct PillGroup<Content: View>: View {
         HStack(spacing: 0) {
             content
         }
-        // One raised pill for the whole group, drawn behind the item marked `raised`, so a selection change slides it across instead of swapping it.
+        // One raised background for the whole group, drawn behind the item marked `raised`, so a selection change slides it across instead of swapping it.
         .backgroundPreferenceValue(RaisedAnchorKey.self) { raised in
             GeometryReader { proxy in
                 if let frame = raised.map({ $0.frame(in: proxy) }), !frame.isNull {
@@ -40,9 +40,9 @@ private struct PillGroupTrack: ViewModifier {
     func body(content: Content) -> some View {
         switch style {
         case .glass:
-            content.glassSurface(.track, shape: .capsule)
+            content.glassSurface(.track, shape: .container)
         case .flat:
-            content.background(Palette.fillTrack, in: Capsule())
+            content.background(Palette.fillTrack, in: RoundedRectangle(cornerRadius: Radius.r16, style: .continuous))
         }
     }
 }
@@ -62,7 +62,7 @@ struct PillGroupItem: View {
                 .padding(.horizontal, Space.s16)
                 .frame(height: Space.s32)
                 .raised(isSelected)
-                .contentShape(Capsule())
+                .contentShape(RoundedRectangle(cornerRadius: Radius.r12, style: .continuous))
         }
         .buttonStyle(.plain)
         .clickable()
@@ -72,7 +72,7 @@ struct PillGroupItem: View {
 }
 
 extension View {
-    /// Puts the PillGroup's white "raised" pill behind this item.
+    /// Puts the PillGroup's white "raised" background behind this item.
     func raised(_ isRaised: Bool) -> some View {
         anchorPreference(key: RaisedAnchorKey.self, value: .bounds) { isRaised ? RaisedAnchor(item: $0) : nil }
     }
@@ -83,10 +83,10 @@ extension View {
     }
 }
 
-/// The white "raised" pill behind the selected item of a PillGroup.
+/// The white "raised" background behind the selected item of a PillGroup.
 private struct RaisedBackground: View {
     var body: some View {
-        Capsule()
+        RoundedRectangle(cornerRadius: Radius.r12, style: .continuous)
             .fill(Palette.paper)
             .shadow(color: RaisedShadow.color, radius: RaisedShadow.radius, y: RaisedShadow.y)
     }
@@ -152,7 +152,7 @@ private struct PillGroupGrow: ViewModifier, Animatable {
                     .scaleEffect(x: isRemoval ? progress : 1, anchor: .leading)
                     .padding(.vertical, -Space.s8)
             }
-            // A raised pill covers only the revealed part, not the full-width content; a leaving item hands it over to the new selection.
+            // A raised background covers only the revealed part, not the full-width content; a leaving item hands it over to the new selection.
             .transformAnchorPreference(key: RaisedAnchorKey.self, value: .bounds) { raised, bounds in
                 guard raised != nil else { return }
                 if isRemoval && progress < 1 {

@@ -6,7 +6,7 @@ struct PanelClose {
     let action: () -> Void
 }
 
-/// A rounded glass board (radius 24) that stacks PanelSections. 320pt wide; content that does not fit scrolls inside. With `close`, a round × sits at the right end of the title row.
+/// A rounded glass board (radius 24) that stacks PanelSections. 320pt wide; content that does not fit scrolls inside. With `close`, a rounded-square × sits at the right end of the title row.
 struct Panel<Content: View, Footer: View>: View {
     var title: String?
     var message: String?
@@ -52,7 +52,7 @@ struct Panel<Content: View, Footer: View>: View {
         }
         .scrollIndicators(.automatic)
         .frame(width: Space.s80 * 4)
-        .glassSurface(.panel, shape: .rounded)
+        .glassSurface(.panel, shape: .panel)
     }
 }
 
@@ -62,7 +62,7 @@ extension Panel where Footer == EmptyView {
     }
 }
 
-/// A 24pt round ×, the same height as the panel title and drawn like a tab's close button.
+/// A 24pt rounded-square ×, the same height as the panel title and drawn like a tab's close button.
 private struct PanelCloseButton: View {
     let close: PanelClose
 
@@ -72,8 +72,8 @@ private struct PanelCloseButton: View {
                 .font(.system(size: Space.s8, weight: .bold))
                 .foregroundStyle(Palette.inkMuted)
                 .frame(width: Space.s24, height: Space.s24)
-                .background(Palette.fillClose, in: Circle())
-                .contentShape(Circle())
+                .background(Palette.fillClose, in: RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: Radius.r8, style: .continuous))
         }
         .buttonStyle(.plain)
         .clickable()

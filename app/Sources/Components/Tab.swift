@@ -52,9 +52,9 @@ struct Tab: View {
         }
         .padding(.horizontal, Space.s16)
         .frame(height: Space.s32)
-        .glassSurface(.bar, shape: .capsule)
+        .glassSurface(.bar, shape: .nested)
         .overlay {
-            Capsule()
+            RoundedRectangle(cornerRadius: Radius.r12, style: .continuous)
                 .strokeBorder(Palette.stateDrop.opacity(0.65), style: StrokeStyle(lineWidth: Space.s2, dash: [Space.s4, Space.s4]))
         }
     }
@@ -97,8 +97,8 @@ private struct TabItem: View, Animatable {
                     .font(.system(size: Space.s8, weight: .bold))
                     .foregroundStyle(Palette.inkSubtle)
                     .frame(width: Space.s16, height: Space.s16)
-                    .background(Palette.fillClose, in: Circle())
-                    .contentShape(Circle())
+                    .background(Palette.fillClose, in: RoundedRectangle(cornerRadius: Radius.r4, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: Radius.r4, style: .continuous))
             }
             .buttonStyle(.plain)
             .clickable()
