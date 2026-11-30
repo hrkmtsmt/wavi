@@ -18,3 +18,9 @@ Download it from the [latest release](https://github.com/hrkmtsmt/wavi/releases/
 | [`.github/workflows/`](.github/workflows/) | `app.yml`, `web.yml` and `scripts.yml` run only when their folder changes; `web.yml` deploys the site from `main`, and `release.yml` publishes the app. |
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Only commits that change `app/` decide the app's version.
+
+## License
+
+- The code and everything else in this repository: [MIT](LICENSE).
+- The Wavi icon and logo (`app/Sources/AppIcon.icon/` and `web/src/assets/logo.svg`): [CC BY 4.0](LICENSE-ASSETS). Use them freely with credit.
+- The bundled fonts, JetBrains Mono and Gen Jyuu Gothic: the SIL Open Font License, in [app/Sources/Resources/Licenses/](app/Sources/Resources/Licenses/).

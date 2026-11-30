@@ -1,0 +1,16 @@
+The Wavi icon and logo
+
+Copyright (c) 2026 hrkmtsmt
+
+The artwork in these files is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+- app/Sources/AppIcon.icon/ (the app icon)
+- web/src/assets/logo.svg (the logo on the website)
+
+This covers the drawings, any images made from them (such as the website's favicons and social preview image), and the icon in the built app. The rest of the repository is under the MIT License in LICENSE, except the bundled fonts, which are under their own licenses in app/Sources/Resources/Licenses/.
+
+You may use, change and share the artwork for any purpose, including commercially, as long as you give credit. For example:
+
+    Wavi icon by hrkmtsmt, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+The license covers copyright only. It does not grant rights to the Wavi name as a trademark, and it does not let you suggest that hrkmtsmt made, endorses or supports your work.
