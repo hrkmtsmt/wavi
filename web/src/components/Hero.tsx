@@ -2,16 +2,19 @@ import { DownloadIcon } from "@primer/octicons-react";
 import type { Copy } from "../i18n";
 import { repository } from "../site";
 
-/** Heading, description and the one download button, all on the left edge. */
+/** The category line, heading, description and the one download button, all on the left edge. */
 export function Hero({ copy }: { copy: Copy }) {
   return (
     <section id="top" className="hero">
-      <h1>
-        {copy.headline[0]}
-        <br />
-        {copy.headline[1]}
-      </h1>
-      <p>
+      <div className="hero-heading">
+        <p className="category">{copy.category}</p>
+        <h1>
+          {copy.headline[0]}
+          <br />
+          {copy.headline[1]}
+        </h1>
+      </div>
+      <p className="lead">
         {copy.lead[0]}
         <br />
         {copy.lead[1]}
@@ -34,7 +37,14 @@ if (import.meta.vitest) {
     it("breaks the headline and the lead into their two lines", () => {
       const { container } = render(<Hero copy={copy.ja} />);
       expect(screen.getByRole("heading", { level: 1 }).innerHTML).toBe(copy.ja.headline.join("<br>"));
-      expect(container.querySelector("p")?.innerHTML).toBe(copy.ja.lead.join("<br>"));
+      expect(container.querySelector(".lead")?.innerHTML).toBe(copy.ja.lead.join("<br>"));
+    });
+
+    it("says what Wavi is above the headline", () => {
+      const { container } = render(<Hero copy={copy.en} />);
+      expect(container.querySelector(".hero-heading")?.firstElementChild?.textContent).toBe(
+        "Lightweight text editor for macOS · Free",
+      );
     });
 
     it("downloads the latest release's Wavi.zip from the one button", () => {
