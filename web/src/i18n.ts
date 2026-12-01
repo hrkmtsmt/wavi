@@ -6,6 +6,8 @@ export type Copy = {
   lang: Locale;
   title: string;
   description: string;
+  /** The line above the headline that says what Wavi is, in the words other editors use: the category, the platform and the price. */
+  category: string;
   headline: [string, string];
   lead: [string, string];
   download: string;
@@ -29,8 +31,9 @@ export type Copy = {
 export const copy: Record<Locale, Copy> = {
   ja: {
     lang: "ja",
-    title: "Wavi — エディタを立ち上げるほどでもない時に。",
-    description: "落としたファイルも、貼ったログも。開いた瞬間に、サイズと中身がわかる。macOS のテキストビューア。",
+    title: "Wavi — 無料の macOS 用 軽量テキストエディタ",
+    description: "落としたファイルも、貼ったログも。開いた瞬間に、サイズと中身がわかる。無料の macOS 用 軽量テキストエディタ。",
+    category: "macOS 用 軽量テキストエディタ ・ 無料",
     headline: ["エディタを立ち上げる", "ほどでもない時に。"],
     lead: ["落としたファイルも、貼ったログも。", "開いた瞬間に、サイズと中身がわかる。"],
     download: "無料でダウンロード",
@@ -49,8 +52,9 @@ export const copy: Record<Locale, Copy> = {
   },
   en: {
     lang: "en",
-    title: "Wavi — for when an editor is too much.",
-    description: "A downloaded file, a pasted log. See its size and contents the moment it opens. A text viewer for macOS.",
+    title: "Wavi — A free, lightweight text editor for macOS",
+    description: "A downloaded file, a pasted log. See its size and contents the moment it opens. A free, lightweight text editor for macOS.",
+    category: "Lightweight text editor for macOS · Free",
     headline: ["For when an editor", "is too much."],
     lead: ["A downloaded file, a pasted log.", "See its size and contents the moment it opens."],
     download: "Download for free",
