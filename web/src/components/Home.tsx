@@ -3,7 +3,6 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Keys } from "./Keys";
-import { Showcase } from "./Showcase";
 
 /** The adopted design's "ホームページ（左寄せ）" and SPEC 8: these sections only, in this order. */
 export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
@@ -12,10 +11,6 @@ export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHre
       <Header copy={copy} otherLanguageHref={otherLanguageHref} />
       <main>
         <Hero copy={copy} />
-        {/* A still for now; SPEC 8 swaps it for a short screen recording of the real app later. */}
-        <section className="showcase-wrap">
-          <Showcase copy={copy} />
-        </section>
         <Keys copy={copy} />
       </main>
       <Footer copy={copy} otherLanguageHref={otherLanguageHref} />

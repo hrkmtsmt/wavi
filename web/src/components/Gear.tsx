@@ -1,4 +1,4 @@
-/** The settings gear on the showcase's status bar. */
+/** The settings gear on the hero window's status bar. */
 export function Gear() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

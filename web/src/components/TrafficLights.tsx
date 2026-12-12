@@ -1,4 +1,4 @@
-/** The red, yellow and green window buttons, for the Finder and Wavi windows in the showcase. */
+/** The red, yellow and green window buttons, for the app window in the hero. */
 export function TrafficLights() {
   return (
     <>

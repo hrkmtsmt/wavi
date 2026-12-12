@@ -11,12 +11,16 @@ export type Copy = {
   headline: [string, string];
   lead: [string, string];
   download: string;
-  showcaseLabel: string;
-  finder: { title: string; recents: string; downloads: string; documents: string; desktop: string };
-  releaseToOpen: string;
-  zeroLines: string;
+  /** Describes the drawing of the app window in the hero. */
+  windowLabel: string;
+  /** The line count on the drawn window's status bar. */
+  windowLines: string;
   copy: string;
-  keys: { open: string; paste: string; copyAll: string };
+  /** The shortcuts, worded as the app's help panel words them (app/Sources/Model/Strings.swift). */
+  keys: { open: string; new: string; paste: string; copyAll: string; closeTab: string; settings: string };
+  shortcuts: string;
+  terminal: string;
+  terminalNote: string;
   footerNote: string;
   /** The header toggle's accessible name; aria-pressed says whether dark is on. */
   darkMode: string;
@@ -37,13 +41,14 @@ export const copy: Record<Locale, Copy> = {
     headline: ["エディタを立ち上げる", "ほどでもない時に。"],
     lead: ["落としたファイルも、貼ったログも。", "開いた瞬間に、サイズと中身がわかる。"],
     download: "無料でダウンロード",
-    showcaseLabel:
-      "Finder のダウンロードフォルダから webhook-event.json をドラッグし、Wavi のウィンドウに重ねている場面。Wavi のウィンドウ全体が薄い青になり、タブの位置に開く予定のファイル名とサイズ、1行目に「離すと開きます」とだけ表示されている",
-    finder: { title: "ダウンロード", recents: "最近の項目", downloads: "ダウンロード", documents: "書類", desktop: "デスクトップ" },
-    releaseToOpen: "離すと開きます",
-    zeroLines: "0 行",
+    windowLabel:
+      "webhook-event.json を開いた Wavi のウィンドウ。タブにファイル名、本文に JSON、下のバーに JSON・18.6 KB・612 行・UTF-8 と表示されている",
+    windowLines: "612 行",
     copy: "コピー",
-    keys: { open: "開く", paste: "貼り付け", copyAll: "全部コピー" },
+    keys: { open: "開く", new: "新規", paste: "貼り付け", copyAll: "全部コピー", closeTab: "タブを閉じる", settings: "設定" },
+    shortcuts: "ショートカット",
+    terminal: "ターミナル",
+    terminalNote: "ターミナルからも開けます。",
     footerNote: "Wavi — ワビとも、ウェイビーとも。",
     darkMode: "ダークモード",
     ogImageAlt: "Wavi のアイコンと、Wavi の文字",
@@ -58,13 +63,14 @@ export const copy: Record<Locale, Copy> = {
     headline: ["For when an editor", "is too much."],
     lead: ["A downloaded file, a pasted log.", "See its size and contents the moment it opens."],
     download: "Download for free",
-    showcaseLabel:
-      "webhook-event.json is dragged from the Downloads folder in Finder onto the Wavi window. The whole window turns light blue, the tab shows the file's name and size, and the first line says only “Release to open”",
-    finder: { title: "Downloads", recents: "Recents", downloads: "Downloads", documents: "Documents", desktop: "Desktop" },
-    releaseToOpen: "Release to open",
-    zeroLines: "0 lines",
+    windowLabel:
+      "The Wavi window with webhook-event.json open. The tab shows the file name, the body shows the JSON, and the bar below says JSON, 18.6 KB, 612 lines, UTF-8",
+    windowLines: "612 lines",
     copy: "Copy",
-    keys: { open: "Open", paste: "Paste", copyAll: "Copy all" },
+    keys: { open: "Open", new: "New", paste: "Paste", copyAll: "Copy all", closeTab: "Close Tab", settings: "Settings" },
+    shortcuts: "Shortcuts",
+    terminal: "Terminal",
+    terminalNote: "Open from the terminal, too.",
     footerNote: "Wavi — say “wabi” or “wavy”.",
     darkMode: "Dark mode",
     ogImageAlt: "The Wavi icon and the word Wavi",
