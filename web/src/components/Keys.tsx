@@ -1,35 +1,37 @@
-import { Fragment } from "react";
 import type { Copy } from "../i18n";
 
-/** One status-bar-like line, the same capsule as the app's footer, with key caps like the app's KeyCap. */
+/** The shortcuts of the app's help panel as a ruled list with no box around it: the description on the left and one cap per key on the right, like the app's KeyRow and KeyCap. The wv command follows on its own line. */
 export function Keys({ copy }: { copy: Copy }) {
   const items: [string[], string][] = [
     [["⌘", "O"], copy.keys.open],
+    [["⌘", "N"], copy.keys.new],
     [["⌘", "V"], copy.keys.paste],
     [["⌘", "⇧", "C"], copy.keys.copyAll],
+    [["⌘", "W"], copy.keys.closeTab],
+    [["⌘", ","], copy.keys.settings],
   ];
   return (
     <section className="keys-wrap">
-      <div className="keys">
+      <p className="kicker">{copy.shortcuts}</p>
+      <ul className="keys">
         {items.map(([keys, label]) => (
-          <Fragment key={label}>
-            <span>
-              <span className="combo">
-                {keys.map((key) => (
-                  <kbd key={key}>{key}</kbd>
-                ))}
-              </span>{" "}
-              {label}
+          <li key={label}>
+            <span>{label}</span>
+            <span className="combo">
+              {keys.map((key) => (
+                <kbd key={key}>{key}</kbd>
+              ))}
             </span>
-            <span className="sep" aria-hidden="true">
-              ／
-            </span>
-          </Fragment>
+          </li>
         ))}
-        <span>
-          <b>wv</b> file
-        </span>
-      </div>
+      </ul>
+      <p className="terminal">
+        <span className="kicker">{copy.terminal}</span>
+        <code>
+          <b>$ wv</b> ./file.txt
+        </code>
+        <span className="note">{copy.terminalNote}</span>
+      </p>
     </section>
   );
 }
@@ -40,27 +42,21 @@ if (import.meta.vitest) {
   const { copy } = await import("../i18n");
 
   describe("Keys", () => {
-    it("gives each key its own cap", () => {
+    it("lists the help panel's shortcuts in its order, one cap per key", () => {
       const { container } = render(<Keys copy={copy.en} />);
       const combos = [...container.querySelectorAll(".combo")].map((combo) => [...combo.querySelectorAll("kbd")].map((kbd) => kbd.textContent));
-      expect(combos).toEqual([
-        ["⌘", "O"],
-        ["⌘", "V"],
-        ["⌘", "⇧", "C"],
-      ]);
+      expect(combos).toEqual([["⌘", "O"], ["⌘", "N"], ["⌘", "V"], ["⌘", "⇧", "C"], ["⌘", "W"], ["⌘", ","]]);
     });
 
-    it("labels the shortcuts in the page's language and ends with the wv command", () => {
+    it("labels the shortcuts in the page's language", () => {
       const { container } = render(<Keys copy={copy.ja} />);
-      const items = [...container.querySelectorAll(".keys > span:not(.sep)")].map((item) => item.textContent);
-      expect(items).toEqual(["⌘O 開く", "⌘V 貼り付け", "⌘⇧C 全部コピー", "wv file"]);
+      const labels = [...container.querySelectorAll(".keys li > span:first-child")].map((label) => label.textContent);
+      expect(labels).toEqual(["開く", "新規", "貼り付け", "全部コピー", "タブを閉じる", "設定"]);
     });
 
-    it("hides the separators from screen readers", () => {
-      const { container } = render(<Keys copy={copy.ja} />);
-      const separators = [...container.querySelectorAll(".sep")];
-      expect(separators).toHaveLength(3);
-      expect(separators.every((separator) => separator.getAttribute("aria-hidden") === "true")).toBe(true);
+    it("ends with the wv command", () => {
+      const { container } = render(<Keys copy={copy.en} />);
+      expect(container.querySelector(".terminal code")?.textContent).toBe("$ wv ./file.txt");
     });
   });
 }

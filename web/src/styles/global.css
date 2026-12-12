@@ -1,17 +1,22 @@
-/* Values come from the adopted design's "ホームページ（左寄せ）". Spacing uses the size tokens; the 1120px page width and the scaled drawing inside the showcase (cqw units) are the exceptions SPEC 8 allows. Dark colors are the app's provisional dark values, since the design has no dark mode yet. The showcase is a picture of the app on its own dark backdrop, so it stays the same in both. */
+/* Values come from the adopted design's "ホームページ（左寄せ）". Spacing uses the size tokens; the 1120px page width and the app window drawn to scale in the hero (its width and cqw units) are the exceptions SPEC 8 allows. Dark colors are the app's provisional dark values, since the design has no dark mode yet. The drawn window follows the page's light or dark, like the app follows the system. */
 /* Light or dark follows the OS until the visitor picks one with the header toggle, which sets data-theme on <html>. Every color is a light-dark() pair, so switching only changes color-scheme. */
 :root {
   color-scheme: light dark;
   --surface: light-dark(#f6f6f7, #1c1c1e);
-  --paper: light-dark(#ffffff, #2c2c2e);
   --ink: light-dark(#1c1c1e, #f2f2f4);
   --ink-muted: light-dark(#55555a, #aeaeb2);
   --ink-subtle: light-dark(#6b6b70, #8e8e93);
   --hairline: light-dark(#e4e4e7, #3a3a3c);
   --fill-track: light-dark(rgba(60, 60, 67, 0.08), rgba(255, 255, 255, 0.1));
-  --keys-text: light-dark(#3a3a3c, #d1d1d6);
-  --keys-separator: light-dark(#b0b0b5, #636366);
-  --keys-rim: light-dark(#ffffff, rgba(255, 255, 255, 0.08));
+  /* The drawn app window: its background, glass bars and buttons, the raised selected tab and the small close square (Palette in Tokens.swift; the glass is approximated with flat fills). */
+  --window: light-dark(#fbfbfc, #1f1f21);
+  --window-edge: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.16));
+  --glass: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.07));
+  --glass-rim: light-dark(#ffffff, rgba(255, 255, 255, 0.1));
+  --glass-edge: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.06));
+  --raised: light-dark(#ffffff, rgba(255, 255, 255, 0.16));
+  --raised-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+  --fill-close: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1));
   /* The ink button turns light in dark, so it stays the strongest thing on a dark page. */
   --button-background: linear-gradient(180deg, light-dark(#3a3a3e, #ffffff) 0%, light-dark(#161618, #f2f2f4) 60%, light-dark(#08080a, #e4e4e7) 100%);
   --button-text: light-dark(#ffffff, #1c1c1e);
@@ -109,17 +114,41 @@ a:hover {
   display: none;
 }
 
-/* The category line, heading, description and the one download button, all on the left edge. */
+/* Two columns: the text on the left and the app window on the right. The window is wider than its column and runs off the page's right edge: the section spans the full width, keeps its content in the 1120px page through its padding, and clips what runs past the edge (clipping on body alone still lets phones widen the layout viewport to fit the window). On phones the window drops below the text and still runs off the right edge, so it stays big enough to read. */
 .hero {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 64px 24px 48px;
-  box-sizing: border-box;
+  padding: 64px max(24px, calc((100% - 1072px) / 2)) 80px;
+  overflow-x: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 64px;
+}
+
+/* The category line, heading, description and the one download button, all on the left edge. */
+.hero-text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
 }
+
+.hero-window {
+  width: 860px;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+    padding-bottom: 64px;
+    gap: 40px;
+  }
+
+  .hero-window {
+    width: 640px;
+  }
+}
+
 
 .hero h1 {
   margin: 0;
@@ -173,29 +202,23 @@ a:hover {
   opacity: 0.9;
 }
 
-/* Showcase: dragging webhook-event.json from Finder onto Wavi, drawn to scale with cqw units. */
-.showcase-wrap {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px 24px;
-  box-sizing: border-box;
+/* The app window in the hero, drawn in the app's own points (DocumentWindowView, Tokens.swift) on a 900 × 600 window: 1 point is var(--u). */
+.app-window-frame {
+  container-type: inline-size;
 }
 
-.showcase {
-  /* The picture shows the app in light mode on every page, so it keeps the light colors even when the page is dark. */
-  --ink: #1c1c1e;
-  --ink-muted: #55555a;
-  --ink-subtle: #6b6b70;
-  --hairline: #e4e4e7;
-  --fill-track: rgba(60, 60, 67, 0.08);
-  color-scheme: light;
-  color: var(--ink);
+.app-window {
+  --u: calc(100cqw / 900);
   position: relative;
-  container-type: inline-size;
-  aspect-ratio: 16 / 10;
-  border-radius: 24px;
+  height: calc(600 * var(--u));
+  border-radius: calc(24 * var(--u));
   overflow: hidden;
-  background: linear-gradient(165deg, #34363b 0%, #24262a 55%, #1c1d20 100%);
+  background: var(--window);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--window-edge), 0 calc(32 * var(--u)) calc(80 * var(--u)) calc(-16 * var(--u)) rgba(10, 12, 20, 0.35);
+  font-family: var(--mono);
+  font-size: calc(12 * var(--u));
+  line-height: calc(16 * var(--u));
+  color: var(--ink);
 }
 
 .dot {
@@ -214,331 +237,239 @@ a:hover {
   background: #28c840;
 }
 
-.finder {
+.aw-lights {
   position: absolute;
-  left: 4.5%;
-  top: 16%;
-  width: 38%;
-  height: 60%;
-  border-radius: 1.6cqw;
-  overflow: hidden;
-  background: #f3f3f5;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 2.5cqw 5cqw -1.5cqw rgba(0, 0, 0, 0.55);
+  left: calc(20 * var(--u));
+  top: calc(30 * var(--u));
   display: flex;
-  flex-direction: column;
-  font-size: 1.05cqw;
-  color: var(--ink);
+  gap: calc(8 * var(--u));
 }
 
-.finder-bar {
-  height: 9%;
+.aw-lights .dot {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+}
+
+/* TabBar: 16 from the top, 40 tall, 80 from the left, like the body text and the status bar. */
+.aw-tabs {
+  position: absolute;
+  left: calc(80 * var(--u));
+  top: calc(16 * var(--u));
+  height: calc(40 * var(--u));
   display: flex;
   align-items: center;
-  gap: 0.6cqw;
-  padding: 0 1.4cqw;
-  border-bottom: 0.5px solid #dadadf;
+  gap: calc(8 * var(--u));
 }
 
-.finder-bar .dot {
-  width: 0.9cqw;
-  height: 0.9cqw;
+.aw-track,
+.aw-bar,
+.aw-round {
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--glass-edge), 0 calc(8 * var(--u)) calc(16 * var(--u)) calc(-8 * var(--u)) rgba(10, 14, 30, 0.22);
 }
 
-.finder-title {
-  margin-left: 1.4cqw;
-  font-weight: 500;
-}
-
-.finder-body {
-  flex-grow: 1;
+.aw-track {
   display: flex;
+  padding: calc(4 * var(--u));
+  border-radius: calc(16 * var(--u));
 }
 
-.finder-side {
-  width: 30%;
-  padding: 1.2cqw 0.8cqw;
-  background: #e9e9ec;
+.aw-tab {
+  height: calc(32 * var(--u));
   display: flex;
-  flex-direction: column;
-  gap: 0.5cqw;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: calc(12 * var(--u));
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
-.finder-side span {
-  padding: 0.3cqw 0.6cqw;
-}
-
-.finder-side .selected {
-  border-radius: 0.5cqw;
-  background: rgba(0, 0, 0, 0.08);
+.aw-tab.selected {
+  padding-right: calc(8 * var(--u));
+  background: var(--raised);
+  box-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) var(--raised-shadow);
   color: var(--ink);
+  font-weight: 700;
 }
 
-.finder-files {
-  flex-grow: 1;
-  padding: 0.8cqw 0;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--mono);
-}
-
-.finder-files div {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.55cqw 1.2cqw;
-  margin: 0 0.6cqw;
-}
-
-.finder-files div span:last-child {
+.aw-close {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: calc(4 * var(--u));
+  background: var(--fill-close);
   color: var(--ink-subtle);
+  font-size: calc(11 * var(--u));
 }
 
-.finder-files .picked {
-  border-radius: 0.5cqw;
-  background: #d6dae0;
+.aw-round {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  display: grid;
+  place-items: center;
+  border-radius: calc(16 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 700;
 }
 
-.finder-files .picked span:last-child {
-  color: var(--ink-muted);
+.aw-round svg {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
 }
 
-.wavi {
+/* Body text at 16/24, 32 below the tab bar. */
+.aw-text {
   position: absolute;
-  right: 4.5%;
-  top: 22%;
-  width: 50%;
-  aspect-ratio: 3 / 2;
-  border-radius: 1.33cqw;
-  overflow: hidden;
-  background: rgba(250, 250, 252, 0.9);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 3cqw 6cqw -1.5cqw rgba(0, 0, 0, 0.6);
+  left: calc(80 * var(--u));
+  right: calc(80 * var(--u));
+  top: calc(88 * var(--u));
+  margin: 0;
   font-family: var(--mono);
-  font-size: 0.9cqw;
-  line-height: 1.4;
-  color: var(--ink);
+  font-size: calc(16 * var(--u));
+  line-height: calc(24 * var(--u));
+  white-space: pre;
+  overflow: hidden;
 }
 
-.wavi-lights {
+/* StatusBar: 40 tall, 24 from the bottom. */
+.aw-status {
   position: absolute;
-  left: 1.78%;
-  top: 4.5%;
-  display: flex;
-  gap: 0.44cqw;
-}
-
-.wavi-lights .dot {
-  width: 0.67cqw;
-  height: 0.67cqw;
-}
-
-.wavi-tabs {
-  position: absolute;
-  left: 8.9%;
-  top: 2.67%;
+  left: calc(80 * var(--u));
+  bottom: calc(24 * var(--u));
+  height: calc(40 * var(--u));
   display: flex;
   align-items: center;
-  gap: 0.44cqw;
+  gap: calc(8 * var(--u));
+  white-space: nowrap;
 }
 
-.glass-track {
-  display: flex;
-  padding: 0.22cqw;
-  border-radius: 0.89cqw;
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 0.45cqw 0.9cqw -0.45cqw rgba(10, 14, 30, 0.22);
-}
-
-.preview-tab {
-  height: 1.78cqw;
+.aw-bar {
+  height: 100%;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 0.44cqw;
-  padding: 0 0.89cqw;
-  border-radius: 0.67cqw;
-  border: 0.12cqw dashed rgba(47, 111, 224, 0.65);
-  background: rgba(255, 255, 255, 0.6);
-  white-space: nowrap;
-}
-
-.glass-round {
-  width: 2.22cqw;
-  height: 2.22cqw;
-  border-radius: 0.89cqw;
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 0.45cqw 0.9cqw -0.45cqw rgba(10, 14, 30, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.glass-round svg,
-.status-round svg {
-  width: 0.9cqw;
-  height: 0.9cqw;
-}
-
-.wavi-release {
-  position: absolute;
-  left: 8.9%;
-  top: 14.67%;
-  font-size: 1.1cqw;
-  white-space: nowrap;
-}
-
-.wavi-release b {
-  color: #2f6fe0;
-}
-
-.wavi-status {
-  position: absolute;
-  left: 8.9%;
-  bottom: 4%;
-  display: flex;
-  align-items: center;
-  gap: 0.44cqw;
-  white-space: nowrap;
-}
-
-.status-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.89cqw;
-  padding: 0.22cqw 0.22cqw 0.22cqw 0.89cqw;
-  border-radius: 0.89cqw;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 0.9cqw 1.8cqw -0.9cqw rgba(10, 14, 30, 0.4);
-}
-
-.status-bar .muted {
+  gap: calc(16 * var(--u));
+  padding: calc(4 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(16 * var(--u));
   color: var(--ink-muted);
 }
 
-.status-bar .size {
-  font-size: 1.1cqw;
+.aw-bar b {
+  color: var(--ink);
 }
 
-.status-bar .copy {
-  height: 1.78cqw;
+/* The ink "Copy" button, the same in light and dark like the app's ink glass. */
+.aw-copy {
+  height: calc(32 * var(--u));
   display: flex;
   align-items: center;
-  padding: 0 0.89cqw;
-  border-radius: 0.67cqw;
+  gap: calc(8 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: calc(12 * var(--u));
   background: linear-gradient(180deg, #3a3a3e, #08080a);
   color: #ffffff;
   font-weight: 700;
-  opacity: 0.35;
 }
 
-.status-round {
-  width: 2.22cqw;
-  height: 2.22cqw;
-  border-radius: 0.89cqw;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 0.9cqw 1.8cqw -0.9cqw rgba(10, 14, 30, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
+.aw-copy svg {
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
 }
 
-.wavi-drop {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.33cqw;
-  background: rgba(60, 130, 246, 0.1);
-  box-shadow: inset 0 0 0 0.12cqw rgba(47, 111, 224, 0.55), inset 0 0 3.6cqw rgba(60, 130, 246, 0.16);
-  pointer-events: none;
-}
-
-.drag-file {
-  position: absolute;
-  left: 41%;
-  top: 43%;
-  display: flex;
-  align-items: center;
-  gap: 0.6cqw;
-  padding: 0.5cqw 1cqw 0.5cqw 0.6cqw;
-  border-radius: 0.7cqw;
-  background: rgba(214, 218, 224, 0.92);
-  box-shadow: 0 1.2cqw 2.4cqw -0.8cqw rgba(0, 0, 0, 0.5);
-  font-family: var(--mono);
-  font-size: 1.05cqw;
-  white-space: nowrap;
-  opacity: 0.95;
-}
-
-.drag-file svg {
-  width: 1.8cqw;
-  height: 2.2cqw;
-}
-
-.cursor {
-  position: absolute;
-  left: 43.5%;
-  top: 47.5%;
-  width: 1.8cqw;
-  height: 2.6cqw;
-}
-
-/* One status-bar-like line, the same capsule as the app's footer. */
+/* Shortcuts: the help panel's rows as a ruled list with no box around it, two columns on wide screens. */
 .keys-wrap {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px 80px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink-subtle);
 }
 
 .keys {
-  display: inline-flex;
-  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* KeyRow: the description on the left, the caps pushed to the right. */
+.keys li {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px 16px;
-  padding: 16px 24px;
-  border-radius: 16px;
-  background: var(--paper);
-  box-shadow: inset 0 1px 0 var(--keys-rim), 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 8px 24px -16px rgba(20, 22, 28, 0.3);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
   font-family: var(--mono);
   font-size: 16px;
   line-height: 24px;
-  color: var(--keys-text);
+  color: var(--ink-muted);
 }
 
-.keys > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.keys b {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-/* One cap per key, like the app's KeyCap: at least 24px square, radius 8, track fill, no border. */
-.keys .combo {
+/* One cap per key, like the app's KeyCap: radius 8, track fill, no border. */
+.combo {
   display: inline-flex;
   gap: 4px;
 }
 
-.keys kbd {
+.combo kbd {
+  min-width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 8px;
   display: inline-grid;
   place-items: center;
-  box-sizing: border-box;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 4px;
   border-radius: 8px;
   background: var(--fill-track);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 16px;
-  font-weight: 400;
+}
+
+.terminal {
+  margin: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  font-size: 16px;
   line-height: 24px;
 }
 
-.keys .sep {
-  color: var(--keys-separator);
+.terminal code {
+  font-family: var(--mono);
+  color: var(--ink-muted);
+}
+
+.terminal code b {
+  color: var(--ink);
+}
+
+.terminal .note {
+  font-size: 14px;
+  color: var(--ink-subtle);
+}
+
+@media (max-width: 800px) {
+  .keys {
+    grid-template-columns: 1fr;
+  }
 }
 
 .footer {
