@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Copy } from "../i18n";
 import { Card } from "./Card";
+import { Column, Grid } from "./Grid";
 import { Replay } from "./Replay";
 import { EditorScene, WaviScene } from "./Scene";
 import { Section } from "./Section";
@@ -37,10 +38,14 @@ export function Steps({ copy }: { copy: Copy }) {
   const { steps, demo } = copy;
   return (
     <Section title={steps.title}>
-      <div className="grid steps">
-        <StepCard name="Wavi" steps={steps.wavi} scene={<WaviScene copyLabel={demo.copy} copiedLabel={demo.copied} />} />
-        <StepCard name={steps.otherName} steps={steps.other} scene={<EditorScene />} />
-      </div>
+      <Grid>
+        <Column size="xl">
+          <StepCard name="Wavi" steps={steps.wavi} scene={<WaviScene copyLabel={demo.copy} copiedLabel={demo.copied} />} />
+        </Column>
+        <Column size="xl">
+          <StepCard name={steps.otherName} steps={steps.other} scene={<EditorScene />} />
+        </Column>
+      </Grid>
       <Replay copy={copy} note={steps.note} />
     </Section>
   );

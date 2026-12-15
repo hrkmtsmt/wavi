@@ -1,4 +1,5 @@
 import type { Copy } from "../i18n";
+import { Column, Grid } from "./Grid";
 import { KeyCombo } from "./KeyCombo";
 import { Section } from "./Section";
 
@@ -14,14 +15,16 @@ export function Keys({ copy }: { copy: Copy }) {
   ];
   return (
     <Section title={copy.shortcuts}>
-      <ul className="keys">
+      <Grid type="ul">
         {items.map(([keys, label]) => (
-          <li key={label} className="card">
-            <span>{label}</span>
-            <KeyCombo keys={keys} />
-          </li>
+          <Column key={label} type="li" size="md">
+            <div className="card key">
+              <span>{label}</span>
+              <KeyCombo keys={keys} />
+            </div>
+          </Column>
         ))}
-      </ul>
+      </Grid>
     </Section>
   );
 }
@@ -40,7 +43,7 @@ if (import.meta.vitest) {
 
     it("labels the shortcuts in the page's language", () => {
       const { container } = render(<Keys copy={copy.ja} />);
-      const labels = [...container.querySelectorAll(".keys li > span:first-child")].map((label) => label.textContent);
+      const labels = [...container.querySelectorAll(".key > span:first-child")].map((label) => label.textContent);
       expect(labels).toEqual(["開く", "新規", "貼り付け", "全部コピー", "タブを閉じる", "設定"]);
     });
   });

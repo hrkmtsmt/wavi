@@ -1,5 +1,6 @@
 import type { Copy } from "../i18n";
 import { AppWindow } from "./AppWindow";
+import { Container } from "./Container";
 import { DownloadButton } from "./DownloadButton";
 import { Lines } from "./Lines";
 
@@ -7,22 +8,24 @@ import { Lines } from "./Lines";
 export function Hero({ copy }: { copy: Copy }) {
   return (
     <section id="top" className="hero">
-      <div className="hero-text">
-        <div className="hero-heading">
-          <p className="category">{copy.category}</p>
-          <h1>
-            <Lines lines={copy.headline} />
-          </h1>
+      <Container>
+        <div className="hero-text">
+          <div className="hero-heading">
+            <p className="category">{copy.category}</p>
+            <h1>
+              <Lines lines={copy.headline} />
+            </h1>
+          </div>
+          <p className="lead">
+            <Lines lines={copy.lead} />
+          </p>
+          <DownloadButton copy={copy} place="top" />
         </div>
-        <p className="lead">
-          <Lines lines={copy.lead} />
-        </p>
-        <DownloadButton copy={copy} place="top" />
-      </div>
-      <div className="hero-window">
-        <p>{copy.demo.hint}</p>
-        <AppWindow copy={copy} />
-      </div>
+        <div className="hero-window">
+          <p>{copy.demo.hint}</p>
+          <AppWindow copy={copy} />
+        </div>
+      </Container>
     </section>
   );
 }
@@ -51,7 +54,7 @@ if (import.meta.vitest) {
 
     it("puts the app window after the text", () => {
       const { container } = render(<Hero copy={copy.ja} />);
-      expect([...(container.querySelector(".hero")?.children ?? [])].map((child) => child.className)).toEqual(["hero-text", "hero-window"]);
+      expect([...(container.querySelector(".container")?.children ?? [])].map((child) => child.className)).toEqual(["hero-text", "hero-window"]);
       expect(screen.getByRole("group", { name: copy.ja.demo.label })).toBeTruthy();
     });
 

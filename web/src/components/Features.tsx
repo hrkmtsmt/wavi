@@ -2,28 +2,31 @@ import { CheckIcon } from "@primer/octicons-react";
 import type { ReactNode } from "react";
 import type { Copy, Feature } from "../i18n";
 import { Card } from "./Card";
+import { Column, type ColumnSize, Grid } from "./Grid";
 import { Lines } from "./Lines";
 import { Section } from "./Section";
 
 /** Every feature has the same parts: a title, two lines of text and one line that shows it. */
-function FeatureCard({ feature, children }: { feature: Feature; children: ReactNode }) {
+function FeatureCard({ feature, size = "xl", children }: { feature: Feature; size?: ColumnSize; children: ReactNode }) {
   return (
-    <Card title={feature.title}>
-      <p>
-        <Lines lines={feature.text} />
-      </p>
-      <div className="sample">{children}</div>
-    </Card>
+    <Column size={size}>
+      <Card title={feature.title}>
+        <p>
+          <Lines lines={feature.text} />
+        </p>
+        <div className="sample">{children}</div>
+      </Card>
+    </Column>
   );
 }
 
-/** What Wavi makes easier. */
+/** What Wavi makes easier. The last card takes a whole row, so an odd number of them leaves no hole. */
 export function Features({ copy }: { copy: Copy }) {
   const { features } = copy;
   const [kind, size, lines, encoding] = features.size.status;
   return (
     <Section title={features.title}>
-      <div className="grid">
+      <Grid>
         <FeatureCard feature={features.size}>
           <span>{kind}</span>
           <b>{size}</b>
@@ -47,13 +50,13 @@ export function Features({ copy }: { copy: Copy }) {
             $ <b>wv</b> ./build.log
           </span>
         </FeatureCard>
-        <FeatureCard feature={features.vim}>
+        <FeatureCard feature={features.vim} size="full">
           <b>NORMAL</b>
           <span>hjkl</span>
           <span>ci"</span>
           <span>dd</span>
         </FeatureCard>
-      </div>
+      </Grid>
     </Section>
   );
 }

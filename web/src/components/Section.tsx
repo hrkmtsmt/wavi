@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
+import { Container } from "./Container";
 
-/** A section of the page: its heading, then its content, on the page's left edge. */
+/** A section of the page: its heading, then its content, in a Container. */
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="section">
-      <h2>{title}</h2>
-      {children}
+      <Container>
+        <h2>{title}</h2>
+        {children}
+      </Container>
     </section>
   );
 }

@@ -49,7 +49,7 @@ export function startRace(root: HTMLElement): void {
     },
     { threshold: 0.5 },
   );
-  observer.observe(cards[0].parentElement ?? root);
+  observer.observe(cards[0].closest(".grid") ?? root);
 }
 
 if (import.meta.vitest) {

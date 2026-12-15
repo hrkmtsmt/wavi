@@ -12,7 +12,7 @@ import { Steps } from "./Steps";
 /** The page, in the order a visitor asks: what is it and how does it work, what gets easier, how is it different, what won't it do, how do I use it, is there a catch, how do I start. */
 export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
-    <>
+    <div className="root">
       <Header copy={copy} otherLanguageHref={otherLanguageHref} />
       <main>
         <Hero copy={copy} />
@@ -24,7 +24,7 @@ export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHre
         <Closing copy={copy} />
       </main>
       <Footer copy={copy} otherLanguageHref={otherLanguageHref} />
-    </>
+    </div>
   );
 }
 
@@ -36,7 +36,7 @@ if (import.meta.vitest) {
   describe("Home", () => {
     it("has a header, one main and a footer, in that order", () => {
       const { container } = render(<Home copy={copy.ja} otherLanguageHref="/en/" />);
-      expect([...container.children].map((element) => element.tagName)).toEqual(["HEADER", "MAIN", "FOOTER"]);
+      expect([...container.querySelector(".root")!.children].map((element) => element.tagName)).toEqual(["HEADER", "MAIN", "FOOTER"]);
       expect(screen.getAllByRole("main")).toHaveLength(1);
     });
 

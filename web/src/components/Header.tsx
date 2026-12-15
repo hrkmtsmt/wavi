@@ -1,6 +1,7 @@
 import { MarkGithubIcon } from "@primer/octicons-react";
 import type { Copy } from "../i18n";
 import { repository } from "../site";
+import { Container } from "./Container";
 import { LanguageLink } from "./LanguageLink";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -9,18 +10,20 @@ import { ThemeToggle } from "./ThemeToggle";
 export function Header({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
     <header className="header">
-      <a className="logo" href="#top">
-        <Logo size={40} />
-        <span>Wavi</span>
-      </a>
-      <div className="header-end">
-        {/* GitHub's mark, in the page's ink, as GitHub's logo guidelines allow for a link to GitHub: https://brand.github.com/foundations/logo */}
-        <a className="icon-button" href={repository} aria-label="GitHub" title="GitHub">
-          <MarkGithubIcon size={16} aria-hidden="true" />
+      <Container>
+        <a className="logo" href="#top">
+          <Logo size={40} />
+          <span>Wavi</span>
         </a>
-        <LanguageLink copy={copy} href={otherLanguageHref} />
-        <ThemeToggle copy={copy} />
-      </div>
+        <div className="header-end">
+          {/* GitHub's mark, in the page's ink, as GitHub's logo guidelines allow for a link to GitHub: https://brand.github.com/foundations/logo */}
+          <a className="icon-button" href={repository} aria-label="GitHub" title="GitHub">
+            <MarkGithubIcon size={16} aria-hidden="true" />
+          </a>
+          <LanguageLink copy={copy} href={otherLanguageHref} />
+          <ThemeToggle copy={copy} />
+        </div>
+      </Container>
     </header>
   );
 }

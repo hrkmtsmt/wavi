@@ -94,16 +94,79 @@ h3 {
   font-size: 16px;
 }
 
+/* The layout, like hrkmtsmt's own UI: the root keeps 64 between the parts of the page, a container keeps their width and edges, and a grid lines up what is inside on columns. */
+.root,
+.root > main {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* A grid too, so what is in a column is as tall as its row. */
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 32px;
+    gap: 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .column-xl,
+  .column-md {
+    grid-column: span 4;
+  }
+}
+
+/* 12 columns start at 1024px, not at that UI's 768px, where "Copy all" and its three caps don't fit in a third. */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .column-xl {
+    grid-column: span 6;
+  }
+}
+
 /* Header, 64 tall and kept at the top: icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right. */
 .header {
   position: sticky;
   top: 0;
   z-index: 1;
   height: 64px;
-  padding: 0 max(24px, calc((100% - 1072px) / 2));
   background: var(--surface);
-  box-sizing: border-box;
   display: flex;
+  align-items: center;
+}
+
+.header .container {
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -155,17 +218,6 @@ h3 {
 .theme-toggle[aria-pressed="true"] .moon,
 .theme-toggle[aria-pressed="false"] .sun {
   display: none;
-}
-
-/* The text, then the app window below it as wide as the page, at every width. */
-.hero {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 40px 24px 64px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
 }
 
 /* The category line, heading, description and the one download button, all on the left edge. */
@@ -469,17 +521,6 @@ button.copy-ink:disabled {
   visibility: visible;
 }
 
-/* A section: its heading, then its content. */
-.section {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px 64px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
 .section p {
   margin: 0;
   font-size: 16px;
@@ -492,19 +533,6 @@ button.copy-ink:disabled {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Cards side by side, two to a row. */
-.grid,
-.keys {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-}
-
-/* The last of an odd number of cards takes the whole row, so there is no hole next to it. */
-.grid > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .card,
@@ -550,11 +578,20 @@ button.copy-ink:disabled {
   gap: 8px;
 }
 
-.steps,
+.step-card,
 .not-doing {
   font-family: var(--mono);
   font-size: 16px;
   line-height: 24px;
+}
+
+/* As tall as the card next to it, with the scene and the steps at the bottom, so they line up when only one title wraps. */
+.column > .step-card:not(.card) {
+  display: grid;
+}
+
+.step-card:not(.card) h3 {
+  margin-bottom: auto;
 }
 
 /* The steps played side by side: a small drawn window, the step it is on, and one segment per step. Parts that aren't in the current step have data-off (src/race.ts). */
@@ -1097,23 +1134,13 @@ button.copy-ink:disabled {
 }
 
 /* The second download button, under a last line. */
-.closing {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px 64px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+.closing .container {
   align-items: flex-start;
   gap: 16px;
 }
 
 /* Shortcuts: one per surface, with the description on the left and the caps pushed to the right, like KeyRow. */
-.keys {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.keys li {
+.card.key {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -1143,34 +1170,19 @@ button.copy-ink:disabled {
   font-size: 16px;
 }
 
-@media (max-width: 800px) {
-  .grid,
-  .keys {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  /* Closer together, so six shortcuts don't fill a phone's screen. */
-  .keys {
-    gap: 16px;
-  }
-}
-
 .footer {
   border-radius: 16px 16px 0 0;
   background: var(--card);
 }
 
-.footer div {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 32px 24px 48px;
-  box-sizing: border-box;
-  display: flex;
+.footer .container {
+  padding-top: 32px;
+  padding-bottom: 48px;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
   font-size: 12px;
   line-height: 16px;
   color: var(--ink-subtle);

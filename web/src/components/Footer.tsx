@@ -1,10 +1,11 @@
 import type { Copy } from "../i18n";
+import { Container } from "./Container";
 
 /** The name's note on the left; the other language and the copyright on the right. */
 export function Footer({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
     <footer className="footer">
-      <div>
+      <Container>
         <span>{copy.footerNote}</span>
         <span className="footer-end">
           <a href={otherLanguageHref} hrefLang={copy.lang === "ja" ? "en" : "ja"} lang={copy.lang === "ja" ? "en" : "ja"}>
@@ -12,7 +13,7 @@ export function Footer({ copy, otherLanguageHref }: { copy: Copy; otherLanguageH
           </a>
           <span>© 2026 hrkmtsmt</span>
         </span>
-      </div>
+      </Container>
     </footer>
   );
 }

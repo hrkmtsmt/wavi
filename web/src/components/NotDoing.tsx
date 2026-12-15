@@ -1,6 +1,7 @@
 import { AppsIcon, CodeIcon, EyeIcon, FileDirectoryIcon, GitBranchIcon, ListOrderedIcon, PlugIcon, SparkleIcon, ToolsIcon } from "@primer/octicons-react";
 import type { ReactNode } from "react";
 import type { Copy } from "../i18n";
+import { Column, Grid } from "./Grid";
 import { Replay } from "./Replay";
 import { Section } from "./Section";
 import { TrafficLights } from "./TrafficLights";
@@ -81,20 +82,24 @@ export function NotDoing({ copy }: { copy: Copy }) {
   const { notDoing } = copy;
   return (
     <Section title={notDoing.title}>
-      <div className="step-card card">
-        <TidyWindow />
-        <ul className="not-doing">
-          {notDoing.items.map((item, index) => {
-            const Icon = icons[index];
-            return (
-              <li key={item} data-from={index + 1}>
-                <Icon size={16} aria-hidden="true" />
-                {item}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <Grid>
+        <Column size="full">
+          <div className="step-card card">
+            <TidyWindow />
+            <ul className="not-doing">
+              {notDoing.items.map((item, index) => {
+                const Icon = icons[index];
+                return (
+                  <li key={item} data-from={index + 1}>
+                    <Icon size={16} aria-hidden="true" />
+                    {item}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Column>
+      </Grid>
       <Replay copy={copy} note={notDoing.note} />
     </Section>
   );
