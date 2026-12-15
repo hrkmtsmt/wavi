@@ -61,6 +61,11 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* ⌘, ⇧ and □ in body text, in the font the shortcuts and samples get them from. */
+.symbols {
+  font-family: var(--mono);
+}
+
 /* For screen readers only. */
 .visually-hidden {
   position: absolute;
