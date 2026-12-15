@@ -113,7 +113,7 @@ if (import.meta.vitest) {
       fireEvent.click(demo.tab("名称未設定"));
       expect(demo.tab("名称未設定").getAttribute("aria-pressed")).toBe("true");
       expect(demo.text().value).toBe("");
-      expect(demo.info()).toEqual(["TEXT", "0 B", "0 行", "UTF-8"]);
+      expect(demo.info()).toEqual(["TEXT", "0 B", "0行", "UTF-8"]);
       fireEvent.click(demo.tab("webhook-event.json"));
       expect(demo.text().value).toBe("edited");
     });
