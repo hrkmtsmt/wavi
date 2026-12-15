@@ -94,7 +94,11 @@ h3 {
   font-size: 16px;
 }
 
-/* The layout, like hrkmtsmt's own UI: the root keeps 64 between the parts of the page, a container keeps their width and edges, and a grid lines up what is inside on columns. */
+/* The layout, like hrkmtsmt's own UI: the root keeps 64 between the parts of the page, a container keeps their width and edges, and a grid lines up what is inside on columns. --gap is the space between things and at the page's edges: 24px on a phone, 32px from 640px. */
+:root {
+  --gap: 24px;
+}
+
 .root,
 .root > main {
   display: flex;
@@ -106,17 +110,17 @@ h3 {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--gap);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--gap);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--gap);
 }
 
 /* A grid too, so what is in a column is as tall as its row. */
@@ -127,14 +131,12 @@ h3 {
 }
 
 @media (min-width: 640px) {
-  .container {
-    padding: 0 32px;
-    gap: 32px;
+  :root {
+    --gap: 32px;
   }
 
   .grid {
     grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 32px;
   }
 
   .column-xl,
@@ -225,7 +227,7 @@ h3 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: var(--gap);
 }
 
 .hero-window {
@@ -1130,7 +1132,6 @@ button.copy-ink:disabled {
 /* The second download button, under a last line. */
 .closing .container {
   align-items: flex-start;
-  gap: 16px;
 }
 
 /* Shortcuts: one per surface, with the description on the left and the caps pushed to the right, like KeyRow. */
