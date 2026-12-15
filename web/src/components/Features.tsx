@@ -47,6 +47,12 @@ export function Features({ copy }: { copy: Copy }) {
             $ <b>wv</b> ./build.log
           </span>
         </FeatureCard>
+        <FeatureCard feature={features.vim}>
+          <b>NORMAL</b>
+          <span>hjkl</span>
+          <span>ci"</span>
+          <span>dd</span>
+        </FeatureCard>
       </div>
     </Section>
   );
@@ -58,7 +64,7 @@ if (import.meta.vitest) {
   const { copy, locales } = await import("../i18n");
 
   describe("Features", () => {
-    it("has the four features under one heading", () => {
+    it("has the five features under one heading", () => {
       render(<Features copy={copy.ja} />);
       expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(copy.ja.features.title);
       expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
@@ -66,13 +72,14 @@ if (import.meta.vitest) {
         "全角スペースが、見える。",
         "押すだけで、全部コピー。",
         "ターミナルからも、開く。",
+        "Vimのキーでも、直せる。",
       ]);
     });
 
     it.each(locales)("builds every card the same way: a title, two lines of text and a sample (%s)", (locale) => {
       const { container } = render(<Features copy={copy[locale]} />);
       const cards = [...container.querySelectorAll(".card")];
-      expect(cards).toHaveLength(4);
+      expect(cards).toHaveLength(5);
       for (const card of cards) {
         expect([...card.children].map((part) => part.tagName)).toEqual(["H3", "P", "DIV"]);
         expect(card.querySelectorAll("p br")).toHaveLength(1);

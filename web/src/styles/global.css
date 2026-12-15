@@ -502,6 +502,11 @@ button.copy-ink:disabled {
   gap: 32px;
 }
 
+/* The last of an odd number of cards takes the whole row, so there is no hole next to it. */
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .card,
 .accordion details {
   border-radius: 16px;

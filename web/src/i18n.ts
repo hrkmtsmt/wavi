@@ -45,6 +45,7 @@ export type Copy = {
     fullWidthSpace: Feature;
     copyAll: Feature;
     terminal: Feature;
+    vim: Feature;
   };
   steps: { title: string; wavi: string[]; otherName: string; other: string[]; again: string; stop: string; note: string };
   notDoing: { title: string; items: string[]; note: string };
@@ -117,6 +118,7 @@ export const copy: Record<Locale, Copy> = {
       fullWidthSpace: { title: "全角スペースが、見える。", text: ["動かない設定ファイルの犯人を、", "目をこらして探さなくていい。"] },
       copyAll: { title: "押すだけで、全部コピー。", text: ["全選択はいらない。", "⌘⇧Cでも同じ。"] },
       terminal: { title: "ターミナルからも、開く。", text: ["Finderに戻らず、そのまま中身を見る。", "はじめに、アプリの「?」から入れる。"] },
+      vim: { title: "Vimのキーでも、直せる。", text: ["いつもの指の動きで、そのまま直す。", "はじめに、アプリの設定でオンにする。"] },
     },
     steps: {
       title: "コピーするまでが、短い。",
@@ -194,6 +196,7 @@ export const copy: Record<Locale, Copy> = {
       fullWidthSpace: { title: "Full-width spaces show up.", text: ["Unseen, they break config files.", "Wavi marks each one with a □."] },
       copyAll: { title: "One press copies it all.", text: ["No need to select everything.", "⌘⇧C does the same."] },
       terminal: { title: "Opens from the terminal, too.", text: ["No going back to Finder.", "Get wv from “?” in the app."] },
+      vim: { title: "Edit with Vim keys.", text: ["Your fingers already know how.", "Turn them on once in Settings."] },
     },
     steps: {
       title: "Fewer steps to a copy.",
