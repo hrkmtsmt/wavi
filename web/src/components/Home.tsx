@@ -9,17 +9,17 @@ import { Keys } from "./Keys";
 import { NotDoing } from "./NotDoing";
 import { Steps } from "./Steps";
 
-/** The page, in the order a visitor asks: what is it and how does it work, how do I use it, what gets easier, how is it different, what won't it do, is there a catch, how do I start. */
+/** The page, in the order a visitor asks: what is it and how does it work, what gets easier, how is it different, what won't it do, how do I use it, is there a catch, how do I start. */
 export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
     <>
       <Header copy={copy} otherLanguageHref={otherLanguageHref} />
       <main>
         <Hero copy={copy} />
-        <Keys copy={copy} />
         <Features copy={copy} />
         <Steps copy={copy} />
         <NotDoing copy={copy} />
+        <Keys copy={copy} />
         <Faq copy={copy} />
         <Closing copy={copy} />
       </main>
@@ -45,10 +45,10 @@ if (import.meta.vitest) {
       render(<Home copy={text} otherLanguageHref="/" />);
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
       expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual([
-        text.shortcuts,
         text.features.title,
         text.steps.title,
         text.notDoing.title,
+        text.shortcuts,
         text.faq.title,
         text.closing,
       ]);
