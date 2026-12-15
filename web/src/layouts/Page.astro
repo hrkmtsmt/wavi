@@ -80,6 +80,14 @@ const image = new URL("/og.png", Astro.site).href;
   </head>
   <body>
     <Home copy={text} otherLanguageHref={getRelativeLocaleUrl(other)} />
+    <!-- Astro bundles this one (https://docs.astro.build/en/guides/client-side-scripts/). It runs the app window in the hero and the drawings that play step by step. -->
+    <script>
+      import { startDemo } from "../demo";
+      import { startRace } from "../race";
+      const root = document.querySelector<HTMLElement>(".app-window");
+      if (root) startDemo(root);
+      for (const section of document.querySelectorAll<HTMLElement>(".section:has(.race-button)")) startRace(section);
+    </script>
     <!-- The header toggle. Picking the scheme the OS already uses forgets the choice, so the page follows the OS again. -->
     <script is:inline>
       (() => {
