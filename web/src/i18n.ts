@@ -188,12 +188,12 @@ export const copy: Record<Locale, Copy> = {
       title: "Look, fix, done.",
       size: {
         title: "See how big it is, right away.",
-        text: ["Type, size, lines and encoding.", "Know if it’ll paste before you copy."],
+        text: ["Type, size, lines and encoding.", "Know if it fits before pasting."],
         status: ["LOG", "240 KB", "3120 lines", "UTF-8"],
       },
       fullWidthSpace: { title: "Full-width spaces show up.", text: ["Unseen, they break config files.", "Wavi marks each one with a □."] },
       copyAll: { title: "One press copies it all.", text: ["No need to select everything.", "⌘⇧C does the same."] },
-      terminal: { title: "Opens from the terminal, too.", text: ["No going back to Finder.", "Install wv once, from “?” in the app."] },
+      terminal: { title: "Opens from the terminal, too.", text: ["No going back to Finder.", "Get wv from “?” in the app."] },
     },
     steps: {
       title: "Fewer steps to a copy.",

@@ -20,7 +20,8 @@
   --primary: light-dark(#101010, #f1f1f1);
   --on-primary: light-dark(#f1f1f1, #101010);
   --mono: "JetBrains Mono", "GenJyuuGothic Monospace", "M PLUS Rounded 1c", monospace;
-  --sans: "Noto Sans JP", system-ui, sans-serif;
+  /* Latin letters and digits are JetBrains Mono everywhere; body text only takes its Japanese from Noto Sans JP. */
+  --sans: "JetBrains Mono", "Noto Sans JP", monospace;
 }
 
 /* Anchors stop below the header, which stays at the top. */
