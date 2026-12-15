@@ -1,7 +1,7 @@
-import { SquareFillIcon, SyncIcon } from "@primer/octicons-react";
 import type { ReactNode } from "react";
 import type { Copy } from "../i18n";
 import { Card } from "./Card";
+import { Replay } from "./Replay";
 import { EditorScene, WaviScene } from "./Scene";
 import { Section } from "./Section";
 
@@ -41,19 +41,7 @@ export function Steps({ copy }: { copy: Copy }) {
         <StepCard name="Wavi" steps={steps.wavi} scene={<WaviScene copyLabel={demo.copy} copiedLabel={demo.copied} />} />
         <StepCard name={steps.otherName} steps={steps.other} scene={<EditorScene />} />
       </div>
-      <div className="race-foot">
-        <button type="button" className="race-button" hidden>
-          <span className="race-again">
-            <SyncIcon size={16} aria-hidden="true" />
-            {steps.again}
-          </span>
-          <span className="race-stop">
-            <SquareFillIcon size={16} aria-hidden="true" />
-            {steps.stop}
-          </span>
-        </button>
-        <p>{steps.note}</p>
-      </div>
+      <Replay copy={copy} note={steps.note} />
     </Section>
   );
 }

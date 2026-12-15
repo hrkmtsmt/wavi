@@ -129,7 +129,7 @@ export const copy: Record<Locale, Copy> = {
     },
     notDoing: {
       title: "やらないこと。",
-      items: ["行番号", "シンタックスハイライト", "プレビュー", "プロジェクト管理", "拡張機能", "AI 補完", "Git 連携"],
+      items: ["拡張機能", "プロジェクト管理", "行番号", "AI 補完", "プレビュー", "Git 連携", "シンタックスハイライト"],
       note: "それは、いつものエディタの仕事です。",
     },
     faq: {
@@ -206,7 +206,7 @@ export const copy: Record<Locale, Copy> = {
     },
     notDoing: {
       title: "What Wavi doesn’t do.",
-      items: ["Line numbers", "Syntax highlighting", "Previews", "Project management", "Extensions", "AI completion", "Git integration"],
+      items: ["Extensions", "Project management", "Line numbers", "AI completion", "Previews", "Git integration", "Syntax highlighting"],
       note: "That’s your usual editor’s job.",
     },
     faq: {

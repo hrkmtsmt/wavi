@@ -1,4 +1,4 @@
-/** How long each step shows. Both sides take the same time per step, so only the number of steps differs. */
+/** How long each step shows. It is the same everywhere, so two cards side by side differ only in their number of steps. */
 const stepDuration = 900;
 
 /** Whether a part of a scene shows at a step: from its first step until just before another. */
@@ -21,7 +21,7 @@ function show(card: HTMLElement, step: number): void {
   if (count) count.textContent = `${current} / ${steps.length}`;
 }
 
-/** Plays the steps of both cards side by side, once when they come into view and again from the button. The page already shows the last step, which stays as it is for visitors who prefer less motion and without JavaScript. */
+/** Plays the steps of a section's cards, side by side when there are two, once when they come into view and again from the button. The page already shows the last step, which stays as it is for visitors who prefer less motion and without JavaScript. */
 export function startRace(root: HTMLElement): void {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cards = [...root.querySelectorAll<HTMLElement>(".step-card")];

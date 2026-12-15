@@ -1,6 +1,6 @@
 # Wavi website
 
-The homepage for Wavi, built with [Astro](https://astro.build/) and React components. Every page is static HTML: no component uses a `client:` directive. Apart from Google Analytics, which loads only on the production domain, the only JavaScript is two small inline scripts in `src/layouts/Page.astro` for the light/dark toggle, `src/demo.ts` for the app window in the hero and `src/race.ts` for the steps played side by side.
+The homepage for Wavi, built with [Astro](https://astro.build/) and React components. Every page is static HTML: no component uses a `client:` directive. Apart from Google Analytics, which loads only on the production domain, the only JavaScript is two small inline scripts in `src/layouts/Page.astro` for the light/dark toggle, `src/demo.ts` for the app window in the hero and `src/race.ts` for the two drawings that play step by step.
 
 - Japanese at `/`, English at `/en/`. All wording is in `src/i18n.ts`.
 - Light and dark follow the OS until the visitor picks one with the header toggle; the choice is kept in `localStorage`. The app window in the hero follows the same choice.
@@ -8,7 +8,7 @@ The homepage for Wavi, built with [Astro](https://astro.build/) and React compon
 - The sections answer a visitor's questions in order; `src/components/Home.tsx` lists them. Everything is left-aligned and monotone; the green of a finished copy is the only color.
 - The look comes from hrkmtsmt's own UI in [archive.hrkmtsmt.me](https://github.com/hrkmtsmt/archive.hrkmtsmt.me/tree/main/frontend/app/components) (Card, LinkButton, DetailLink, headings, footer), rewritten here in plain CSS and with black as the primary color. The app window keeps the app's look.
 - Visitors can edit and copy in the hero's app window. It counts bytes and lines the way the app does (`src/statistics.ts`), and it neither sends nor stores what is typed, so a reload starts over.
-- The steps to a copy play side by side once when they come into view (`src/race.ts`). With reduced motion, or without JavaScript, the page shows the last step.
+- The steps to a copy, and the editor that loses its parts, each play once when they come into view (`src/race.ts`). With reduced motion, or without JavaScript, the page shows the last step.
 - The two download buttons have their own ids, `download-top` and `download-bottom`, which Google Analytics receives as `link_id` with its automatic [`file_download` event](https://support.google.com/analytics/answer/9216061).
 
 ## Develop
