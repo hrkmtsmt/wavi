@@ -79,9 +79,9 @@ const webhookEvent = `{
 export const copy: Record<Locale, Copy> = {
   ja: {
     lang: "ja",
-    title: "Wavi・無料のmacOS用軽量テキストエディタ",
+    title: "Wavi|無料のmacOS用軽量テキストエディタ",
     description: "落としたファイルも、貼ったログも。開いた瞬間に、サイズと中身がわかる。無料のmacOS用軽量テキストエディタ。",
-    category: "macOS用軽量テキストエディタ・無料",
+    category: "無料のmacOS用軽量テキストエディタ",
     headline: ["エディタを立ち上げる", "ほどでもない時に。"],
     lead: ["落としたファイルも、貼ったログも。", "開いた瞬間に、サイズと中身がわかる。"],
     download: "無料でダウンロード",
@@ -121,7 +121,7 @@ export const copy: Record<Locale, Copy> = {
     steps: {
       title: "コピーするまでが、短い。",
       wavi: ["開く", "貼り付ける", "直す", "コピー"],
-      otherName: "いつものエディタ（例）",
+      otherName: "いつものエディタ(例)",
       other: ["起動を待つ", "前回のプロジェクトが開く", "新しいファイルを作る", "貼り付ける", "直す", "全部選ぶ", "コピー"],
       again: "もう一度見る",
       stop: "止める",
@@ -135,16 +135,16 @@ export const copy: Record<Locale, Copy> = {
     faq: {
       title: "よくある質問。",
       items: [
-        { question: "無料ですか？", answer: "無料です。すべての機能を使えます。" },
-        { question: "開いた中身は、どこかに送られますか？", answer: "送りません。Waviに通信する機能はありません。" },
-        { question: "どのMacで動きますか？", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
+        { question: "無料ですか?", answer: "無料です。すべての機能を使えます。" },
+        { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
+        { question: "どのMacで動きますか?", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
         {
-          question: "最初に開けないときは？",
+          question: "最初に開けないときは?",
           answer:
             "Appleの開発者署名を付けていないため、最初の一度だけmacOSに止められます。システム設定の「プライバシーとセキュリティ」で「このまま開く」を押すと、次からは普通に開きます。",
-          link: { text: "手順を見る（英語）", href: firstLaunchGuide },
+          link: { text: "手順を見る(英語)", href: firstLaunchGuide },
         },
-        { question: "なんて読むの？", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
+        { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
     },
     closing: "次に、ログを落とした時に。",

@@ -524,6 +524,9 @@ button.copy-ink:disabled {
   border-radius: 8px;
   background: var(--surface);
   color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 24px;
 }
 
 .sample b {
@@ -536,7 +539,6 @@ button.copy-ink:disabled {
   gap: 8px;
 }
 
-.sample,
 .steps,
 .not-doing {
   font-family: var(--mono);
@@ -809,26 +811,18 @@ button.copy-ink:disabled {
 .not-doing li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   height: 32px;
-  padding: 0 12px;
+  padding: 0 8px;
   border-radius: 8px;
   background: var(--surface);
-  font-size: 14px;
+  font-size: 12px;
   transition: color 200ms ease-out;
 }
 
 .not-doing li:not([data-off]) {
   color: var(--ink-muted);
   text-decoration: line-through;
-}
-
-@media (max-width: 800px) {
-  .not-doing li {
-    gap: 4px;
-    padding: 0 8px;
-    font-size: 12px;
-  }
 }
 
 /* The full editor that loses its parts (NotDoing). --code-left is where the text starts with everything there. */
@@ -1159,10 +1153,6 @@ button.copy-ink:disabled {
   /* Closer together, so six shortcuts don't fill a phone's screen. */
   .keys {
     gap: 16px;
-  }
-
-  .sample {
-    column-gap: 8px;
   }
 }
 
