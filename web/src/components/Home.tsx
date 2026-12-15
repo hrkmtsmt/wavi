@@ -1,10 +1,15 @@
 import type { Copy } from "../i18n";
+import { Closing } from "./Closing";
+import { Faq } from "./Faq";
+import { Features } from "./Features";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Keys } from "./Keys";
+import { NotDoing } from "./NotDoing";
+import { Steps } from "./Steps";
 
-/** The adopted design's "ホームページ（左寄せ）" and SPEC 8: these sections only, in this order. */
+/** The page, in the order a visitor asks: what is it and how does it work, how do I use it, what gets easier, how is it different, what won't it do, is there a catch, how do I start. */
 export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHref: string }) {
   return (
     <>
@@ -12,6 +17,11 @@ export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHre
       <main>
         <Hero copy={copy} />
         <Keys copy={copy} />
+        <Features copy={copy} />
+        <Steps copy={copy} />
+        <NotDoing copy={copy} />
+        <Faq copy={copy} />
+        <Closing copy={copy} />
       </main>
       <Footer copy={copy} otherLanguageHref={otherLanguageHref} />
     </>
@@ -21,7 +31,7 @@ export function Home({ copy, otherLanguageHref }: { copy: Copy; otherLanguageHre
 if (import.meta.vitest) {
   const { describe, expect, it } = import.meta.vitest;
   const { render, screen } = await import("@testing-library/react");
-  const { copy } = await import("../i18n");
+  const { copy, locales } = await import("../i18n");
 
   describe("Home", () => {
     it("has a header, one main and a footer, in that order", () => {
@@ -30,10 +40,23 @@ if (import.meta.vitest) {
       expect(screen.getAllByRole("main")).toHaveLength(1);
     });
 
-    it("has one heading, the headline", () => {
-      render(<Home copy={copy.en} otherLanguageHref="/" />);
-      expect(screen.getAllByRole("heading")).toHaveLength(1);
-      expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(copy.en.headline.join(""));
+    it.each(locales)("has one top heading and a heading for each section, in order (%s)", (locale) => {
+      const text = copy[locale];
+      render(<Home copy={text} otherLanguageHref="/" />);
+      expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+      expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual([
+        text.shortcuts,
+        text.features.title,
+        text.steps.title,
+        text.notDoing.title,
+        text.faq.title,
+        text.closing,
+      ]);
+    });
+
+    it("has two download buttons that Analytics can tell apart", () => {
+      render(<Home copy={copy.ja} otherLanguageHref="/en/" />);
+      expect(screen.getAllByRole("link", { name: copy.ja.download }).map((link) => link.id)).toEqual(["download-top", "download-bottom"]);
     });
   });
 }

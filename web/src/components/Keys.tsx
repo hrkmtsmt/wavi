@@ -1,6 +1,8 @@
 import type { Copy } from "../i18n";
+import { KeyCombo } from "./KeyCombo";
+import { Section } from "./Section";
 
-/** The shortcuts of the app's help panel as a ruled list with no box around it: the description on the left and one cap per key on the right, like the app's KeyRow and KeyCap. The wv command follows on its own line. */
+/** The shortcuts of the app's help panel as a ruled list with no box around it: the description on the left and the keys on the right, like the app's KeyRow. */
 export function Keys({ copy }: { copy: Copy }) {
   const items: [string[], string][] = [
     [["⌘", "O"], copy.keys.open],
@@ -11,28 +13,16 @@ export function Keys({ copy }: { copy: Copy }) {
     [["⌘", ","], copy.keys.settings],
   ];
   return (
-    <section className="keys-wrap">
-      <p className="kicker">{copy.shortcuts}</p>
+    <Section title={copy.shortcuts}>
       <ul className="keys">
         {items.map(([keys, label]) => (
           <li key={label}>
             <span>{label}</span>
-            <span className="combo">
-              {keys.map((key) => (
-                <kbd key={key}>{key}</kbd>
-              ))}
-            </span>
+            <KeyCombo keys={keys} />
           </li>
         ))}
       </ul>
-      <p className="terminal">
-        <span className="kicker">{copy.terminal}</span>
-        <code>
-          <b>$ wv</b> ./file.txt
-        </code>
-        <span className="note">{copy.terminalNote}</span>
-      </p>
-    </section>
+    </Section>
   );
 }
 
@@ -52,11 +42,6 @@ if (import.meta.vitest) {
       const { container } = render(<Keys copy={copy.ja} />);
       const labels = [...container.querySelectorAll(".keys li > span:first-child")].map((label) => label.textContent);
       expect(labels).toEqual(["開く", "新規", "貼り付け", "全部コピー", "タブを閉じる", "設定"]);
-    });
-
-    it("ends with the wv command", () => {
-      const { container } = render(<Keys copy={copy.en} />);
-      expect(container.querySelector(".terminal code")?.textContent).toBe("$ wv ./file.txt");
     });
   });
 }

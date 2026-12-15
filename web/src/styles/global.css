@@ -1,4 +1,4 @@
-/* Values come from the adopted design's "ホームページ（左寄せ）". Spacing uses the size tokens; the 1120px page width and the app window drawn to scale in the hero (its width and cqw units) are the exceptions SPEC 8 allows. Dark colors are the app's provisional dark values, since the design has no dark mode yet. The drawn window follows the page's light or dark, like the app follows the system. */
+/* Values come from the adopted design's "ホームページ（左寄せ）". Spacing uses the size tokens; the 1120px page width and the app window's size in the hero are the exceptions. Dark colors are the app's provisional dark values, since the design has no dark mode yet. The window follows the page's light or dark, like the app follows the system. */
 /* Light or dark follows the OS until the visitor picks one with the header toggle, which sets data-theme on <html>. Every color is a light-dark() pair, so switching only changes color-scheme. */
 :root {
   color-scheme: light dark;
@@ -8,7 +8,7 @@
   --ink-subtle: light-dark(#6b6b70, #8e8e93);
   --hairline: light-dark(#e4e4e7, #3a3a3c);
   --fill-track: light-dark(rgba(60, 60, 67, 0.08), rgba(255, 255, 255, 0.1));
-  /* The drawn app window: its background, glass bars and buttons, the raised selected tab and the small close square (Palette in Tokens.swift; the glass is approximated with flat fills). */
+  /* The app window: its background, glass bars, and the raised selected tab (Palette in Tokens.swift; the glass is approximated with flat fills). */
   --window: light-dark(#fbfbfc, #1f1f21);
   --window-edge: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.16));
   --glass: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.07));
@@ -16,7 +16,6 @@
   --glass-edge: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.06));
   --raised: light-dark(#ffffff, rgba(255, 255, 255, 0.16));
   --raised-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
-  --fill-close: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.1));
   /* The ink button turns light in dark, so it stays the strongest thing on a dark page. */
   --button-background: linear-gradient(180deg, light-dark(#3a3a3e, #ffffff) 0%, light-dark(#161618, #f2f2f4) 60%, light-dark(#08080a, #e4e4e7) 100%);
   --button-text: light-dark(#ffffff, #1c1c1e);
@@ -38,6 +37,9 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--sans);
+  /* Breaks Japanese between phrases, not inside words. */
+  word-break: auto-phrase;
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -47,6 +49,38 @@ a {
 
 a:hover {
   color: var(--ink-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* For screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 32px;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 20px;
 }
 
 /* Header: icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right. */
@@ -103,19 +137,15 @@ a:hover {
   color: var(--ink);
 }
 
-.icon-button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
 /* The moon offers dark while the page is light, and the sun offers light while it is dark. */
 .theme-toggle[aria-pressed="true"] .moon,
 .theme-toggle[aria-pressed="false"] .sun {
   display: none;
 }
 
-/* Two columns: the text on the left and the app window on the right. The window is wider than its column and runs off the page's right edge: the section spans the full width, keeps its content in the 1120px page through its padding, and clips what runs past the edge (clipping on body alone still lets phones widen the layout viewport to fit the window). On phones the window drops below the text and still runs off the right edge, so it stays big enough to read. */
+/* Two columns: the text on the left and the app window on the right. The window is wider than its column and runs off the page's right edge: the section spans the full width, keeps its content in the 1120px page through its padding, and clips what runs past the edge (clipping on body alone still lets phones widen the layout viewport to fit the window). On narrow screens the window drops below the text and fits the page, so all of it can be used. */
 .hero {
+  --edge: max(24px, calc((100vw - 1072px) / 2));
   padding: 64px max(24px, calc((100% - 1072px) / 2)) 80px;
   overflow-x: clip;
   display: grid;
@@ -133,22 +163,20 @@ a:hover {
 }
 
 .hero-window {
-  width: 860px;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 40px;
     padding-bottom: 64px;
     gap: 40px;
   }
-
-  .hero-window {
-    width: 640px;
-  }
 }
-
 
 .hero h1 {
   margin: 0;
@@ -174,8 +202,8 @@ a:hover {
 
 .hero .category {
   font-family: var(--mono);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 700;
   color: var(--ink-subtle);
 }
@@ -202,23 +230,39 @@ a:hover {
   opacity: 0.9;
 }
 
-/* The app window in the hero, drawn in the app's own points (DocumentWindowView, Tokens.swift) on a 900 × 600 window: 1 point is var(--u). */
-.app-window-frame {
-  container-type: inline-size;
-}
-
+/* The app window in the hero, in the app's own points (DocumentWindowView, Tokens.swift). Its content starts 80 from the left, or 16 where the window is narrow. */
 .app-window {
-  --u: calc(100cqw / 900);
+  --inset: 80px;
+  width: 860px;
+  height: 560px;
+  box-sizing: border-box;
   position: relative;
-  height: calc(600 * var(--u));
-  border-radius: calc(24 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 24px;
   overflow: hidden;
   background: var(--window);
-  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--window-edge), 0 calc(32 * var(--u)) calc(80 * var(--u)) calc(-16 * var(--u)) rgba(10, 12, 20, 0.35);
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--window-edge), 0 32px 80px -16px rgba(10, 12, 20, 0.35);
   font-family: var(--mono);
-  font-size: calc(12 * var(--u));
-  line-height: calc(16 * var(--u));
+  font-size: 12px;
+  line-height: 16px;
   color: var(--ink);
+}
+
+/* Everything in the window stays left of the screen's edge, even where the window runs past it. */
+.aw-top,
+.aw-text {
+  box-sizing: border-box;
+  width: min(100%, calc(100cqw + var(--edge)));
+}
+
+@media (max-width: 960px) {
+  .app-window {
+    --inset: 16px;
+    width: 100%;
+    height: 520px;
+  }
 }
 
 .dot {
@@ -237,171 +281,356 @@ a:hover {
   background: #28c840;
 }
 
-.aw-lights {
-  position: absolute;
-  left: calc(20 * var(--u));
-  top: calc(30 * var(--u));
-  display: flex;
-  gap: calc(8 * var(--u));
+.dot {
+  width: 12px;
+  height: 12px;
 }
 
-.aw-lights .dot {
-  width: calc(12 * var(--u));
-  height: calc(12 * var(--u));
-}
-
-/* TabBar: 16 from the top, 40 tall, 80 from the left, like the body text and the status bar. */
-.aw-tabs {
-  position: absolute;
-  left: calc(80 * var(--u));
-  top: calc(16 * var(--u));
-  height: calc(40 * var(--u));
+/* TabBar: 16 from the top, 40 tall. The tabs scroll sideways when they don't fit. */
+.aw-top {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: calc(8 * var(--u));
+  gap: 8px;
+  padding: 16px 16px 0 20px;
+}
+
+.aw-lights {
+  flex: none;
+  display: flex;
+  gap: 8px;
 }
 
 .aw-track,
-.aw-bar,
-.aw-round {
+.aw-bar {
   background: var(--glass);
-  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--glass-edge), 0 calc(8 * var(--u)) calc(16 * var(--u)) calc(-8 * var(--u)) rgba(10, 14, 30, 0.22);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 0.5px var(--glass-edge), 0 8px 16px -8px rgba(10, 14, 30, 0.22);
 }
 
 .aw-track {
+  min-width: 0;
   display: flex;
-  padding: calc(4 * var(--u));
-  border-radius: calc(16 * var(--u));
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .aw-tab {
-  height: calc(32 * var(--u));
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--u));
-  padding: 0 calc(16 * var(--u));
-  border-radius: calc(12 * var(--u));
+  flex: none;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   color: var(--ink-muted);
+  font: inherit;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-.aw-tab.selected {
-  padding-right: calc(8 * var(--u));
+.aw-tab:hover {
+  color: var(--ink);
+}
+
+.aw-tab[aria-pressed="true"] {
   background: var(--raised);
-  box-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) var(--raised-shadow);
+  box-shadow: 0 2px 6px var(--raised-shadow);
   color: var(--ink);
   font-weight: 700;
 }
 
-.aw-close {
-  width: calc(16 * var(--u));
-  height: calc(16 * var(--u));
-  display: grid;
-  place-items: center;
-  border-radius: calc(4 * var(--u));
-  background: var(--fill-close);
-  color: var(--ink-subtle);
-  font-size: calc(11 * var(--u));
-}
-
-.aw-round {
-  width: calc(40 * var(--u));
-  height: calc(40 * var(--u));
-  display: grid;
-  place-items: center;
-  border-radius: calc(16 * var(--u));
-  font-size: calc(14 * var(--u));
-  font-weight: 700;
-}
-
-.aw-round svg {
-  width: calc(16 * var(--u));
-  height: calc(16 * var(--u));
+/* The tab track and the window clip what sticks out of them, so their outlines go inside. */
+.aw-tab:focus-visible,
+.aw-text:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Body text at 16/24, 32 below the tab bar. */
 .aw-text {
-  position: absolute;
-  left: calc(80 * var(--u));
-  right: calc(80 * var(--u));
-  top: calc(88 * var(--u));
-  margin: 0;
+  flex: 1;
+  min-height: 0;
+  margin: 16px 0;
+  padding: 16px 24px 16px var(--inset);
+  border: 0;
+  border-radius: 8px;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
   font-family: var(--mono);
-  font-size: calc(16 * var(--u));
-  line-height: calc(24 * var(--u));
-  white-space: pre;
-  overflow: hidden;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-/* StatusBar: 40 tall, 24 from the bottom. */
-.aw-status {
-  position: absolute;
-  left: calc(80 * var(--u));
-  bottom: calc(24 * var(--u));
-  height: calc(40 * var(--u));
-  display: flex;
-  align-items: center;
-  gap: calc(8 * var(--u));
-  white-space: nowrap;
+.aw-text[hidden] {
+  display: none;
 }
 
+.aw-text::placeholder {
+  color: var(--ink-subtle);
+  opacity: 1;
+}
+
+/* StatusBar: 40 tall, 24 from the bottom. On phones it spans the window, and the facts wrap before the button is pushed out. */
 .aw-bar {
-  height: 100%;
+  flex: none;
+  min-height: 40px;
+  margin: 0 var(--inset) 24px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: calc(16 * var(--u));
-  padding: calc(4 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(16 * var(--u));
-  border-radius: calc(16 * var(--u));
+  gap: 16px;
+  padding: 4px 4px 4px 16px;
   color: var(--ink-muted);
 }
 
-.aw-bar b {
+.aw-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.aw-info b {
   color: var(--ink);
 }
 
+@media (max-width: 480px) {
+  .aw-bar {
+    align-self: stretch;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .aw-info {
+    gap: 0 8px;
+  }
+}
+
 /* The ink "Copy" button, the same in light and dark like the app's ink glass. */
-.aw-copy {
-  height: calc(32 * var(--u));
-  display: flex;
+.copy-ink {
+  flex: none;
+  height: 32px;
+  display: inline-grid;
   align-items: center;
-  gap: calc(8 * var(--u));
-  padding: 0 calc(16 * var(--u));
-  border-radius: calc(12 * var(--u));
+  justify-items: center;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
   background: linear-gradient(180deg, #3a3a3e, #08080a);
   color: #ffffff;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
-.aw-copy svg {
-  width: calc(14 * var(--u));
-  height: calc(14 * var(--u));
+button.copy-ink {
+  cursor: pointer;
 }
 
-/* Shortcuts: the help panel's rows as a ruled list with no box around it, two columns on wide screens. */
-.keys-wrap {
+button.copy-ink:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.copy-face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The only color on the page: a finished copy. */
+.copy-face.done {
+  color: #86e3a8;
+}
+
+/* The button's labels share one cell, so it keeps its width when it says it copied. The longer "copy by hand" label takes space only while it shows. */
+.copy-ink > [data-face] {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.copy-ink > [data-face="manual"] {
+  display: none;
+}
+
+.copy-ink[data-state="idle"] > [data-face="idle"],
+.copy-ink[data-state="done"] > [data-face="done"],
+.copy-ink[data-state="manual"] > [data-face="manual"] {
+  display: block;
+  visibility: visible;
+}
+
+/* A section: its heading, then its content. */
+.section {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px 80px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 32px;
 }
 
-.kicker {
+.section p,
+.section dd {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 24px;
-  font-weight: 700;
-  color: var(--ink-subtle);
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink-muted);
 }
 
-.keys {
+.section dl,
+.section ol,
+.section ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* A ruled row with two halves, which stack on narrow screens. */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 64px;
+  border-top: 1px solid var(--hairline);
+}
+
+.feature {
+  align-items: center;
+  row-gap: 24px;
+  padding: 40px 0;
+}
+
+.feature h3 {
+  margin-bottom: 8px;
+}
+
+.sample,
+.steps,
+.not-doing {
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.sample pre,
+.sample code {
+  margin: 0;
+  font: inherit;
+}
+
+.subtle {
+  color: var(--ink-subtle);
+}
+
+/* What the status bar says about a file, as names and values in rows. */
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.facts div + div {
+  border-top: 1px solid var(--hairline);
+}
+
+.facts dt {
+  color: var(--ink-muted);
+}
+
+.section .facts dd {
+  line-height: 24px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.copy-sample {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+
+.steps h3 {
+  margin-bottom: 8px;
+}
+
+.steps li {
+  min-height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--hairline);
+}
+
+.steps > :first-child li:last-child {
+  font-weight: 700;
+}
+
+.steps > :last-child {
+  color: var(--ink-muted);
+}
+
+.not-doing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  font-size: 20px;
+  line-height: 32px;
+  color: var(--ink-muted);
+}
+
+.section .not-doing + p {
+  color: var(--ink);
+}
+
+.faq .split {
+  padding: 24px 0;
+}
+
+.faq dt {
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+/* The second download button on the left, and the mascot on the right standing on the footer's line. */
+.closing {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0 64px;
+}
+
+.closing > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 64px;
+}
+
+.mascot {
+  display: block;
+}
+
+/* Shortcuts: the help panel's rows as a ruled list with no box around it, two columns on wide screens. */
+.keys {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: 64px;
@@ -442,33 +671,11 @@ a:hover {
   font-size: 16px;
 }
 
-.terminal {
-  margin: 24px 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.terminal code {
-  font-family: var(--mono);
-  color: var(--ink-muted);
-}
-
-.terminal code b {
-  color: var(--ink);
-}
-
-.terminal .note {
-  font-size: 14px;
-  color: var(--ink-subtle);
-}
-
 @media (max-width: 800px) {
-  .keys {
-    grid-template-columns: 1fr;
+  .keys,
+  .split,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

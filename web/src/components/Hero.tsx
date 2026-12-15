@@ -1,9 +1,9 @@
-import { DownloadIcon } from "@primer/octicons-react";
 import type { Copy } from "../i18n";
-import { repository } from "../site";
 import { AppWindow } from "./AppWindow";
+import { DownloadButton } from "./DownloadButton";
+import { Lines } from "./Lines";
 
-/** Two columns: the category line, heading, description and the one download button on the left; the app window on the right, wider than its column and running off the page's right edge. On phones the window drops below the text. */
+/** Two columns: the category line, heading, description and download button on the left; the app window on the right, which visitors can edit in, wider than its column and running off the page's right edge. On narrow screens the window drops below the text and fits the page. */
 export function Hero({ copy }: { copy: Copy }) {
   return (
     <section id="top" className="hero">
@@ -11,23 +11,16 @@ export function Hero({ copy }: { copy: Copy }) {
         <div className="hero-heading">
           <p className="category">{copy.category}</p>
           <h1>
-            {copy.headline[0]}
-            <br />
-            {copy.headline[1]}
+            <Lines lines={copy.headline} />
           </h1>
         </div>
         <p className="lead">
-          {copy.lead[0]}
-          <br />
-          {copy.lead[1]}
+          <Lines lines={copy.lead} />
         </p>
-        {/* Always the latest release's Wavi.zip; release.yml attaches it under this name every time. */}
-        <a className="download" href={`${repository}/releases/latest/download/Wavi.zip`}>
-          <DownloadIcon size={16} aria-hidden="true" />
-          {copy.download}
-        </a>
+        <DownloadButton copy={copy} place="top" />
       </div>
       <div className="hero-window">
+        <p>{copy.demo.hint}</p>
         <AppWindow copy={copy} />
       </div>
     </section>
@@ -48,23 +41,18 @@ if (import.meta.vitest) {
 
     it("says what Wavi is above the headline", () => {
       const { container } = render(<Hero copy={copy.en} />);
-      expect(container.querySelector(".hero-heading")?.firstElementChild?.textContent).toBe(
-        "Lightweight text editor for macOS · Free",
-      );
+      expect(container.querySelector(".hero-heading")?.firstElementChild?.textContent).toBe("Lightweight text editor for macOS · Free");
     });
 
-    it("downloads the latest release's Wavi.zip from the one button", () => {
+    it("has one link, the top download button", () => {
       render(<Hero copy={copy.en} />);
-      expect(screen.getAllByRole("link")).toHaveLength(1);
-      expect(screen.getByRole("link", { name: "Download for free" }).getAttribute("href")).toBe(
-        "https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.zip",
-      );
+      expect(screen.getAllByRole("link").map((link) => link.id)).toEqual(["download-top"]);
     });
 
     it("puts the app window after the text", () => {
       const { container } = render(<Hero copy={copy.ja} />);
       expect([...(container.querySelector(".hero")?.children ?? [])].map((child) => child.className)).toEqual(["hero-text", "hero-window"]);
-      expect(screen.getByRole("img").getAttribute("aria-label")).toBe(copy.ja.windowLabel);
+      expect(screen.getByRole("group", { name: copy.ja.demo.label })).toBeTruthy();
     });
 
     it("is the #top the header's name links to", () => {

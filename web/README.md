@@ -1,11 +1,13 @@
 # Wavi website
 
-The homepage for Wavi, built with [Astro](https://astro.build/) and React components. Every page is static HTML: no component uses a `client:` directive. The only JavaScript is two small inline scripts in `src/layouts/Page.astro` for the light/dark toggle.
+The homepage for Wavi, built with [Astro](https://astro.build/) and React components. Every page is static HTML: no component uses a `client:` directive. Apart from Google Analytics, which loads only on the production domain, the only JavaScript is two small inline scripts in `src/layouts/Page.astro` for the light/dark toggle and `src/demo.ts` for the app window in the hero.
 
 - Japanese at `/`, English at `/en/`. All wording is in `src/i18n.ts`.
 - Light and dark follow the OS until the visitor picks one with the header toggle; the choice is kept in `localStorage`. The dark colors are the app's provisional ones, since the design has no dark mode yet.
 - The favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) and the social preview image (`/og.png`) are drawn at build time from the `Logo` component by `src/images.ts`, with satori and sharp.
-- The page follows the adopted design's left-aligned homepage and SPEC 8.
+- The sections answer a visitor's questions in order; `src/components/Home.tsx` lists them. Everything is left-aligned and monotone; the green of a finished copy is the only color.
+- Visitors can edit and copy in the hero's app window. It counts bytes and lines the way the app does (`src/statistics.ts`), and it neither sends nor stores what is typed, so a reload starts over.
+- The two download buttons have their own ids, `download-top` and `download-bottom`, which Google Analytics receives as `link_id` with its automatic [`file_download` event](https://support.google.com/analytics/answer/9216061).
 
 ## Develop
 

@@ -80,6 +80,12 @@ const image = new URL("/og.png", Astro.site).href;
   </head>
   <body>
     <Home copy={text} otherLanguageHref={getRelativeLocaleUrl(other)} />
+    <!-- Astro bundles this one (https://docs.astro.build/en/guides/client-side-scripts/). It runs the app window in the hero. -->
+    <script>
+      import { startDemo } from "../demo";
+      const root = document.querySelector<HTMLElement>(".app-window");
+      if (root) startDemo(root);
+    </script>
     <!-- The header toggle. Picking the scheme the OS already uses forgets the choice, so the page follows the OS again. -->
     <script is:inline>
       (() => {
