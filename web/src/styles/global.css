@@ -1084,29 +1084,16 @@ button.copy-ink:disabled {
   }
 }
 
-/* The second download button on the left, and the mascot on the right standing on the footer. */
+/* The second download button, under a last line. */
 .closing {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 24px 64px;
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0 64px;
-}
-
-.closing > div {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  padding-bottom: 64px;
-}
-
-.mascot {
-  display: block;
 }
 
 /* Shortcuts: one per surface, with the description on the left and the caps pushed to the right, like KeyRow. */

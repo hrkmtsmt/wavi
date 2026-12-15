@@ -1,16 +1,12 @@
 import type { Copy } from "../i18n";
 import { DownloadButton } from "./DownloadButton";
-import { Mascot } from "./Mascot";
 
-/** The second download button, with the mascot looking over the footer. */
+/** The second download button, under a last line. */
 export function Closing({ copy }: { copy: Copy }) {
   return (
     <section className="closing">
-      <div>
-        <h2>{copy.closing}</h2>
-        <DownloadButton copy={copy} place="bottom" />
-      </div>
-      <Mascot />
+      <h2>{copy.closing}</h2>
+      <DownloadButton copy={copy} place="bottom" />
     </section>
   );
 }
