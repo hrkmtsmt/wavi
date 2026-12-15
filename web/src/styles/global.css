@@ -151,15 +151,15 @@ h3 {
   display: none;
 }
 
-/* Two columns: the text on the left and the app window on the right. The window is wider than its column and runs off the page's right edge: the section spans the full width, keeps its content in the 1120px page through its padding, and clips what runs past the edge (clipping on body alone still lets phones widen the layout viewport to fit the window). On narrow screens the window drops below the text and fits the page, so all of it can be used. */
+/* The text, then the app window below it as wide as the page, at every width. */
 .hero {
-  --edge: max(24px, calc((100vw - 1072px) / 2));
-  padding: 64px max(24px, calc((100% - 1072px) / 2)) 80px;
-  overflow-x: clip;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: 64px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 /* The category line, heading, description and the one download button, all on the left edge. */
@@ -171,19 +171,9 @@ h3 {
 }
 
 .hero-window {
-  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-@media (max-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-top: 40px;
-    padding-bottom: 64px;
-    gap: 40px;
-  }
 }
 
 .hero h1 {
@@ -247,8 +237,7 @@ h3 {
 /* The app window in the hero, in the app's own points (DocumentWindowView, Tokens.swift). Its content starts 80 from the left, or 16 where the window is narrow. */
 .app-window {
   --inset: 80px;
-  width: 860px;
-  height: 560px;
+  height: 520px;
   box-sizing: border-box;
   position: relative;
   display: flex;
@@ -264,18 +253,15 @@ h3 {
   color: var(--ink);
 }
 
-/* Everything in the window stays left of the screen's edge, even where the window runs past it. */
 .aw-top,
 .aw-text {
   box-sizing: border-box;
-  width: min(100%, calc(100cqw + var(--edge)));
+  width: 100%;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 800px) {
   .app-window {
     --inset: 16px;
-    width: 100%;
-    height: 520px;
   }
 }
 

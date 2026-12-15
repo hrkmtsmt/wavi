@@ -3,7 +3,7 @@ import { AppWindow } from "./AppWindow";
 import { DownloadButton } from "./DownloadButton";
 import { Lines } from "./Lines";
 
-/** Two columns: the category line, heading, description and download button on the left; the app window on the right, which visitors can edit in, wider than its column and running off the page's right edge. On narrow screens the window drops below the text and fits the page. */
+/** The category line, heading, description and download button, then the app window below them, which visitors can edit in. The same at every width. */
 export function Hero({ copy }: { copy: Copy }) {
   return (
     <section id="top" className="hero">
