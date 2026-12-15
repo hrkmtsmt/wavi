@@ -536,7 +536,7 @@ button.copy-ink:disabled {
 }
 
 .card,
-.accordion details {
+.accordion {
   border-radius: 16px;
   background: var(--card);
 }
@@ -1032,13 +1032,7 @@ button.copy-ink:disabled {
   }
 }
 
-/* Accordion: one surface per item, 16 apart. */
-.accordion {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
+/* Accordion: one surface per item, as far apart as any other cards. */
 .accordion summary {
   display: flex;
   align-items: center;
@@ -1069,7 +1063,7 @@ button.copy-ink:disabled {
   transition: rotate 200ms ease-in-out;
 }
 
-.accordion [open] > summary svg {
+.accordion[open] > summary svg {
   rotate: 180deg;
 }
 
@@ -1083,13 +1077,13 @@ button.copy-ink:disabled {
     interpolate-size: allow-keywords;
   }
 
-  .accordion details::details-content {
+  .accordion::details-content {
     height: 0;
     overflow: clip;
     transition: height 200ms ease-in-out, content-visibility 200ms allow-discrete;
   }
 
-  .accordion [open]::details-content {
+  .accordion[open]::details-content {
     height: auto;
   }
 }
