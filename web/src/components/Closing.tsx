@@ -2,7 +2,7 @@ import type { Copy } from "../i18n";
 import { DownloadButton } from "./DownloadButton";
 import { Mascot } from "./Mascot";
 
-/** The second download button, with the mascot looking over the footer's line. */
+/** The second download button, with the mascot looking over the footer. */
 export function Closing({ copy }: { copy: Copy }) {
   return (
     <section className="closing">

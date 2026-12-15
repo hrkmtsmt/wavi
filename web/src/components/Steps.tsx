@@ -1,16 +1,16 @@
 import type { Copy } from "../i18n";
+import { Card } from "./Card";
 import { Section } from "./Section";
 
 function StepList({ name, steps }: { name: string; steps: string[] }) {
   return (
-    <div>
-      <h3>{name}</h3>
+    <Card title={name}>
       <ol>
         {steps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
-    </div>
+    </Card>
   );
 }
 
@@ -19,7 +19,7 @@ export function Steps({ copy }: { copy: Copy }) {
   const { steps } = copy;
   return (
     <Section title={steps.title}>
-      <div className="steps">
+      <div className="grid steps">
         <StepList name="Wavi" steps={steps.wavi} />
         <StepList name={steps.otherName} steps={steps.other} />
       </div>

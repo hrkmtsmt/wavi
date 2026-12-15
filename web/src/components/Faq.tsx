@@ -1,27 +1,24 @@
 import type { Copy } from "../i18n";
+import { Accordion } from "./Accordion";
+import { DetailLink } from "./DetailLink";
 import { Section } from "./Section";
 
-/** The questions on the left and their answers on the right, all open. */
+/** The common questions, closed until a visitor opens one. */
 export function Faq({ copy }: { copy: Copy }) {
   const { faq } = copy;
   return (
     <Section title={faq.title}>
-      <dl className="faq">
-        {faq.items.map(({ question, answer, link }) => (
-          <div key={question} className="split">
-            <dt>{question}</dt>
-            <dd>
-              {answer}
-              {link && (
-                <>
-                  <br />
-                  <a href={link.href}>{link.text}</a>
-                </>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <Accordion
+        items={faq.items.map(({ question, answer, link }) => ({
+          title: question,
+          content: (
+            <>
+              <p>{answer}</p>
+              {link && <DetailLink {...link} />}
+            </>
+          ),
+        }))}
+      />
     </Section>
   );
 }
@@ -34,8 +31,8 @@ if (import.meta.vitest) {
   describe("Faq", () => {
     it.each(locales)("answers every question (%s)", (locale) => {
       const { container } = render(<Faq copy={copy[locale]} />);
-      expect(container.querySelectorAll("dt")).toHaveLength(5);
-      expect([...container.querySelectorAll("dd")].every((answer) => answer.textContent)).toBe(true);
+      expect(container.querySelectorAll("summary")).toHaveLength(5);
+      expect([...container.querySelectorAll(".accordion-content")].every((answer) => answer.textContent)).toBe(true);
     });
 
     it("links to the first-launch steps in the app's README", () => {

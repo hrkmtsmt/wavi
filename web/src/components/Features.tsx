@@ -1,32 +1,30 @@
 import type { ReactNode } from "react";
 import type { Copy, Feature } from "../i18n";
+import { Card } from "./Card";
 import { CopyFace } from "./CopyFace";
 import { KeyCombo } from "./KeyCombo";
 import { Lines } from "./Lines";
 import { Section } from "./Section";
 
-/** A feature's words on the left and a small sample of it on the right. */
-function FeatureRow({ feature, children }: { feature: Feature; children: ReactNode }) {
+/** A feature's words, and a small sample of it at the bottom of the card. */
+function FeatureCard({ feature, children }: { feature: Feature; children: ReactNode }) {
   return (
-    <div className="split feature">
-      <div>
-        <h3>{feature.title}</h3>
-        <p>
-          <Lines lines={feature.text} />
-        </p>
-      </div>
+    <Card title={feature.title}>
+      <p>
+        <Lines lines={feature.text} />
+      </p>
       <div className="sample">{children}</div>
-    </div>
+    </Card>
   );
 }
 
-/** What Wavi makes easier. The samples are plain text and ruled lists, with no capsule around them. */
+/** What Wavi makes easier. The samples are plain text and lists, with no capsule around them. */
 export function Features({ copy }: { copy: Copy }) {
   const { features } = copy;
   return (
     <Section title={features.title}>
-      <div>
-        <FeatureRow feature={features.size}>
+      <div className="grid">
+        <FeatureCard feature={features.size}>
           <dl className="facts">
             {features.size.facts.map(([name, value]) => (
               <div key={name}>
@@ -35,26 +33,26 @@ export function Features({ copy }: { copy: Copy }) {
               </div>
             ))}
           </dl>
-        </FeatureRow>
-        <FeatureRow feature={features.fullWidthSpace}>
+        </FeatureCard>
+        <FeatureCard feature={features.fullWidthSpace}>
           <pre>
             host: localhost{"\n"}port:<span className="subtle">□</span>5432{"\n"}user: app
           </pre>
-        </FeatureRow>
-        <FeatureRow feature={features.copyAll}>
+        </FeatureCard>
+        <FeatureCard feature={features.copyAll}>
           <span className="copy-sample">
             <KeyCombo keys={["⌘", "⇧", "C"]} />
             <span className="copy-ink">
               <CopyFace label={copy.demo.copied} done />
             </span>
           </span>
-        </FeatureRow>
-        <FeatureRow feature={features.terminal}>
+        </FeatureCard>
+        <FeatureCard feature={features.terminal}>
           <code>
             <span className="subtle">$ </span>
             <b>wv</b> ./build.log
           </code>
-        </FeatureRow>
+        </FeatureCard>
       </div>
     </Section>
   );

@@ -2,7 +2,7 @@ import type { Copy } from "../i18n";
 import { KeyCombo } from "./KeyCombo";
 import { Section } from "./Section";
 
-/** The shortcuts of the app's help panel as a ruled list with no box around it: the description on the left and the keys on the right, like the app's KeyRow. */
+/** The shortcuts of the app's help panel one on each surface so they don't read as a single block: the description on the left and the keys on the right, like the app's KeyRow. */
 export function Keys({ copy }: { copy: Copy }) {
   const items: [string[], string][] = [
     [["⌘", "O"], copy.keys.open],
@@ -16,7 +16,7 @@ export function Keys({ copy }: { copy: Copy }) {
     <Section title={copy.shortcuts}>
       <ul className="keys">
         {items.map(([keys, label]) => (
-          <li key={label}>
+          <li key={label} className="card">
             <span>{label}</span>
             <KeyCombo keys={keys} />
           </li>

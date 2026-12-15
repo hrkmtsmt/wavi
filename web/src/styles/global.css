@@ -1,12 +1,12 @@
-/* Values come from the adopted design's "ホームページ（左寄せ）". Spacing uses the size tokens; the 1120px page width and the app window's size in the hero are the exceptions. Dark colors are the app's provisional dark values, since the design has no dark mode yet. The window follows the page's light or dark, like the app follows the system. */
+/* The look is hrkmtsmt's own UI (https://github.com/hrkmtsmt/archive.hrkmtsmt.me, frontend/app/components) with black as the primary color: flat surfaces with a 16px radius, no shadows or rules, 30px headings and buttons that shrink a little when pressed. That UI is dark only; the light colors are this site's. The app window in the hero keeps the app's own look and follows the page's light or dark, like the app follows the system. */
 /* Light or dark follows the OS until the visitor picks one with the header toggle, which sets data-theme on <html>. Every color is a light-dark() pair, so switching only changes color-scheme. */
 :root {
   color-scheme: light dark;
-  --surface: light-dark(#f6f6f7, #1c1c1e);
-  --ink: light-dark(#1c1c1e, #f2f2f4);
+  --surface: light-dark(#f1f1f1, #101010);
+  --card: light-dark(#ffffff, #202020);
+  --ink: light-dark(#202020, #f1f1f1);
   --ink-muted: light-dark(#55555a, #aeaeb2);
   --ink-subtle: light-dark(#6b6b70, #8e8e93);
-  --hairline: light-dark(#e4e4e7, #3a3a3c);
   --fill-track: light-dark(rgba(60, 60, 67, 0.08), rgba(255, 255, 255, 0.1));
   /* The app window: its background, glass bars, and the raised selected tab (Palette in Tokens.swift; the glass is approximated with flat fills). */
   --window: light-dark(#fbfbfc, #1f1f21);
@@ -16,12 +16,16 @@
   --glass-edge: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.06));
   --raised: light-dark(#ffffff, rgba(255, 255, 255, 0.16));
   --raised-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
-  /* The ink button turns light in dark, so it stays the strongest thing on a dark page. */
-  --button-background: linear-gradient(180deg, light-dark(#3a3a3e, #ffffff) 0%, light-dark(#161618, #f2f2f4) 60%, light-dark(#08080a, #e4e4e7) 100%);
-  --button-text: light-dark(#ffffff, #1c1c1e);
-  --button-rim: light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.6));
+  /* The primary color turns light in dark, so it stays the strongest thing on a dark page. */
+  --primary: light-dark(#101010, #f1f1f1);
+  --on-primary: light-dark(#f1f1f1, #101010);
   --mono: "JetBrains Mono", "GenJyuuGothic Monospace", "M PLUS Rounded 1c", monospace;
   --sans: "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* Anchors stop below the header, which stays at the top. */
+html {
+  scroll-padding-top: 64px;
 }
 
 :root[data-theme="light"] {
@@ -76,18 +80,22 @@ h3 {
 }
 
 h2 {
-  font-size: 24px;
+  font-size: 30px;
+  line-height: 40px;
 }
 
 h3 {
-  font-size: 20px;
+  font-size: 16px;
 }
 
-/* Header: icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right. */
+/* Header, 64 tall and kept at the top: icon + "Wavi" on the left; the GitHub link, the language link and the light/dark toggle on the right. */
 .header {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 64px;
+  padding: 0 max(24px, calc((100% - 1072px) / 2));
+  background: var(--surface);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -113,7 +121,7 @@ h3 {
   gap: 8px;
 }
 
-/* The 48px square buttons in the header, as tall as the download button and as round: the GitHub link, the language link and the light/dark toggle. */
+/* The 48px square buttons in the header, as round as the download button: the GitHub link, the language link and the light/dark toggle. */
 .icon-button {
   width: 48px;
   height: 48px;
@@ -181,8 +189,8 @@ h3 {
 .hero h1 {
   margin: 0;
   font-family: var(--mono);
-  font-size: 24px;
-  line-height: 32px;
+  font-size: 30px;
+  line-height: 40px;
   font-weight: 700;
 }
 
@@ -208,26 +216,32 @@ h3 {
   color: var(--ink-subtle);
 }
 
+/* The primary button. */
 .download {
   margin-top: 8px;
-  height: 48px;
+  height: 40px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 24px;
+  padding: 0 16px;
   border-radius: 16px;
-  background: var(--button-background);
-  color: var(--button-text);
+  background: var(--primary);
+  color: var(--on-primary);
   font-family: var(--mono);
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 var(--button-rim), 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  transition: 200ms ease-in-out;
+  transition-property: opacity, scale;
 }
 
 .download:hover {
-  color: var(--button-text);
-  opacity: 0.9;
+  color: var(--on-primary);
+  opacity: 0.8;
+}
+
+.download:active {
+  scale: 0.95;
 }
 
 /* The app window in the hero, in the app's own points (DocumentWindowView, Tokens.swift). Its content starts 80 from the left, or 16 where the window is narrow. */
@@ -467,7 +481,7 @@ button.copy-ink:disabled {
 .section {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 24px 80px;
+  padding: 0 24px 64px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -490,22 +504,31 @@ button.copy-ink:disabled {
   list-style: none;
 }
 
-/* A ruled row with two halves, which stack on narrow screens. */
-.split {
+/* Cards side by side, two to a row. */
+.grid,
+.keys {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 64px;
-  border-top: 1px solid var(--hairline);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
 }
 
-.feature {
-  align-items: center;
-  row-gap: 24px;
-  padding: 40px 0;
+.card,
+.accordion details {
+  border-radius: 16px;
+  background: var(--card);
 }
 
-.feature h3 {
-  margin-bottom: 8px;
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* At the bottom of the card, so samples line up across a row. */
+.sample {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .sample,
@@ -531,11 +554,7 @@ button.copy-ink:disabled {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 0;
-}
-
-.facts div + div {
-  border-top: 1px solid var(--hairline);
+  padding: 4px 0;
 }
 
 .facts dt {
@@ -554,22 +573,8 @@ button.copy-ink:disabled {
   gap: 16px;
 }
 
-.steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px 64px;
-}
-
-.steps h3 {
-  margin-bottom: 8px;
-}
-
 .steps li {
-  min-height: 48px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  border-top: 1px solid var(--hairline);
+  padding: 8px 0;
 }
 
 .steps > :first-child li:last-child {
@@ -593,18 +598,108 @@ button.copy-ink:disabled {
   color: var(--ink);
 }
 
-.faq .split {
-  padding: 24px 0;
+/* Accordion: one surface per item, 16 apart. */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.faq dt {
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
   font-family: var(--mono);
   font-size: 16px;
-  line-height: 32px;
+  line-height: 24px;
   font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  transition: opacity 200ms ease-in-out;
 }
 
-/* The second download button on the left, and the mascot on the right standing on the footer's line. */
+/* Safari's own disclosure triangle. */
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary:hover {
+  opacity: 0.8;
+}
+
+.accordion summary svg {
+  flex: none;
+  transition: rotate 200ms ease-in-out;
+}
+
+.accordion [open] > summary svg {
+  rotate: 180deg;
+}
+
+.accordion-content {
+  padding: 0 16px 16px;
+}
+
+/* Opens smoothly where the browser can animate to the content's own height, and at once elsewhere. */
+@supports (interpolate-size: allow-keywords) {
+  .accordion {
+    interpolate-size: allow-keywords;
+  }
+
+  .accordion details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 200ms ease-in-out, content-visibility 200ms allow-discrete;
+  }
+
+  .accordion [open]::details-content {
+    height: auto;
+  }
+}
+
+/* A link whose arrow moves from before the text to after it: the whole link shifts left by one arrow and its gap. */
+.detail-link {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 40px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: translate 150ms ease-in-out;
+}
+
+.detail-link svg {
+  transition: scale 150ms ease-in-out;
+}
+
+.detail-link svg:last-child,
+.detail-link:hover svg:first-child {
+  scale: 0;
+}
+
+.detail-link:hover {
+  color: var(--ink);
+  translate: -24px;
+}
+
+.detail-link:hover svg:last-child {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::details-content {
+    transition: none !important;
+  }
+}
+
+/* The second download button on the left, and the mascot on the right standing on the footer. */
 .closing {
   max-width: 1120px;
   margin: 0 auto;
@@ -629,26 +724,19 @@ button.copy-ink:disabled {
   display: block;
 }
 
-/* Shortcuts: the help panel's rows as a ruled list with no box around it, two columns on wide screens. */
+/* Shortcuts: one per surface, with the description on the left and the caps pushed to the right, like KeyRow. */
 .keys {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 64px;
-  border-top: 1px solid var(--hairline);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* KeyRow: the description on the left, the caps pushed to the right. */
 .keys li {
-  display: flex;
-  justify-content: space-between;
+  flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--hairline);
   font-family: var(--mono);
   font-size: 16px;
   line-height: 24px;
-  color: var(--ink-muted);
 }
 
 /* One cap per key, like the app's KeyCap: radius 8, track fill, no border. */
@@ -672,15 +760,21 @@ button.copy-ink:disabled {
 }
 
 @media (max-width: 800px) {
-  .keys,
-  .split,
-  .steps {
+  .grid,
+  .keys {
     grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  /* Closer together, so six shortcuts don't fill a phone's screen. */
+  .keys {
+    gap: 16px;
   }
 }
 
 .footer {
-  border-top: 1px solid var(--hairline);
+  border-radius: 16px 16px 0 0;
+  background: var(--card);
 }
 
 .footer div {
