@@ -558,16 +558,258 @@ button.copy-ink:disabled {
   line-height: 24px;
 }
 
-.steps li {
+/* The steps played side by side: a small drawn window, the step it is on, and one segment per step. Parts that aren't in the current step have data-off (src/race.ts). */
+.scene {
+  position: relative;
+  height: 176px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.scene-window {
+  position: relative;
+  width: min(100% - 32px, 320px);
+  height: 144px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--window);
+  box-shadow: 0 0 0 0.5px var(--window-edge);
+}
+
+.scene span {
+  transition: 200ms ease-out;
+  transition-property: opacity, scale, translate;
+}
+
+.scene [data-off] {
+  opacity: 0;
+}
+
+.scene-window[data-off] {
+  scale: 0.9;
+}
+
+.scene-text[data-off] {
+  translate: 0 8px;
+}
+
+/* A line of text, drawn as a bar. */
+.scene i {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.scene-top {
+  position: absolute;
+  inset: 8px 8px auto 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scene-top .dot {
+  width: 8px;
+  height: 8px;
+}
+
+.scene-tab {
+  width: 56px;
+  height: 16px;
+  margin-left: 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+.scene-tab.other {
+  width: 40px;
+  background: var(--fill-track);
+}
+
+.scene-body {
+  position: absolute;
+  inset: 40px 16px 16px;
+}
+
+.scene-body.beside {
+  left: 96px;
+}
+
+.scene-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scene-selection {
+  position: absolute;
+  inset: -4px auto auto -4px;
+  width: calc(72% + 8px);
+  height: 64px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+/* The stray mark at the end of the second line, and the caret that takes its place. */
+.scene-mistake,
+.scene-caret {
+  position: absolute;
+  left: calc(100% + 4px);
+}
+
+.scene-mistake {
+  top: -2px;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink);
+}
+
+.scene-caret {
+  top: -4px;
+  width: 2px;
+  height: 16px;
+  background: var(--ink);
+}
+
+.scene-sidebar {
+  position: absolute;
+  inset: 32px auto 0 0;
+  width: 80px;
+  box-sizing: border-box;
+  padding: 8px 8px 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--fill-track);
+}
+
+.scene-sidebar[data-off] {
+  translate: -80px;
+}
+
+.scene-loading {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--fill-track);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+.scene-loading[data-off] {
+  animation: none;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.scene-copy,
+.scene-keys {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  justify-items: end;
+}
+
+.scene-copy > *,
+.scene-keys > * {
+  grid-area: 1 / 1;
+}
+
+.step-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 24px;
   padding: 8px 0;
 }
 
-.steps > :first-child li:last-child {
-  font-weight: 700;
+.step-count {
+  flex: none;
+  color: var(--ink-muted);
 }
 
-.steps > :last-child {
-  color: var(--ink-muted);
+.progress {
+  display: flex;
+  gap: 4px;
+}
+
+.progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ink);
+  transition: background 200ms ease-out;
+}
+
+.progress [data-off] {
+  background: var(--fill-track);
+}
+
+.race-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+/* The secondary button: the same shape as the primary one, on the card color. */
+.race-button {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+  transition-property: opacity, scale;
+}
+
+.race-button:hover {
+  opacity: 0.8;
+}
+
+.race-button:active {
+  scale: 0.95;
+}
+
+/* Both labels share one cell, so the button keeps its width. */
+.race-button:not([hidden]) {
+  display: inline-grid;
+  align-items: center;
+}
+
+.race-button > span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.race-button[data-state="playing"] .race-again,
+.race-button:not([data-state="playing"]) .race-stop {
+  visibility: hidden;
 }
 
 .not-doing {

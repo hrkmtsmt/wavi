@@ -46,7 +46,7 @@ export type Copy = {
     copyAll: Feature;
     terminal: Feature;
   };
-  steps: { title: string; wavi: string[]; otherName: string; other: string[] };
+  steps: { title: string; wavi: string[]; otherName: string; other: string[]; again: string; stop: string; note: string };
   notDoing: { title: string; items: string[]; note: string };
   faq: { title: string; items: { question: string; answer: string; link?: { text: string; href: string } }[] };
   closing: string;
@@ -123,6 +123,9 @@ export const copy: Record<Locale, Copy> = {
       wavi: ["開く", "貼り付ける", "直す", "コピー"],
       otherName: "いつものエディタ（例）",
       other: ["起動を待つ", "前回のプロジェクトが開く", "新しいファイルを作る", "貼り付ける", "直す", "全部選ぶ", "コピー"],
+      again: "もう一度見る",
+      stop: "止める",
+      note: "同じ間隔で 1 手ずつ進めた例です。実際の速さではありません。",
     },
     notDoing: {
       title: "やらないこと。",
@@ -196,7 +199,10 @@ export const copy: Record<Locale, Copy> = {
       title: "Fewer steps to a copy.",
       wavi: ["Open", "Paste", "Fix", "Copy"],
       otherName: "Your usual editor (example)",
-      other: ["Wait for it to start", "See your last project open", "Make a new file", "Paste", "Fix", "Select all", "Copy"],
+      other: ["Wait for it to start", "Last project opens", "Make a new file", "Paste", "Fix", "Select all", "Copy"],
+      again: "Play again",
+      stop: "Stop",
+      note: "An example, one step at a time at the same pace. It isn’t a speed test.",
     },
     notDoing: {
       title: "What Wavi doesn’t do.",
