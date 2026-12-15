@@ -40,7 +40,8 @@ export type Copy = {
   shortcuts: string;
   features: {
     title: string;
-    size: Feature & { facts: [string, string][] };
+    /** The status bar of a log file, as the sample: its kind, size, line count and encoding. */
+    size: Feature & { status: [string, string, string, string] };
     fullWidthSpace: Feature;
     copyAll: Feature;
     terminal: Feature;
@@ -111,16 +112,11 @@ export const copy: Record<Locale, Copy> = {
       size: {
         title: "開いた瞬間に、大きさがわかる。",
         text: ["形式、サイズ、行数、文字コード。", "コピーする前に、貼れる量かがわかる。"],
-        facts: [
-          ["形式", "LOG"],
-          ["サイズ", "2.4 MB"],
-          ["行数", "31208 行"],
-          ["文字コード", "UTF-8"],
-        ],
+        status: ["LOG", "240 KB", "3120 行", "UTF-8"],
       },
       fullWidthSpace: { title: "全角スペースが、見える。", text: ["動かない設定ファイルの犯人を、", "目をこらして探さなくていい。"] },
-      copyAll: { title: "押すだけで、全部コピー。", text: ["全選択はいらない。⌘⇧C でも同じ。"] },
-      terminal: { title: "ターミナルからも、開く。", text: ["Finder に戻らず、そのまま中身を見る。", "最初に一度、アプリの「?」から wv を入れる。"] },
+      copyAll: { title: "押すだけで、全部コピー。", text: ["全選択はいらない。", "⌘⇧C でも同じ。"] },
+      terminal: { title: "ターミナルからも、開く。", text: ["Finder に戻らず、そのまま中身を見る。", "はじめに、アプリの「?」から入れる。"] },
     },
     steps: {
       title: "コピーするまでが、短い。",
@@ -189,17 +185,12 @@ export const copy: Record<Locale, Copy> = {
       title: "Look, fix, done.",
       size: {
         title: "See how big it is, right away.",
-        text: ["Type, size, lines and encoding.", "Know if it’s small enough to paste before you copy."],
-        facts: [
-          ["Type", "LOG"],
-          ["Size", "2.4 MB"],
-          ["Lines", "31208 lines"],
-          ["Encoding", "UTF-8"],
-        ],
+        text: ["Type, size, lines and encoding.", "Know if it’ll paste before you copy."],
+        status: ["LOG", "240 KB", "3120 lines", "UTF-8"],
       },
-      fullWidthSpace: { title: "Full-width spaces show up.", text: ["They look like nothing and break config files.", "Wavi marks each one with a □."] },
-      copyAll: { title: "One press copies it all.", text: ["No need to select everything. ⌘⇧C does the same."] },
-      terminal: { title: "Opens from the terminal, too.", text: ["See what’s inside without going back to Finder.", "Install wv once, from “?” in the app."] },
+      fullWidthSpace: { title: "Full-width spaces show up.", text: ["Unseen, they break config files.", "Wavi marks each one with a □."] },
+      copyAll: { title: "One press copies it all.", text: ["No need to select everything.", "⌘⇧C does the same."] },
+      terminal: { title: "Opens from the terminal, too.", text: ["No going back to Finder.", "Install wv once, from “?” in the app."] },
     },
     steps: {
       title: "Fewer steps to a copy.",

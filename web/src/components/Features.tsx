@@ -1,12 +1,11 @@
+import { CheckIcon } from "@primer/octicons-react";
 import type { ReactNode } from "react";
 import type { Copy, Feature } from "../i18n";
 import { Card } from "./Card";
-import { CopyFace } from "./CopyFace";
-import { KeyCombo } from "./KeyCombo";
 import { Lines } from "./Lines";
 import { Section } from "./Section";
 
-/** A feature's words, and a small sample of it at the bottom of the card. */
+/** Every feature has the same parts: a title, two lines of text and one line that shows it. */
 function FeatureCard({ feature, children }: { feature: Feature; children: ReactNode }) {
   return (
     <Card title={feature.title}>
@@ -18,40 +17,35 @@ function FeatureCard({ feature, children }: { feature: Feature; children: ReactN
   );
 }
 
-/** What Wavi makes easier. The samples are plain text and lists, with no capsule around them. */
+/** What Wavi makes easier. */
 export function Features({ copy }: { copy: Copy }) {
   const { features } = copy;
+  const [kind, size, lines, encoding] = features.size.status;
   return (
     <Section title={features.title}>
       <div className="grid">
         <FeatureCard feature={features.size}>
-          <dl className="facts">
-            {features.size.facts.map(([name, value]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <span>{kind}</span>
+          <b>{size}</b>
+          <span>{lines}</span>
+          <span>{encoding}</span>
         </FeatureCard>
         <FeatureCard feature={features.fullWidthSpace}>
-          <pre>
-            host: localhost{"\n"}port:<span className="subtle">□</span>5432{"\n"}user: app
-          </pre>
-        </FeatureCard>
-        <FeatureCard feature={features.copyAll}>
-          <span className="copy-sample">
-            <KeyCombo keys={["⌘", "⇧", "C"]} />
-            <span className="copy-ink">
-              <CopyFace label={copy.demo.copied} done />
-            </span>
+          <span>
+            port:<b>□</b>5432
           </span>
         </FeatureCard>
+        <FeatureCard feature={features.copyAll}>
+          <span>⌘⇧C</span>
+          <b>
+            <CheckIcon size={16} aria-hidden="true" />
+            {copy.demo.copied}
+          </b>
+        </FeatureCard>
         <FeatureCard feature={features.terminal}>
-          <code>
-            <span className="subtle">$ </span>
-            <b>wv</b> ./build.log
-          </code>
+          <span>
+            $ <b>wv</b> ./build.log
+          </span>
         </FeatureCard>
       </div>
     </Section>
@@ -61,7 +55,7 @@ export function Features({ copy }: { copy: Copy }) {
 if (import.meta.vitest) {
   const { describe, expect, it } = import.meta.vitest;
   const { render, screen } = await import("@testing-library/react");
-  const { copy } = await import("../i18n");
+  const { copy, locales } = await import("../i18n");
 
   describe("Features", () => {
     it("has the four features under one heading", () => {
@@ -73,6 +67,16 @@ if (import.meta.vitest) {
         "押すだけで、全部コピー。",
         "ターミナルからも、開く。",
       ]);
+    });
+
+    it.each(locales)("builds every card the same way: a title, two lines of text and a sample (%s)", (locale) => {
+      const { container } = render(<Features copy={copy[locale]} />);
+      const cards = [...container.querySelectorAll(".card")];
+      expect(cards).toHaveLength(4);
+      for (const card of cards) {
+        expect([...card.children].map((part) => part.tagName)).toEqual(["H3", "P", "DIV"]);
+        expect(card.querySelectorAll("p br")).toHaveLength(1);
+      }
     });
 
     it("shows samples, not controls", () => {

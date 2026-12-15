@@ -488,15 +488,13 @@ button.copy-ink:disabled {
   gap: 32px;
 }
 
-.section p,
-.section dd {
+.section p {
   margin: 0;
   font-size: 16px;
   line-height: 32px;
   color: var(--ink-muted);
 }
 
-.section dl,
 .section ol,
 .section ul {
   margin: 0;
@@ -525,10 +523,31 @@ button.copy-ink:disabled {
   padding: 16px;
 }
 
-/* At the bottom of the card, so samples line up across a row. */
+/* The text of a feature keeps 16 from its sample. */
+.card > p {
+  margin-bottom: 8px;
+}
+
+/* One line that shows the feature, in the same frame on every card and level across a row. */
 .sample {
   margin-top: auto;
-  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+
+.sample b {
+  color: var(--ink);
+}
+
+.sample b:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .sample,
@@ -537,40 +556,6 @@ button.copy-ink:disabled {
   font-family: var(--mono);
   font-size: 16px;
   line-height: 24px;
-}
-
-.sample pre,
-.sample code {
-  margin: 0;
-  font: inherit;
-}
-
-.subtle {
-  color: var(--ink-subtle);
-}
-
-/* What the status bar says about a file, as names and values in rows. */
-.facts div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 4px 0;
-}
-
-.facts dt {
-  color: var(--ink-muted);
-}
-
-.section .facts dd {
-  line-height: 24px;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.copy-sample {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 }
 
 .steps li {
@@ -769,6 +754,10 @@ button.copy-ink:disabled {
   /* Closer together, so six shortcuts don't fill a phone's screen. */
   .keys {
     gap: 16px;
+  }
+
+  .sample {
+    column-gap: 8px;
   }
 }
 
