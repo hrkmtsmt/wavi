@@ -1,26 +1,92 @@
+<div align="center">
+
+<img src="web/src/assets/logo.svg" alt="The Wavi icon" width="128" height="128">
+
 # Wavi
 
-A light text viewer and editor for macOS — for when opening an editor is too much.
+**For when an editor is too much.**
 
-- Drop a file or paste text, see its size and line count at a glance, copy it all in one click.
-- No line numbers, no syntax highlighting, no previews.
-- macOS 26 or later.
+A light text viewer and editor for macOS. Drop a file or paste a log, and see its size and contents the moment it opens.
 
-Download it from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest); [app/README.md](app/README.md#install) explains how to open it the first time.
+[![Latest release](https://img.shields.io/github/v/release/hrkmtsmt/wavi?label=release&color=0a84ff)](https://github.com/hrkmtsmt/wavi/releases/latest)
+[![macOS 26+](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)](#install)
+[![App CI](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml/badge.svg)](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## Repository
+[**Download**](https://github.com/hrkmtsmt/wavi/releases/latest) · [Website](https://wavi.hrkmtsmt.dev/en/) · [日本語](https://wavi.hrkmtsmt.dev)
 
-| Folder | Contents |
+</div>
+
+## Why Wavi
+
+You downloaded a JSON payload, or someone pasted a stack trace in chat. You want to look at it, maybe copy it somewhere, and move on. Opening a full editor or IDE for that is too much; Wavi opens instantly and gets out of the way.
+
+- **Drop or paste.** Drag a file onto the window, or press ⌘V to open the clipboard as a new tab.
+- **Size and line count at a glance.** The status bar tells you what you are looking at before you scroll.
+- **Copy it all in one click.** Or press ⌘⇧C.
+- **Nothing extra.** No line numbers, no syntax highlighting, no previews, no project sidebar.
+
+## Features
+
+| | |
 | --- | --- |
-| [`app/`](app/) | The macOS app (Swift, SwiftUI and AppKit). Build, checks and releases are in [app/README.md](app/README.md). |
-| [`web/`](web/) | The website (Astro and React, static, Japanese and English) at [wavi.hrkmtsmt.dev](https://wavi.hrkmtsmt.dev), served by Cloudflare. See [web/README.md](web/README.md). |
-| [`scripts/`](scripts/) | Repo tooling, such as picking the app's next version from commits. |
-| [`.github/workflows/`](.github/workflows/) | `app.yml`, `web.yml` and `scripts.yml` run only when their folder changes; `web.yml` deploys the site from `main`, and `release.yml` publishes the app. |
+| Tabs | Open several files in one window; `wv a.json b.log` opens each in its own tab. |
+| Encodings | Detects UTF-8, UTF-16, Shift_JIS and EUC-JP, keeps the line ending, and saves back in the original encoding. Binary files are refused instead of shown as garbage. |
+| Find | ⌘F for a plain, case-insensitive search that stays responsive on large files. |
+| Vim keys | Optional. Motions, operators, text objects, visual mode and `.` repeat. |
+| Full-width spaces | Optionally shown as `□`, so stray `　` in Japanese text stand out. |
+| Appearance | Light, dark or automatic, in a Liquid Glass window. |
+| Language | Japanese and English UI. |
+| Default app | Make Wavi the default for the text types you choose, from Settings. |
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Only commits that change `app/` decide the app's version.
+## Install
+
+1. Download `Wavi.zip` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
+2. Unzip it and move `Wavi.app` to `Applications`.
+
+Wavi is not signed with an Apple Developer ID, so macOS blocks it the first time. [app/README.md](app/README.md#opening-it-the-first-time) explains how to allow it once, or run:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Wavi.app
+```
+
+Each release also lists `Wavi.zip.sha256` to check the download.
+
+> [!IMPORTANT]
+> Wavi is free. The only official downloads are the [releases in this repository](https://github.com/hrkmtsmt/wavi/releases), linked from [wavi.hrkmtsmt.dev](https://wavi.hrkmtsmt.dev). A copy sold or offered anywhere else, including app stores, is not made by the Wavi author.
+
+## Usage
+
+| Keys | Action |
+| --- | --- |
+| ⌘O | Open a file |
+| ⌘N | New tab |
+| ⌘V | Paste into a new tab |
+| ⌘⇧C | Copy all |
+| ⌘F | Find |
+| ⌘W | Close the tab |
+| ⌘, | Settings |
+
+### From the terminal
+
+Open the help panel with the `?` button in the status bar and press **Install the wv command**. It links `/usr/local/bin/wv` to a script inside the app.
+
+```sh
+wv ./webhook-event.json      # open a file, in a new tab if Wavi is running
+wv a.json b.log              # open several files
+wv                           # bring Wavi to the front
+```
 
 ## License
 
 - The code and everything else in this repository: [MIT](LICENSE).
 - The Wavi icon and logo (`app/Sources/AppIcon.icon/` and `web/src/assets/logo.svg`): [CC BY 4.0](LICENSE-ASSETS). Use them freely with credit.
 - The bundled fonts, JetBrains Mono and Gen Jyuu Gothic: the SIL Open Font License, in [app/Sources/Resources/Licenses/](app/Sources/Resources/Licenses/).
+
+### The name
+
+The licenses above cover the code and the artwork, not the name. “Wavi” is the name of this app by hrkmtsmt, and neither license grants the right to use it. If you distribute a fork or a build of your own, give it a different name, and do not present it as Wavi or as made by the Wavi author. Please also give it a different icon, so that people can tell it apart from Wavi.
+
+<div align="center">
+<sub>Wavi: say “wabi” or “wavy”.</sub>
+</div>
