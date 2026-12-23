@@ -126,6 +126,25 @@ nonisolated struct VimText {
         return min(position, max(content.location, lastCursorPosition(onLineAt: lineStart)))
     }
 
+    /// Where `column` falls on the line at `lineStart`, and how many characters short of it the line ends (0 if it reaches it).
+    func offset(column: Int, onLineAt lineStart: Int) -> (offset: Int, shortBy: Int) {
+        let end = NSMaxRange(lineContent(at: lineStart))
+        var position = lineContent(at: lineStart).location
+        var remaining = column
+        while remaining > 0, position < end {
+            position = next(position)
+            remaining -= 1
+        }
+        return (position, remaining)
+    }
+
+    /// The characters of the line at `lineStart` in `columns`, cut short where the line ends.
+    func range(columns: Range<Int>, onLineAt lineStart: Int) -> NSRange {
+        let start = offset(column: columns.lowerBound, onLineAt: lineStart).offset
+        let end = offset(column: columns.upperBound, onLineAt: lineStart).offset
+        return NSRange(location: start, length: end - start)
+    }
+
     // MARK: Words
 
     enum CharacterClass { case blank, newline, word, punctuation }

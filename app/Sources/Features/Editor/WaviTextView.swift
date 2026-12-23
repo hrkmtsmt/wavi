@@ -23,13 +23,16 @@ final class WaviTextView: NSTextView {
     var onVimModeChange: (VimMode?) -> Void = { _ in }
     /// Called for / ? n N * #, which run through the find bar.
     var onVimSearch: (VimSearch) -> Void = { _ in }
+    /// Called for :w, :q, :wq and the like, which the window runs.
+    var onVimCommand: (VimCommand) -> Void = { _ in }
     /// Set while a file is dragged over the window, so no cursor is drawn.
     var hidesCaretForDrag = false {
         didSet { if oldValue != hidesCaretForDrag { vimStateChanged() } }
     }
     private(set) var vim = VimEngine()
 
-    var showsBlockCursor: Bool { vimEnabled && vim.mode != .insert && !hidesCaretForDrag }
+    /// A Ctrl-V block shows only its selection, as a block cursor on top of it would hide a character.
+    var showsBlockCursor: Bool { vimEnabled && vim.mode != .insert && vim.mode != .visualBlock && !hidesCaretForDrag }
 
     override func keyDown(with event: NSEvent) {
         guard vimEnabled, !hasMarkedText(), let key = Self.vimKey(event) else {
@@ -51,6 +54,8 @@ final class WaviTextView: NSTextView {
         if let search = outcome.search { onVimSearch(search) }
         if !isEditable, vim.mode == .insert { vim.reset() }
         vimStateChanged()
+        // Last, so the status bar is back to NORMAL before a save panel or a question about closing appears.
+        if let command = outcome.command { onVimCommand(command) }
     }
 
     private func vimStateChanged() {

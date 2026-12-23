@@ -12,6 +12,9 @@ struct Harness {
     var engine = VimEngine()
     var history: [VimOutcome.History] = []
     var searches: [VimSearch] = []
+    var commands: [VimCommand] = []
+    /// The last block selection, while in Ctrl-V.
+    var block: [NSRange]?
 
     /// `|` in `text` marks the cursor.
     init(_ text: String, clipboard: String? = nil) {
@@ -22,14 +25,16 @@ struct Harness {
         self.clipboard = clipboard
     }
 
-    /// Keys as typed; `<esc>` is Escape and `<c-r>` is Control-R. In insert mode other keys are typed as text.
+    private static let namedKeys: [(String, VimKey)] = [("<esc>", .escape), ("<cr>", VimKey("\r")), ("<bs>", VimKey("\u{7f}"))]
+
+    /// Keys as typed; `<esc>` is Escape, `<cr>` Return, `<bs>` Delete and `<c-r>` Control-R. In insert mode other keys are typed as text.
     mutating func type(_ keys: String) {
         var rest = Substring(keys)
         while let first = rest.first {
             let key: VimKey
-            if rest.hasPrefix("<esc>") {
-                key = .escape
-                rest = rest.dropFirst(5)
+            if let (name, named) = Self.namedKeys.first(where: { rest.hasPrefix($0.0) }) {
+                key = named
+                rest = rest.dropFirst(name.count)
             } else if rest.hasPrefix("<c-") {
                 key = VimKey(String(rest.dropFirst(3).prefix(1)), control: true)
                 rest = rest.dropFirst(5)
@@ -50,6 +55,8 @@ struct Harness {
             if let yanked = outcome.yanked { clipboard = yanked }
             if let entry = outcome.history { history.append(entry) }
             if let search = outcome.search { searches.append(search) }
+            if let command = outcome.command { commands.append(command) }
+            block = outcome.blockSelection ?? (engine.mode == .visualBlock ? block : nil)
             if let new = outcome.selection {
                 selection = new
                 cursor = new.location

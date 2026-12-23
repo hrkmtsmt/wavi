@@ -320,6 +320,25 @@ extension DocumentWindowController {
     }
 }
 
+extension DocumentWindowController {
+    /// :w, :q, :q! and :wq / :x on the selected tab, through the same saving and closing as the menu. :q asks about unsaved changes like ⌘W, instead of refusing as Vim does.
+    func run(_ command: VimCommand) {
+        let document = store.selected
+        switch command {
+        case .write:
+            save(document, completion: { _ in })
+        case .quit(force: true) where !(store.documents.count == 1 && document.isBlank):
+            store.remove(document)
+        case .quit:
+            closeTab(nil)
+        case .writeQuit:
+            // Nothing to write: a file with no changes, or a blank tab.
+            guard document.isDirty || document.url == nil, !document.isBlank else { return closeTab(nil) }
+            save(document) { [weak self] saved in if saved { self?.close(document) } }
+        }
+    }
+}
+
 extension TextDocument {
     /// Changed files and untitled text ask before closing. An untitled tab emptied again has nothing to lose, so it doesn't.
     var needsSaveConfirmation: Bool { isDirty && !isReadOnly && !isBlank }

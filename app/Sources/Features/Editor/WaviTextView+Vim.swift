@@ -53,6 +53,12 @@ extension WaviTextView {
             setSelectedRange(range)
             scrollRangeToVisible(range)
         }
+        if let block = outcome.blockSelection, let first = block.first {
+            // A selection of several ranges can't hold empty ones, so lines too short to reach the block show nothing.
+            let ranges = block.filter { $0.length > 0 }
+            setSelectedRanges((ranges.isEmpty ? [first] : ranges).map { NSValue(range: $0) }, affinity: .downstream, stillSelecting: false)
+            scrollRangeToVisible(NSRange(location: vim.visualCursor, length: 0))
+        }
     }
 
     /// The block over the character at the cursor (or a space's width at the end of a line), drawn behind the text so the character stays readable.
