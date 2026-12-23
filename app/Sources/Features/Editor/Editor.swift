@@ -108,6 +108,9 @@ private struct EditorTextView: NSViewRepresentable {
                     guard let textView else { return }
                     self?.runVimSearch(search, in: textView)
                 }
+                textView.onVimCommand = { [weak textView] command in
+                    (textView?.window?.windowController as? DocumentWindowController)?.run(command)
+                }
                 documents[ObjectIdentifier(textView)] = document
                 observers.append(
                     NotificationCenter.default.addObserver(

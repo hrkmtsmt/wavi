@@ -104,6 +104,23 @@ struct TextDocumentTests {
         #expect(document.byteCount == 1)
     }
 
+    @Test func asksBeforeClosingOnlyWhenTextWouldBeLost() throws {
+        let untitled = TextDocument()
+        #expect(!untitled.needsSaveConfirmation)
+        untitled.text = "x"
+        #expect(untitled.needsSaveConfirmation)
+        untitled.text = ""
+        #expect(!untitled.needsSaveConfirmation)
+
+        let url = URL(fileURLWithPath: "/tmp/x.txt")
+        let file = TextDocument(url: url, decoded: try TextDecoder.decode(Data("abc".utf8)))
+        #expect(!file.needsSaveConfirmation)
+        file.text = ""
+        #expect(file.needsSaveConfirmation)
+        file.didSave(to: url, fellBackToUTF8: false)
+        #expect(!file.needsSaveConfirmation)
+    }
+
     @Test func dropReplacesBlankTabOnly() {
         let store = DocumentStore()
         #expect(store.documents.count == 1)

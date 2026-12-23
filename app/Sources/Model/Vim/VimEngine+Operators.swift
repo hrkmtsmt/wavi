@@ -1,6 +1,6 @@
 import Foundation
 
-/// The operators (d, c, y, >, <) and the edits behind r, p, P and J.
+/// The operators (d, c, y, >, <), the edits behind r, p, P and J, and where i, a, I, A, o and O start typing.
 nonisolated extension VimEngine {
     /// Turns an operator and a motion into the range it covers.
     mutating func apply(_ op: String, motion: Motion, from cursor: Int, to target: Int, text: VimText) -> VimOutcome {
@@ -168,5 +168,26 @@ nonisolated extension VimEngine {
         }
         guard !edits.isEmpty else { return VimOutcome() }
         return VimOutcome(edits: edits, selection: NSRange(location: landing, length: 0))
+    }
+
+    /// i, a, I, A, o and O: insert mode, at the place each one types at.
+    mutating func insert(_ key: String, text: VimText, cursor: Int) -> VimOutcome {
+        mode = .insert
+        let content = text.lineContent(at: cursor)
+        switch key {
+        case "a": return .cursor(content.length == 0 ? cursor : text.next(cursor))
+        case "I": return .cursor(text.firstNonBlank(onLineAt: cursor))
+        case "A": return .cursor(NSMaxRange(content))
+        case "o":
+            let end = NSMaxRange(content)
+            return VimOutcome(
+                edits: [VimEdit(range: NSRange(location: end, length: 0), replacement: "\n")],
+                selection: NSRange(location: end + 1, length: 0))
+        case "O":
+            return VimOutcome(
+                edits: [VimEdit(range: NSRange(location: content.location, length: 0), replacement: "\n")],
+                selection: NSRange(location: content.location, length: 0))
+        default: return .cursor(cursor)
+        }
     }
 }

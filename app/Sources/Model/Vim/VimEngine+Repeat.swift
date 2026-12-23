@@ -1,7 +1,7 @@
 import Foundation
 
 /// `.`: the keys of the last change are kept, from the first key of the command (count included) to the end of any typing in insert mode, and replayed on demand.
-/// Changes made in visual mode aren't kept, and neither is text typed through Japanese input (it never reaches the engine).
+/// Changes made in visual mode aren't kept (nor the typing after a visual c, I or A), and neither is text typed through Japanese input (it never reaches the engine).
 nonisolated extension VimEngine {
     mutating func record(_ key: VimKey, outcome: VimOutcome, startsCommand: Bool, wasVisual: Bool) {
         if startsCommand {
@@ -11,6 +11,12 @@ nonisolated extension VimEngine {
         if wasVisual || mode.isVisual {
             recording = []
             recordingChanged = false
+            // c, I and A go on into insert mode; that typing belongs to the visual change, so it isn't kept either.
+            skippingRecording = mode == .insert
+            return
+        }
+        if skippingRecording {
+            if mode == .normal { skippingRecording = false }
             return
         }
         recording.append(key)

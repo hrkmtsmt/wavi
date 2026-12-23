@@ -234,13 +234,16 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSMe
         }
     }
 
-    /// Asks about each unsaved file one by one (modal). Returns false if cancelled.
+    /// Asks about each unsaved tab one by one (modal). Returns false if cancelled.
     func confirmClosing(_ documents: [TextDocument]) -> Bool {
         for document in documents {
             store.select(document)
             switch makeSaveAlert(for: document).runModal() {
             case .alertFirstButtonReturn:
-                guard let url = document.url, write(document, to: url) else { return false }
+                // An untitled tab has no file yet, so ask where to put it. Cancelling that keeps everything open.
+                guard let url = document.url ?? chooseSaveLocation(for: document), write(document, to: url) else {
+                    return false
+                }
             case .alertSecondButtonReturn:
                 continue
             default:
@@ -271,8 +274,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSMe
 
     private func saveAs(_ document: TextDocument, completion: @escaping (Bool) -> Void) {
         guard let window, !document.isReadOnly else { return completion(false) }
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = document.url?.lastPathComponent ?? "\(settings.strings.untitled).txt"
+        let panel = makeSavePanel(for: document)
         panel.beginSheetModal(for: window) { [weak self] response in
             guard let self, response == .OK, let url = panel.url else { return completion(false) }
             completion(self.write(document, to: url))
@@ -304,7 +306,40 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSMe
     }
 }
 
+extension DocumentWindowController {
+    /// Asks where to save, modally. Returns nil if cancelled.
+    private func chooseSaveLocation(for document: TextDocument) -> URL? {
+        let panel = makeSavePanel(for: document)
+        return panel.runModal() == .OK ? panel.url : nil
+    }
+
+    private func makeSavePanel(for document: TextDocument) -> NSSavePanel {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = document.url?.lastPathComponent ?? "\(settings.strings.untitled).txt"
+        return panel
+    }
+}
+
+extension DocumentWindowController {
+    /// :w, :q, :q! and :wq / :x on the selected tab, through the same saving and closing as the menu. :q asks about unsaved changes like ⌘W, instead of refusing as Vim does.
+    func run(_ command: VimCommand) {
+        let document = store.selected
+        switch command {
+        case .write:
+            save(document, completion: { _ in })
+        case .quit(force: true) where !(store.documents.count == 1 && document.isBlank):
+            store.remove(document)
+        case .quit:
+            closeTab(nil)
+        case .writeQuit:
+            // Nothing to write: a file with no changes, or a blank tab.
+            guard document.isDirty || document.url == nil, !document.isBlank else { return closeTab(nil) }
+            save(document) { [weak self] saved in if saved { self?.close(document) } }
+        }
+    }
+}
+
 extension TextDocument {
-    /// Only files on disk ask before closing. Untitled text is a scratch pad and is discarded without asking (SPEC 7, decided provisionally).
-    var needsSaveConfirmation: Bool { url != nil && isDirty && !isReadOnly }
+    /// Changed files and untitled text ask before closing. An untitled tab emptied again has nothing to lose, so it doesn't.
+    var needsSaveConfirmation: Bool { isDirty && !isReadOnly && !isBlank }
 }

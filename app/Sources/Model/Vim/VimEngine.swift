@@ -6,18 +6,23 @@ nonisolated enum VimMode: Equatable {
     case insert
     case visual
     case visualLine
+    case visualBlock
+    /// Typing after `:`; holds what is typed so far.
+    case command(String)
 
-    /// What the status bar shows. These are Vim's own names, so they stay in English in both languages.
+    /// What the status bar shows. These are Vim's own names, so they stay in English in both languages. The command line shows itself.
     var label: String {
         switch self {
         case .normal: "NORMAL"
         case .insert: "INSERT"
         case .visual: "VISUAL"
         case .visualLine: "V-LINE"
+        case .visualBlock: "V-BLOCK"
+        case .command(let line): ":" + line
         }
     }
 
-    var isVisual: Bool { self == .visual || self == .visualLine }
+    var isVisual: Bool { self == .visual || self == .visualLine || self == .visualBlock }
 }
 
 /// One key press, reduced to what the engine reads.
@@ -58,10 +63,14 @@ nonisolated struct VimOutcome: Equatable {
 
     var edits: [VimEdit] = []
     var selection: NSRange?
+    /// The block of Ctrl-V, one range per line (empty where a line is too short to reach it). Set instead of `selection`.
+    var blockSelection: [NSRange]?
     /// Text to put on the clipboard (y, d, c, x).
     var yanked: String?
     var history: History?
     var search: VimSearch?
+    /// A command line the window should run (:w, :q).
+    var command: VimCommand?
     /// The key isn't a Vim command here (insert mode); let the text view handle it as typing.
     var passThrough = false
 
@@ -73,7 +82,7 @@ nonisolated struct VimOutcome: Equatable {
 }
 
 /// Turns key presses into edits and cursor moves. Holds only Vim's own state (mode, count, half-typed commands); the text and the clipboard are passed in, so it can be tested without a text view.
-/// The state is only changed by the engine itself; its extensions live in VimEngine+Operators.swift and VimEngine+Visual.swift.
+/// The state is only changed by the engine itself; its extensions live in VimEngine+Operators.swift, VimEngine+Visual.swift, VimEngine+Block.swift, VimEngine+CommandLine.swift and VimEngine+Repeat.swift.
 nonisolated struct VimEngine {
     var mode: VimMode = .normal
     var count: Int?
@@ -96,6 +105,12 @@ nonisolated struct VimEngine {
     var recordingChanged = false
     /// True while `.` replays keys: insert mode then types them itself instead of leaving them to the text view.
     var replaying = false
+    /// Set while typing after I, A or c in a Ctrl-V block, so Escape can copy the typing to the block's other lines.
+    var blockInsert: BlockInsert?
+    /// Whether the block reaches the end of every line, after `$`.
+    var blockToLineEnd = false
+    /// Set when a change typed in insert mode began in visual mode, which `.` doesn't repeat.
+    var skippingRecording = false
 
     /// Whether a command is half typed (a count, an operator or a prefix like g or f).
     var isPending: Bool { count != nil || pendingOperator != nil || pendingPrefix != nil }
@@ -105,10 +120,13 @@ nonisolated struct VimEngine {
 
     mutating func reset() {
         mode = .normal
+        blockInsert = nil
         clearPending()
     }
 
     mutating func handle(_ key: VimKey, text: String, selection: NSRange, clipboard: String?) -> VimOutcome {
+        // Ctrl-C does what Escape does, as in Vim.
+        let key = key.control && key.text == "c" ? VimKey.escape : key
         if mode == .normal, pendingOperator == nil, pendingPrefix == nil, key == VimKey(".") {
             let times = count ?? 1
             count = nil
@@ -117,6 +135,7 @@ nonisolated struct VimEngine {
         let startsCommand = mode == .normal && !isPending
         let wasVisual = mode.isVisual
         let outcome = dispatch(key, text: text, selection: selection, clipboard: clipboard)
+        if wasVisual, !mode.isVisual { desiredColumn = nil }
         if !replaying { record(key, outcome: outcome, startsCommand: startsCommand, wasVisual: wasVisual) }
         return outcome
     }
@@ -129,12 +148,18 @@ nonisolated struct VimEngine {
             guard key == .escape else { return replaying ? typed(key, text: text, selection: selection) : .passThrough }
             mode = .normal
             let cursor = selection.location
+            if let block = blockInsert {
+                blockInsert = nil
+                if let outcome = finishBlockInsert(block, text: text, cursor: cursor) { return outcome }
+            }
             let lineStart = text.lineContent(at: cursor).location
             return .cursor(cursor > lineStart ? text.previous(cursor) : cursor)
         case .normal:
             return normal(key, text: text, cursor: text.normalCursor(selection.location), clipboard: clipboard)
-        case .visual, .visualLine:
+        case .visual, .visualLine, .visualBlock:
             return visual(key, text: text)
+        case .command(let line):
+            return commandLine(key, line: line)
         }
     }
 
@@ -170,6 +195,10 @@ nonisolated struct VimEngine {
             case "r":
                 clearPending()
                 return VimOutcome(history: .redo)
+            case "v", "q":
+                // Ctrl-Q is Vim's other key for Ctrl-V.
+                clearPending()
+                return startVisual(.visualBlock, at: cursor, text: text)
             default:
                 clearPending()
                 return VimOutcome()
@@ -264,32 +293,12 @@ nonisolated struct VimEngine {
             lastSearchBackward = key == "#"
             return VimOutcome(search: .word(text.string.substring(with: range), backward: lastSearchBackward))
         case "v", "V":
-            mode = key == "v" ? .visual : .visualLine
-            visualAnchor = cursor
-            visualCursor = cursor
-            return VimOutcome(selection: visualSelection(text))
+            return startVisual(key == "v" ? .visual : .visualLine, at: cursor, text: text)
+        case ":":
+            mode = .command("")
+            return VimOutcome()
         default:
             return VimOutcome()
-        }
-    }
-
-    private mutating func insert(_ key: String, text: VimText, cursor: Int) -> VimOutcome {
-        mode = .insert
-        let content = text.lineContent(at: cursor)
-        switch key {
-        case "a": return .cursor(content.length == 0 ? cursor : text.next(cursor))
-        case "I": return .cursor(text.firstNonBlank(onLineAt: cursor))
-        case "A": return .cursor(NSMaxRange(content))
-        case "o":
-            let end = NSMaxRange(content)
-            return VimOutcome(
-                edits: [VimEdit(range: NSRange(location: end, length: 0), replacement: "\n")],
-                selection: NSRange(location: end + 1, length: 0))
-        case "O":
-            return VimOutcome(
-                edits: [VimEdit(range: NSRange(location: content.location, length: 0), replacement: "\n")],
-                selection: NSRange(location: content.location, length: 0))
-        default: return .cursor(cursor)
         }
     }
 
