@@ -1,5 +1,3 @@
-import { installGuide } from "./site";
-
 /** Every word on the site, in each language. Components take one `Copy` and never hold text of their own. */
 export const locales = ["ja", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -49,7 +47,7 @@ export type Copy = {
   };
   steps: { title: string; wavi: string[]; otherName: string; other: string[]; again: string; stop: string; note: string };
   notDoing: { title: string; items: string[]; note: string };
-  faq: { title: string; items: { question: string; answer: string; link?: { text: string; href: string } }[] };
+  faq: { title: string; items: { question: string; answer: string }[] };
   closing: string;
   footerNote: string;
   /** The header toggle's accessible name; aria-pressed says whether dark is on. */
@@ -140,12 +138,6 @@ export const copy: Record<Locale, Copy> = {
         { question: "無料ですか?", answer: "無料です。すべての機能を使えます。" },
         { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
         { question: "どのMacで動きますか?", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
-        {
-          question: "最初に開くとき、何か確認されますか?",
-          answer:
-            "ダウンロードしたアプリを開いてよいか、macOSが最初の一度だけ確認します。「開く」を押してください。WaviはAppleの公証を受けています。",
-          link: { text: "インストール手順を見る(英語)", href: installGuide },
-        },
         { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
     },
@@ -218,12 +210,6 @@ export const copy: Record<Locale, Copy> = {
         { question: "Is it free?", answer: "Yes. Every feature is free to use." },
         { question: "Is what I open sent anywhere?", answer: "No. Wavi has no networking in it at all." },
         { question: "Which Macs does it run on?", answer: "macOS 26 or later. There is no Windows or Linux version." },
-        {
-          question: "Will macOS ask anything the first time?",
-          answer:
-            "Just once, whether to open an app downloaded from the internet. Click “Open”. Wavi is notarized by Apple.",
-          link: { text: "See how to install", href: installGuide },
-        },
         { question: "How do you say it?", answer: "“Wabi” or “wavy”. The name sways, so either is fine." },
       ],
     },

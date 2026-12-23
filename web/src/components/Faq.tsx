@@ -1,6 +1,5 @@
 import type { Copy } from "../i18n";
 import { Accordion } from "./Accordion";
-import { DetailLink } from "./DetailLink";
 import { Section } from "./Section";
 
 /** The common questions, closed until a visitor opens one. */
@@ -9,15 +8,7 @@ export function Faq({ copy }: { copy: Copy }) {
   return (
     <Section title={faq.title}>
       <Accordion
-        items={faq.items.map(({ question, answer, link }) => ({
-          title: question,
-          content: (
-            <>
-              <p>{answer}</p>
-              {link && <DetailLink {...link} />}
-            </>
-          ),
-        }))}
+        items={faq.items.map(({ question, answer }) => ({ title: question, content: <p>{answer}</p> }))}
       />
     </Section>
   );
@@ -25,21 +16,14 @@ export function Faq({ copy }: { copy: Copy }) {
 
 if (import.meta.vitest) {
   const { describe, expect, it } = import.meta.vitest;
-  const { render, screen } = await import("@testing-library/react");
+  const { render } = await import("@testing-library/react");
   const { copy, locales } = await import("../i18n");
 
   describe("Faq", () => {
     it.each(locales)("answers every question (%s)", (locale) => {
       const { container } = render(<Faq copy={copy[locale]} />);
-      expect(container.querySelectorAll("summary")).toHaveLength(5);
+      expect(container.querySelectorAll("summary")).toHaveLength(4);
       expect([...container.querySelectorAll(".accordion-content")].every((answer) => answer.textContent)).toBe(true);
-    });
-
-    it("links to the install steps in the app's README", () => {
-      render(<Faq copy={copy.en} />);
-      expect(screen.getByRole("link", { name: "See how to install" }).getAttribute("href")).toBe(
-        "https://github.com/hrkmtsmt/wavi/blob/main/app/README.md#install",
-      );
     });
   });
 }
