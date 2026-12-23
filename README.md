@@ -6,22 +6,24 @@
 
 **For when an editor is too much.**
 
-A light text viewer and editor for macOS. Drop a file or paste a log, and see its size and contents the moment it opens.
+A light, open-source text viewer and editor for macOS. Open a log or a JSON file, or paste one in. See its size and line count, then copy it all in one click.
 
 [![Latest release](https://img.shields.io/github/v/release/hrkmtsmt/wavi?label=release&color=0a84ff)](https://github.com/hrkmtsmt/wavi/releases/latest)
 [![macOS 26+](https://img.shields.io/badge/macOS-26%2B-black?logo=apple)](#install)
 [![App CI](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml/badge.svg)](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[**Download**](https://github.com/hrkmtsmt/wavi/releases/latest) · [Website](https://wavi.hrkmtsmt.dev/en/) · [日本語](https://wavi.hrkmtsmt.dev)
+[**Download**](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.zip) · [Website](https://wavi.hrkmtsmt.dev/en/) · [日本語](https://wavi.hrkmtsmt.dev)
+
+<img src=".github/screenshot.png" alt="Wavi showing a JSON file, with its size and line count in the status bar" width="800">
 
 </div>
 
 ## Why Wavi
 
-You downloaded a JSON payload, or someone pasted a stack trace in chat. You want to look at it, maybe copy it somewhere, and move on. Opening a full editor or IDE for that is too much; Wavi opens instantly and gets out of the way.
+You downloaded a JSON payload, or someone pasted a stack trace in chat. You want to look at it, maybe copy it somewhere, and move on. Opening a full editor or IDE for that is too much; Wavi shows you the text, its size and its line count, and stays out of the way.
 
-- **Drop or paste.** Drag a file onto the window, or press ⌘V to open the clipboard as a new tab.
+- **Drop or paste.** Drag a file onto the window, or press ⌘V to paste into an empty tab.
 - **Size and line count at a glance.** The status bar tells you what you are looking at before you scroll.
 - **Copy it all in one click.** Or press ⌘⇧C.
 - **Nothing extra.** No line numbers, no syntax highlighting, no previews, no project sidebar.
@@ -41,7 +43,9 @@ You downloaded a JSON payload, or someone pasted a stack trace in chat. You want
 
 ## Install
 
-1. Download `Wavi.zip` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
+Wavi needs macOS 26 or later on a Mac with Apple silicon.
+
+1. Download [`Wavi.zip`](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.zip) from the latest release.
 2. Unzip it and move `Wavi.app` to `Applications`.
 
 Wavi is signed with an Apple Developer ID and notarized by Apple.
@@ -49,7 +53,7 @@ Wavi is signed with an Apple Developer ID and notarized by Apple.
 Each release also lists `Wavi.zip.sha256` to check the download.
 
 > [!IMPORTANT]
-> Wavi is free. The only official downloads are the [releases in this repository](https://github.com/hrkmtsmt/wavi/releases), linked from [wavi.hrkmtsmt.dev](https://wavi.hrkmtsmt.dev). A copy sold or offered anywhere else, including app stores, is not made by the Wavi author.
+> Wavi is free. The only official downloads are the [releases in this repository](https://github.com/hrkmtsmt/wavi/releases), linked from [wavi.hrkmtsmt.dev](https://wavi.hrkmtsmt.dev/en/). A copy sold or offered anywhere else, including app stores, is not made by the Wavi author.
 
 ## Usage
 
@@ -57,7 +61,7 @@ Each release also lists `Wavi.zip.sha256` to check the download.
 | --- | --- |
 | ⌘O | Open a file |
 | ⌘N | New tab |
-| ⌘V | Paste into a new tab |
+| ⌘V | Paste |
 | ⌘⇧C | Copy all |
 | ⌘F | Find |
 | ⌘W | Close the tab |

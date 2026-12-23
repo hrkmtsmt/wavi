@@ -4,7 +4,7 @@ A light text viewer and editor for macOS — for when opening an editor is too m
 
 - Drop a file or paste text, see its size and line count at a glance, copy it all in one click.
 - No line numbers, no syntax highlighting, no previews.
-- macOS 26 or later.
+- macOS 26 or later, on a Mac with Apple silicon.
 
 ## Install
 

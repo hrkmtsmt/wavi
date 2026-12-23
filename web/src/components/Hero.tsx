@@ -1,7 +1,7 @@
 import type { Copy } from "../i18n";
 import { AppWindow } from "./AppWindow";
 import { Container } from "./Container";
-import { DownloadButton } from "./DownloadButton";
+import { Download } from "./Download";
 import { Lines } from "./Lines";
 
 /** The category line, heading, description and download button, then the app window below them, which visitors can edit in. The same at every width. */
@@ -19,7 +19,7 @@ export function Hero({ copy }: { copy: Copy }) {
           <p className="lead">
             <Lines lines={copy.lead} />
           </p>
-          <DownloadButton copy={copy} place="top" />
+          <Download copy={copy} place="top" />
         </div>
         <div className="hero-window">
           <p>{copy.demo.hint}</p>
@@ -44,7 +44,7 @@ if (import.meta.vitest) {
 
     it("says what Wavi is above the headline", () => {
       const { container } = render(<Hero copy={copy.en} />);
-      expect(container.querySelector(".hero-heading")?.firstElementChild?.textContent).toBe("Lightweight text editor for macOS · Free");
+      expect(container.querySelector(".hero-heading")?.firstElementChild?.textContent).toBe(copy.en.category);
     });
 
     it("has one link, the top download button", () => {

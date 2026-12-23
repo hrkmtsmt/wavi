@@ -14,6 +14,8 @@ export type Copy = {
   headline: [string, string];
   lead: [string, string];
   download: string;
+  /** The lines under each download button: what it runs on, then what vouches for it. */
+  downloadNotes: [string, string];
   demo: {
     /** Names the app window in the hero, which visitors can edit in. */
     label: string;
@@ -79,11 +81,12 @@ export const copy: Record<Locale, Copy> = {
   ja: {
     lang: "ja",
     title: "Wavi|無料のmacOS用軽量テキストエディタ",
-    description: "落としたファイルも、貼ったログも。開いた瞬間に、サイズと中身がわかる。無料のmacOS用軽量テキストエディタ。",
-    category: "無料のmacOS用軽量テキストエディタ",
+    description: "ログやJSONを、開くか貼り付ける。サイズと行数がすぐわかり、1クリックで全部コピー。無料でオープンソースのmacOS用軽量テキストエディタ。",
+    category: "無料でオープンソースのmacOS用軽量テキストエディタ",
     headline: ["エディタを立ち上げる", "ほどでもない時に。"],
-    lead: ["落としたファイルも、貼ったログも。", "開いた瞬間に、サイズと中身がわかる。"],
+    lead: ["ログやJSONを、開くか貼り付ける。", "サイズと行数がすぐわかり、1クリックで全部コピー。"],
     download: "無料でダウンロード",
+    downloadNotes: ["macOS 26以降、Apple silicon搭載のMac", "オープンソース(MIT)・Appleの公証済み・通信なし"],
     demo: {
       label: "Waviを試す",
       hint: "ここで試せます。直して、コピーしてみてください。",
@@ -137,7 +140,7 @@ export const copy: Record<Locale, Copy> = {
       items: [
         { question: "無料ですか?", answer: "無料です。すべての機能を使えます。" },
         { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
-        { question: "どのMacで動きますか?", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
+        { question: "どのMacで動きますか?", answer: "macOS 26以降の、Apple silicon搭載のMacで動きます。Intel Mac版、Windows版、Linux版はありません。" },
         { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
     },
@@ -151,11 +154,12 @@ export const copy: Record<Locale, Copy> = {
   en: {
     lang: "en",
     title: "Wavi · A free, lightweight text editor for macOS",
-    description: "A downloaded file, a pasted log. See its size and contents the moment it opens. A free, lightweight text editor for macOS.",
-    category: "Lightweight text editor for macOS · Free",
+    description: "Open a log or a JSON file, or paste one in. See its size and line count, then copy it all in one click. A free, open-source, lightweight text editor for macOS.",
+    category: "Lightweight text editor for macOS · Free and open source",
     headline: ["For when an editor", "is too much."],
-    lead: ["A downloaded file, a pasted log.", "See its size and contents the moment it opens."],
+    lead: ["Open a log or a JSON file, or paste one in.", "See its size and line count, then copy it all in one click."],
     download: "Download for free",
+    downloadNotes: ["macOS 26 or later, Apple silicon", "Open source (MIT) · Notarized by Apple · No networking"],
     demo: {
       label: "Try Wavi",
       hint: "Try it here. Change something, then copy it.",
@@ -209,7 +213,7 @@ export const copy: Record<Locale, Copy> = {
       items: [
         { question: "Is it free?", answer: "Yes. Every feature is free to use." },
         { question: "Is what I open sent anywhere?", answer: "No. Wavi has no networking in it at all." },
-        { question: "Which Macs does it run on?", answer: "macOS 26 or later. There is no Windows or Linux version." },
+        { question: "Which Macs does it run on?", answer: "Macs with Apple silicon, on macOS 26 or later. There is no Intel, Windows or Linux version." },
         { question: "How do you say it?", answer: "“Wabi” or “wavy”. The name sways, so either is fine." },
       ],
     },
