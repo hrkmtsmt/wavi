@@ -2,7 +2,7 @@ import { DownloadIcon } from "@primer/octicons-react";
 import type { Copy } from "../i18n";
 import { downloadUrl } from "../site";
 
-/** The download button. Page.astro sends its clicks to GA4 as a download event with the link's id as link_id, so each place on the page has its own id. */
+/** The download button. src/analytics.ts sends its clicks to GA4 as a download event with the link's id as link_id, so each place on the page has its own id. */
 export function DownloadButton({ copy, place }: { copy: Copy; place: "top" | "bottom" }) {
   return (
     <a id={`download-${place}`} className="download" href={downloadUrl}>

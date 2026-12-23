@@ -1,18 +1,27 @@
 ---
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
+import { ConsentBanner } from "../components/ConsentBanner";
 import { Home } from "../components/Home";
+import { Privacy } from "../components/Privacy";
 import { copy, locales, type Locale } from "../i18n";
 import "../styles/global.css";
 
 interface Props {
   locale: Locale;
+  page?: "home" | "privacy";
 }
 
-const { locale } = Astro.props;
+const { locale, page = "home" } = Astro.props;
 const text = copy[locale];
 const other = locales.find((l) => l !== locale) ?? locale;
-const url = getAbsoluteLocaleUrl(locale);
-const image = new URL("og.png", url).href;
+const path = page === "home" ? "" : "privacy/";
+const url = getAbsoluteLocaleUrl(locale, path);
+const image = new URL("og.png", getAbsoluteLocaleUrl(locale)).href;
+const title = page === "home" ? text.title : text.privacy.pageTitle;
+const description = page === "home" ? text.description : text.privacy.description;
+const homeHref = getRelativeLocaleUrl(locale);
+const privacyHref = getRelativeLocaleUrl(locale, "privacy/");
+const otherLanguageHref = getRelativeLocaleUrl(other, path);
 ---
 
 <!doctype html>
@@ -20,37 +29,15 @@ const image = new URL("og.png", url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Google Analytics 4 with the Google tag (gtag.js): https://developers.google.com/tag-platform/gtagjs. It loads only on the production domain, so visits to npm run dev or preview on localhost aren't measured; the host is checked in the browser because preview serves the same build as production. is:inline keeps Astro from bundling it. -->
-    <script is:inline>
-      if (location.hostname === "wavi.hrkmtsmt.dev") {
-        const id = "G-KFMR7DPW99";
-        const tag = document.createElement("script");
-        tag.async = true;
-        tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-        document.head.append(tag);
-        window.dataLayer = window.dataLayer || [];
-        const gtag = function () {
-          window.dataLayer.push(arguments);
-        };
-        window.gtag = gtag;
-        gtag("js", new Date());
-        gtag("config", id);
-        // GA4's automatic file_download doesn't know .dmg (https://support.google.com/analytics/answer/9216061), and its name is reserved, so the download buttons send an event of their own.
-        document.addEventListener("click", (event) => {
-          const link = event.target.closest("a.download");
-          if (link) gtag("event", "download", { link_id: link.id, link_url: link.href });
-        });
-      }
-    </script>
     <meta name="color-scheme" content="light dark" />
-    <title>{text.title}</title>
-    <meta name="description" content={text.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     {
       locales.map((l) => (
-        <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l)} />
+        <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, path)} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("ja")} />
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl("ja", path)} />
     <link rel="canonical" href={url} />
     <!-- favicon.ico for browsers that only look there, the SVG for the rest, and a PNG for iOS home screens. All are drawn from the Logo component (src/images.ts). -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -58,8 +45,8 @@ const image = new URL("og.png", url).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wavi" />
-    <meta property="og:title" content={text.title} />
-    <meta property="og:description" content={text.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content={text.ogLocale} />
     <meta property="og:locale:alternate" content={copy[other].ogLocale} />
@@ -84,11 +71,20 @@ const image = new URL("og.png", url).href;
     />
   </head>
   <body>
-    <Home copy={text} otherLanguageHref={getRelativeLocaleUrl(other)} />
-    <!-- Astro bundles this one (https://docs.astro.build/en/guides/client-side-scripts/). It runs the app window in the hero and the drawings that play step by step. -->
+    {
+      page === "home" ? (
+        <Home copy={text} privacyHref={privacyHref} otherLanguageHref={otherLanguageHref} />
+      ) : (
+        <Privacy copy={text} homeHref={homeHref} privacyHref={privacyHref} otherLanguageHref={otherLanguageHref} />
+      )
+    }
+    <ConsentBanner copy={text} privacyHref={privacyHref} />
+    <!-- Astro bundles this one (https://docs.astro.build/en/guides/client-side-scripts/). It runs Google Analytics with its consent, the app window in the hero and the drawings that play step by step. -->
     <script>
+      import { startAnalytics } from "../analytics";
       import { startDemo } from "../demo";
       import { startRace } from "../race";
+      startAnalytics();
       const root = document.querySelector<HTMLElement>(".app-window");
       if (root) startDemo(root);
       for (const section of document.querySelectorAll<HTMLElement>(".section:has(.race-button)")) startRace(section);

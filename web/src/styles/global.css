@@ -1175,3 +1175,131 @@ button.copy-ink:disabled {
 .footer-end a {
   color: var(--ink-muted);
 }
+
+/* The privacy page: plain text at a width that reads well. */
+.privacy .container {
+  gap: 48px;
+}
+
+.privacy .container > * {
+  max-width: 720px;
+}
+
+.privacy h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 30px;
+  line-height: 40px;
+}
+
+.privacy h1 + p {
+  margin-top: -40px;
+}
+
+.privacy h2 {
+  font-size: 16px;
+  line-height: 32px;
+}
+
+.privacy section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 16px;
+}
+
+.privacy p,
+.privacy li {
+  margin: 0;
+  font-size: 16px;
+  line-height: 32px;
+  color: var(--ink-muted);
+}
+
+.privacy ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The question before Google Analytics loads: a card at the bottom that leaves the page usable, with the same side edges as a container. */
+.consent {
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  bottom: var(--gap);
+  left: 0;
+  width: calc(min(100%, 1280px) - 2 * var(--gap));
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  /* Lighter than a card in dark, where it would melt into the app window behind it. */
+  background: light-dark(#ffffff, #323234);
+  box-shadow: 0 16px 48px -8px rgba(10, 12, 20, 0.35);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--ink-muted);
+}
+
+/* The question on the left and the buttons on the right, where both fit on a row. */
+@media (min-width: 1024px) {
+  .consent {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .consent .consent-buttons {
+    flex: none;
+    width: 320px;
+  }
+}
+
+/* No and yes look the same. */
+.consent-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.consent-buttons button {
+  flex: 1;
+  max-width: 200px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill-track);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.consent-buttons button:hover {
+  opacity: 0.8;
+}
+
+.consent-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* On the privacy page, the choice in effect. */
+.privacy .consent-buttons button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
