@@ -53,6 +53,18 @@ export type Copy = {
   faq: { title: string; items: { question: string; answer: string }[] };
   closing: string;
   footerNote: string;
+  /** The question visitors in Europe get before Google Analytics loads (src/analytics.ts). */
+  consent: { label: string; question: string; allow: string; deny: string };
+  /** The privacy page. Keep it true to what the site loads and stores. */
+  privacy: {
+    title: string;
+    pageTitle: string;
+    description: string;
+    /** The date of the last change. */
+    updated: string;
+    sections: { title: string; text: string[]; links?: { label: string; href: string }[] }[];
+    choice: { title: string; text: string; granted: string; denied: string };
+  };
   /** The header toggle's accessible name; aria-pressed says whether dark is on. */
   darkMode: string;
   /** Describes the social preview image, /og.png or /en/og.png. */
@@ -147,6 +159,59 @@ export const copy: Record<Locale, Copy> = {
     },
     closing: "次に、ログを落とした時に。",
     footerNote: "Waviは、ワビとも、ウェイビーとも。",
+    consent: {
+      label: "アクセスの計測",
+      question: "サイトを直す参考に、Google Analyticsで見られ方を計測してもいいですか? 許可すると、Cookieを保存します。",
+      allow: "許可する",
+      deny: "許可しない",
+    },
+    privacy: {
+      title: "プライバシーポリシー",
+      pageTitle: "プライバシーポリシー|Wavi",
+      description: "Waviのアプリは通信しません。サイトでは、Google Analyticsで見られ方を計測しています。",
+      updated: "2026年12月24日",
+      sections: [
+        { title: "アプリ", text: ["Waviのアプリに、通信する機能はありません。開いた中身も、使い方の記録も、どこにも送りません。"] },
+        { title: "サイトで試せるウィンドウ", text: ["サイトのウィンドウに書いたり貼り付けたりした中身は、送りも保存もしません。"] },
+        {
+          title: "アクセスの計測",
+          text: [
+            "このサイトは、Googleが提供するGoogle Analyticsを使っています。どこから来た人が、どのページを見て、ダウンロードしたかを知り、サイトを直すためです。広告には使いません。",
+            "集めるのは、見たページ、来る前にいたサイト、スクロールや押したリンク、おおまかな地域、ブラウザと端末の種類、言語です。同じ人の訪問かを見分けるために、_gaで始まる名前のCookieを最長2年保存します。名前やメールアドレスは集めません。",
+            "データはGoogleが処理し、日本やお住まいの国の外にあるサーバーで扱われることがあります。訪問者ごとのデータは、最長14か月で消えます。",
+            "欧州経済領域、イギリス、スイスから見ている時と、国がわからない時は、許可をもらうまで計測しません。これは同意に基づく計測で、同意はいつでも取り消せます。",
+          ],
+          links: [
+            { label: "Googleのサービスを使うサイトから集めた情報を、Googleがどう使うか", href: "https://policies.google.com/technologies/partner-sites?hl=ja" },
+            { label: "Googleのプライバシーポリシー", href: "https://policies.google.com/privacy?hl=ja" },
+          ],
+        },
+        {
+          title: "サイトを表示するための通信",
+          text: [
+            "サイトはCloudflareから配信し、文字の表示にGoogle Fontsを使っています。そのため、IPアドレスとブラウザの情報が、CloudflareとGoogleに送られます。計測の許可が要るかを決めるために、Cloudflareが見分けた国も使いますが、保存しません。",
+            "ダウンロードはGitHubから始まります。その時の情報は、GitHubが扱います。",
+          ],
+          links: [
+            { label: "Cloudflareのプライバシーポリシー(英語)", href: "https://www.cloudflare.com/privacypolicy/" },
+            { label: "Google Fontsのプライバシーについて(英語)", href: "https://developers.google.com/fonts/faq/privacy" },
+            { label: "GitHubのプライバシーについて(英語)", href: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
+          ],
+        },
+        { title: "ブラウザに保存する設定", text: ["ライトとダークの選択と、計測を許可したかどうかを、お使いのブラウザに保存します。ほかには送りません。"] },
+        {
+          title: "問い合わせ",
+          text: ["このサイトの運営者は、hrkmtsmtです。データの確認や削除の希望、質問は、GitHubのIssueで受け付けます。Issueは誰でも読めるので、個人情報は書かないでください。欧州にお住まいの方は、お住まいの国の監督機関に申し立てることもできます。"],
+          links: [{ label: "GitHubのIssue", href: "https://github.com/hrkmtsmt/wavi/issues" }],
+        },
+      ],
+      choice: {
+        title: "計測の設定",
+        text: "許可しない場合は、計測を止め、Google AnalyticsのCookieを消します。",
+        granted: "今は、計測を許可しています。",
+        denied: "今は、計測していません。",
+      },
+    },
     darkMode: "ダークモード",
     ogImageAlt: "「エディタを立ち上げるほどでもない時に。」の文字と、JSONを開いたWaviのウィンドウ",
     ogLocale: "ja_JP",
@@ -220,6 +285,59 @@ export const copy: Record<Locale, Copy> = {
     },
     closing: "For the next log you download.",
     footerNote: "Say Wavi as “wabi” or “wavy”.",
+    consent: {
+      label: "Analytics",
+      question: "May this site measure visits with Google Analytics, to help improve it? If you allow it, it stores cookies.",
+      allow: "Allow",
+      deny: "Don’t allow",
+    },
+    privacy: {
+      title: "Privacy policy",
+      pageTitle: "Privacy policy · Wavi",
+      description: "The Wavi app has no networking. The website measures visits with Google Analytics.",
+      updated: "December 24, 2026",
+      sections: [
+        { title: "The app", text: ["The Wavi app has no networking in it. Neither what you open nor how you use it is sent anywhere."] },
+        { title: "The window you can try on the site", text: ["What you type or paste into the window on this site is neither sent nor stored."] },
+        {
+          title: "Measuring visits",
+          text: [
+            "This site uses Google Analytics, a service by Google, to learn where visitors come from, which pages they see and whether they download Wavi, so the site can be improved. It is not used for advertising.",
+            "It collects the pages you see, the site you came from, scrolling and the links you press, your rough location, the kind of browser and device, and your language. To tell whether visits are from the same person, it stores cookies with names that start with _ga for up to 2 years. It does not collect your name or email address.",
+            "Google processes the data, and may do so on servers outside your country. Data about individual visitors is deleted after 14 months at most.",
+            "If you visit from the European Economic Area, the United Kingdom or Switzerland, or your country is unknown, nothing is measured until you allow it. That measuring is based on your consent, which you can withdraw at any time.",
+          ],
+          links: [
+            { label: "How Google uses information from sites that use its services", href: "https://policies.google.com/technologies/partner-sites?hl=en" },
+            { label: "Google’s privacy policy", href: "https://policies.google.com/privacy?hl=en" },
+          ],
+        },
+        {
+          title: "Showing the site",
+          text: [
+            "Cloudflare serves this site, and its fonts come from Google Fonts, so your IP address and browser details reach Cloudflare and Google. The country Cloudflare detects is also used to decide whether to ask before measuring, and is not stored.",
+            "Downloads come from GitHub, which handles the information about them.",
+          ],
+          links: [
+            { label: "Cloudflare’s privacy policy", href: "https://www.cloudflare.com/privacypolicy/" },
+            { label: "Privacy and Google Fonts", href: "https://developers.google.com/fonts/faq/privacy" },
+            { label: "GitHub’s privacy statement", href: "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" },
+          ],
+        },
+        { title: "Settings kept in your browser", text: ["Your choice of light or dark, and whether you allow measuring, are stored in your browser and sent nowhere."] },
+        {
+          title: "Contact",
+          text: ["This site is run by hrkmtsmt. To ask to see or delete data, or to ask a question, open an issue on GitHub. Anyone can read issues, so please leave personal information out. If you live in Europe, you can also complain to your country’s data protection authority."],
+          links: [{ label: "Issues on GitHub", href: "https://github.com/hrkmtsmt/wavi/issues" }],
+        },
+      ],
+      choice: {
+        title: "Your choice",
+        text: "If you don’t allow it, measuring stops and the Google Analytics cookies are removed.",
+        granted: "Measuring is allowed.",
+        denied: "Nothing is being measured.",
+      },
+    },
     darkMode: "Dark mode",
     ogImageAlt: "The words “For when an editor is too much.” beside a Wavi window with a JSON file open",
     ogLocale: "en_US",
