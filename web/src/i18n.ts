@@ -99,7 +99,7 @@ export const copy: Record<Locale, Copy> = {
     headline: ["エディタを立ち上げる", "ほどでもない時に。"],
     lead: ["ログやJSONを、開くか貼り付ける。", "サイズと行数がすぐわかり、1クリックで全部コピー。"],
     download: "無料でダウンロード",
-    downloadNotes: ["macOS 26以降、Apple silicon搭載のMac", "オープンソース(MIT)・Appleの公証済み・通信なし"],
+    downloadNotes: ["macOS 26以降、Apple silicon搭載のMac", "オープンソース(MIT)・Appleの公証済み・自動アップデート"],
     demo: {
       label: "Waviを試す",
       hint: "ここで試せます。直して、コピーしてみてください。",
@@ -152,7 +152,7 @@ export const copy: Record<Locale, Copy> = {
       title: "よくある質問。",
       items: [
         { question: "無料ですか?", answer: "無料です。すべての機能を使えます。" },
-        { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
+        { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviが通信するのは、アップデートの確認とダウンロードの時だけです。設定で止められます。" },
         { question: "どのMacで動きますか?", answer: "macOS 26以降の、Apple silicon搭載のMacで動きます。Intel Mac版、Windows版、Linux版はありません。" },
         { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
@@ -168,10 +168,10 @@ export const copy: Record<Locale, Copy> = {
     privacy: {
       title: "プライバシーポリシー",
       pageTitle: "プライバシーポリシー|Wavi",
-      description: "Waviのアプリは通信しません。サイトでは、Google Analyticsで見られ方を計測しています。",
+      description: "Waviのアプリが通信するのは、アップデートの時だけです。サイトでは、Google Analyticsで見られ方を計測しています。",
       updated: "2026年12月24日",
       sections: [
-        { title: "アプリ", text: ["Waviのアプリに、通信する機能はありません。開いた中身も、使い方の記録も、どこにも送りません。"] },
+        { title: "アプリ", text: ["開いた中身も、使い方の記録も、どこにも送りません。", "Waviのアプリが通信するのは、アップデートの確認とダウンロードの時だけです。1日に1回GitHubに確認し、その時にIPアドレスとWaviのバージョンがGitHubに伝わります。自動の確認は、設定で止められます。"] },
         { title: "サイトで試せるウィンドウ", text: ["サイトのウィンドウに書いたり貼り付けたりした中身は、送りも保存もしません。"] },
         {
           title: "アクセスの計測",
@@ -225,7 +225,7 @@ export const copy: Record<Locale, Copy> = {
     headline: ["For when an editor", "is too much."],
     lead: ["Open a log or a JSON file, or paste one in.", "See its size and line count, then copy it all in one click."],
     download: "Download for free",
-    downloadNotes: ["macOS 26 or later, Apple silicon", "Open source (MIT) · Notarized by Apple · No networking"],
+    downloadNotes: ["macOS 26 or later, Apple silicon", "Open source (MIT) · Notarized by Apple · Updates itself"],
     demo: {
       label: "Try Wavi",
       hint: "Try it here. Change something, then copy it.",
@@ -278,7 +278,7 @@ export const copy: Record<Locale, Copy> = {
       title: "Questions.",
       items: [
         { question: "Is it free?", answer: "Yes. Every feature is free to use." },
-        { question: "Is what I open sent anywhere?", answer: "No. Wavi has no networking in it at all." },
+        { question: "Is what I open sent anywhere?", answer: "No. Wavi only goes online to check for updates and download them, and you can turn that off in Settings." },
         { question: "Which Macs does it run on?", answer: "Macs with Apple silicon, on macOS 26 or later. There is no Intel, Windows or Linux version." },
         { question: "How do you say it?", answer: "“Wabi” or “wavy”. The name sways, so either is fine." },
       ],
@@ -294,10 +294,10 @@ export const copy: Record<Locale, Copy> = {
     privacy: {
       title: "Privacy policy",
       pageTitle: "Privacy policy · Wavi",
-      description: "The Wavi app has no networking. The website measures visits with Google Analytics.",
+      description: "The Wavi app only goes online to update itself. The website measures visits with Google Analytics.",
       updated: "December 24, 2026",
       sections: [
-        { title: "The app", text: ["The Wavi app has no networking in it. Neither what you open nor how you use it is sent anywhere."] },
+        { title: "The app", text: ["Neither what you open nor how you use it is sent anywhere.", "The Wavi app only goes online to check for updates and download them. It asks GitHub once a day, which tells GitHub your IP address and your version of Wavi. You can turn the automatic checks off in Settings."] },
         { title: "The window you can try on the site", text: ["What you type or paste into the window on this site is neither sent nor stored."] },
         {
           title: "Measuring visits",
