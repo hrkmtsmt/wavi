@@ -294,6 +294,21 @@ h3 {
   scale: 0.95;
 }
 
+/* The button and the lines under it: what Wavi runs on, and what vouches for it. */
+.download-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.download-block .download-notes {
+  margin: 0;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--ink-subtle);
+}
+
 /* The app window in the hero, in the app's own points (DocumentWindowView, Tokens.swift). Its content starts 80 from the left, or 16 where the window is narrow. */
 .app-window {
   --inset: 80px;

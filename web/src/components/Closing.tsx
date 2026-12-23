@@ -1,6 +1,6 @@
 import type { Copy } from "../i18n";
 import { Container } from "./Container";
-import { DownloadButton } from "./DownloadButton";
+import { Download } from "./Download";
 
 /** The second download button, under a last line. */
 export function Closing({ copy }: { copy: Copy }) {
@@ -8,7 +8,7 @@ export function Closing({ copy }: { copy: Copy }) {
     <section className="closing">
       <Container>
         <h2>{copy.closing}</h2>
-        <DownloadButton copy={copy} place="bottom" />
+        <Download copy={copy} place="bottom" />
       </Container>
     </section>
   );
