@@ -53,6 +53,8 @@ Pull requests are rebase-merged, and each one becomes at most one release. On ea
 
 The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub release with `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
 
+The release notes are generated from pull request titles, which include website changes. After a release, add one or two sentences at the top that say what changed for someone using the app: `gh release edit vX.Y.Z --notes-file notes.md`, with the generated notes kept below.
+
 Signing and notarization need these repository secrets. Without them the release fails before anything is published.
 
 | Secret | Contents |

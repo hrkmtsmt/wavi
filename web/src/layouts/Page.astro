@@ -12,7 +12,7 @@ const { locale } = Astro.props;
 const text = copy[locale];
 const other = locales.find((l) => l !== locale) ?? locale;
 const url = getAbsoluteLocaleUrl(locale);
-const image = new URL("/og.png", Astro.site).href;
+const image = new URL("og.png", url).href;
 ---
 
 <!doctype html>

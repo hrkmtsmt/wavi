@@ -34,6 +34,7 @@ You downloaded a JSON payload, or someone pasted a stack trace in chat. You want
 | --- | --- |
 | Tabs | Open several files in one window; `wv a.json b.log` opens each in its own tab. |
 | Encodings | Detects UTF-8, UTF-16, Shift_JIS and EUC-JP, keeps the line ending, and saves back in the original encoding. Binary files are refused instead of shown as garbage. |
+| Large files | Opens files over 20 MB read-only, and doesn’t open files over 512 MB. |
 | Find | ⌘F for a plain, case-insensitive search that stays responsive on large files. |
 | Vim keys | Optional. Motions, operators, text objects, visual mode and `.` repeat. |
 | Full-width spaces | Optionally shown as `□`, so stray `　` in Japanese text stand out. |
