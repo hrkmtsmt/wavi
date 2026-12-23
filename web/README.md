@@ -4,7 +4,7 @@ The homepage for Wavi, built with [Astro](https://astro.build/) and React compon
 
 - Japanese at `/`, English at `/en/`. All wording is in `src/i18n.ts`.
 - Light and dark follow the OS until the visitor picks one with the header toggle; the choice is kept in `localStorage`. The app window in the hero follows the same choice.
-- The favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) and the social preview image (`/og.png`) are drawn at build time from the `Logo` component by `src/images.ts`, with satori and sharp.
+- The favicons (`/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`) and the social preview images (`/og.png`, and `/en/og.png` in English) are drawn at build time by `src/images.ts`, with satori and sharp: the icon from the `Logo` component, and the previews from the same wording and sample file as the hero.
 - The sections answer a visitor's questions in order; `src/components/Home.tsx` lists them. Everything is left-aligned and monotone; the green of a finished copy is the only color.
 - The look comes from hrkmtsmt's own UI in [archive.hrkmtsmt.me](https://github.com/hrkmtsmt/archive.hrkmtsmt.me/tree/main/frontend/app/components) (Card, LinkButton, headings, footer), rewritten here in plain CSS and with black as the primary color. The app window keeps the app's look.
 - Visitors can edit and copy in the hero's app window. It counts bytes and lines the way the app does (`src/statistics.ts`), and it neither sends nor stores what is typed, so a reload starts over.

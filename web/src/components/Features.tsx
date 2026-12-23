@@ -24,6 +24,7 @@ function FeatureCard({ feature, size = "xl", children }: { feature: Feature; siz
 export function Features({ copy }: { copy: Copy }) {
   const { features } = copy;
   const [kind, size, lines, encoding] = features.size.status;
+  const [before, marked, after] = features.local.sample;
   return (
     <Section title={features.title}>
       <Grid>
@@ -33,9 +34,11 @@ export function Features({ copy }: { copy: Copy }) {
           <span>{lines}</span>
           <span>{encoding}</span>
         </FeatureCard>
-        <FeatureCard feature={features.fullWidthSpace}>
+        <FeatureCard feature={features.local}>
           <span>
-            port:<b>□</b>5432
+            {before}
+            <b>{marked}</b>
+            {after}
           </span>
         </FeatureCard>
         <FeatureCard feature={features.copyAll}>
@@ -87,6 +90,14 @@ if (import.meta.vitest) {
         expect([...card.children].map((part) => part.tagName)).toEqual(["H3", "P", "DIV"]);
         expect(card.querySelectorAll("p br")).toHaveLength(1);
       }
+    });
+
+    it("shows full-width spaces in Japanese, and opening by double-click in English", () => {
+      const { container, rerender } = render(<Features copy={copy.ja} />);
+      const sample = () => container.querySelectorAll(".sample")[1].textContent;
+      expect(sample()).toBe("port:□5432");
+      rerender(<Features copy={copy.en} />);
+      expect(sample()).toBe("build.log → Wavi");
     });
 
     it("shows samples, not controls", () => {

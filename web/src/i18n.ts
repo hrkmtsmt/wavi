@@ -42,7 +42,8 @@ export type Copy = {
     title: string;
     /** The status bar of a log file, as the sample: its kind, size, line count and encoding. */
     size: Feature & { status: [string, string, string, string] };
-    fullWidthSpace: Feature;
+    /** The card that differs by language: full-width spaces matter to Japanese readers, opening files by double-click to the rest. The middle of the sample is bold. */
+    local: Feature & { sample: [string, string, string] };
     copyAll: Feature;
     terminal: Feature;
     vim: Feature;
@@ -54,7 +55,7 @@ export type Copy = {
   footerNote: string;
   /** The header toggle's accessible name; aria-pressed says whether dark is on. */
   darkMode: string;
-  /** Describes /og.png, the social preview image, which is the same for every language. */
+  /** Describes the social preview image, /og.png or /en/og.png. */
   ogImageAlt: string;
   /** The Open Graph locale, e.g. ja_JP. */
   ogLocale: string;
@@ -116,7 +117,7 @@ export const copy: Record<Locale, Copy> = {
         text: ["形式、サイズ、行数、文字コード。", "コピーする前に、貼れる量かがわかる。"],
         status: ["LOG", "240 KB", "3120行", "UTF-8"],
       },
-      fullWidthSpace: { title: "全角スペースが、見える。", text: ["動かない設定ファイルの犯人を、", "目をこらして探さなくていい。"] },
+      local: { title: "全角スペースが、見える。", text: ["動かない設定ファイルの犯人を、", "目をこらして探さなくていい。"], sample: ["port:", "□", "5432"] },
       copyAll: { title: "押すだけで、全部コピー。", text: ["全選択はいらない。", "⌘⇧Cでも同じ。"] },
       terminal: { title: "ターミナルからも、開く。", text: ["Finderに戻らず、そのまま中身を見る。", "はじめに、アプリの「?」から入れる。"] },
       vim: { title: "Vimのキーでも、直せる。", text: ["いつもの指の動きで、そのまま直す。", "はじめに、アプリの設定でオンにする。"] },
@@ -133,7 +134,7 @@ export const copy: Record<Locale, Copy> = {
     notDoing: {
       title: "やらないこと。",
       items: ["拡張機能", "プロジェクト管理", "行番号", "AI補完", "プレビュー", "Git連携", "シンタックスハイライト"],
-      note: "それは、いつものエディタの仕事です。",
+      note: "それは、いつものエディタの仕事です。Waviは、その隣に。",
     },
     faq: {
       title: "よくある質問。",
@@ -147,7 +148,7 @@ export const copy: Record<Locale, Copy> = {
     closing: "次に、ログを落とした時に。",
     footerNote: "Waviは、ワビとも、ウェイビーとも。",
     darkMode: "ダークモード",
-    ogImageAlt: "Waviのアイコンと、Waviの文字",
+    ogImageAlt: "「エディタを立ち上げるほどでもない時に。」の文字と、JSONを開いたWaviのウィンドウ",
     ogLocale: "ja_JP",
     otherLanguage: "English",
   },
@@ -189,7 +190,7 @@ export const copy: Record<Locale, Copy> = {
         text: ["Type, size, lines and encoding.", "Know if it fits before pasting."],
         status: ["LOG", "240 KB", "3120 lines", "UTF-8"],
       },
-      fullWidthSpace: { title: "Full-width spaces show up.", text: ["Unseen, they break config files.", "Wavi marks each one with a □."] },
+      local: { title: "Double-click a log, get Wavi.", text: ["Pick the file types in Settings.", "Your editor keeps the rest."], sample: ["build.log → ", "Wavi", ""] },
       copyAll: { title: "One press copies it all.", text: ["No need to select everything.", "⌘⇧C does the same."] },
       terminal: { title: "Opens from the terminal, too.", text: ["No going back to Finder.", "Get wv from “?” in the app."] },
       vim: { title: "Edit with Vim keys.", text: ["Your fingers already know how.", "Turn them on once in Settings."] },
@@ -206,7 +207,7 @@ export const copy: Record<Locale, Copy> = {
     notDoing: {
       title: "What Wavi doesn’t do.",
       items: ["Extensions", "Project management", "Line numbers", "AI completion", "Previews", "Git integration", "Syntax highlighting"],
-      note: "That’s your usual editor’s job.",
+      note: "That’s your usual editor’s job. Wavi sits beside it.",
     },
     faq: {
       title: "Questions.",
@@ -220,7 +221,7 @@ export const copy: Record<Locale, Copy> = {
     closing: "For the next log you download.",
     footerNote: "Say Wavi as “wabi” or “wavy”.",
     darkMode: "Dark mode",
-    ogImageAlt: "The Wavi icon and the word Wavi",
+    ogImageAlt: "The words “For when an editor is too much.” beside a Wavi window with a JSON file open",
     ogLocale: "en_US",
     otherLanguage: "日本語",
   },
