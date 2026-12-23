@@ -1,5 +1,3 @@
-import { firstLaunchGuide } from "./site";
-
 /** Every word on the site, in each language. Components take one `Copy` and never hold text of their own. */
 export const locales = ["ja", "en"] as const;
 export type Locale = (typeof locales)[number];
@@ -49,7 +47,7 @@ export type Copy = {
   };
   steps: { title: string; wavi: string[]; otherName: string; other: string[]; again: string; stop: string; note: string };
   notDoing: { title: string; items: string[]; note: string };
-  faq: { title: string; items: { question: string; answer: string; link?: { text: string; href: string } }[] };
+  faq: { title: string; items: { question: string; answer: string }[] };
   closing: string;
   footerNote: string;
   /** The header toggle's accessible name; aria-pressed says whether dark is on. */
@@ -140,12 +138,6 @@ export const copy: Record<Locale, Copy> = {
         { question: "無料ですか?", answer: "無料です。すべての機能を使えます。" },
         { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
         { question: "どのMacで動きますか?", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
-        {
-          question: "最初に開けないときは?",
-          answer:
-            "Appleの開発者署名を付けていないため、最初の一度だけmacOSに止められます。システム設定の「プライバシーとセキュリティ」で「このまま開く」を押すと、次からは普通に開きます。",
-          link: { text: "手順を見る(英語)", href: firstLaunchGuide },
-        },
         { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
     },
@@ -218,12 +210,6 @@ export const copy: Record<Locale, Copy> = {
         { question: "Is it free?", answer: "Yes. Every feature is free to use." },
         { question: "Is what I open sent anywhere?", answer: "No. Wavi has no networking in it at all." },
         { question: "Which Macs does it run on?", answer: "macOS 26 or later. There is no Windows or Linux version." },
-        {
-          question: "What if it won’t open the first time?",
-          answer:
-            "Wavi isn’t signed with an Apple Developer ID, so macOS blocks it once. Click “Open Anyway” in System Settings → Privacy & Security, and from then on it opens normally.",
-          link: { text: "See the steps", href: firstLaunchGuide },
-        },
         { question: "How do you say it?", answer: "“Wabi” or “wavy”. The name sways, so either is fine." },
       ],
     },

@@ -1090,38 +1090,6 @@ button.copy-ink:disabled {
   }
 }
 
-/* A link whose arrow moves from before the text to after it: the whole link shifts left by one arrow and its gap. */
-.detail-link {
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 16px;
-  line-height: 40px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: translate 150ms ease-in-out;
-}
-
-.detail-link svg {
-  transition: scale 150ms ease-in-out;
-}
-
-.detail-link svg:last-child,
-.detail-link:hover svg:first-child {
-  scale: 0;
-}
-
-.detail-link:hover {
-  color: var(--ink);
-  translate: -24px;
-}
-
-.detail-link:hover svg:last-child {
-  scale: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   ::details-content {
