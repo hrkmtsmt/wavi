@@ -11,10 +11,6 @@ A light text viewer and editor for macOS — for when opening an editor is too m
 1. Download `Wavi.zip` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
 2. Double-click it to unzip, then move `Wavi.app` to `Applications`.
 
-### Opening it the first time
-
-Wavi is signed with an Apple Developer ID and notarized by Apple. The first time, macOS only asks whether to open an app downloaded from the internet; click **Open**.
-
 Each release also lists `Wavi.zip.sha256`; compare it with `shasum -a 256 Wavi.zip` to check the download.
 
 ## Build
