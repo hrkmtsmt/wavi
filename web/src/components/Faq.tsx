@@ -35,10 +35,10 @@ if (import.meta.vitest) {
       expect([...container.querySelectorAll(".accordion-content")].every((answer) => answer.textContent)).toBe(true);
     });
 
-    it("links to the first-launch steps in the app's README", () => {
+    it("links to the install steps in the app's README", () => {
       render(<Faq copy={copy.en} />);
-      expect(screen.getByRole("link", { name: "See the steps" }).getAttribute("href")).toBe(
-        "https://github.com/hrkmtsmt/wavi/blob/main/app/README.md#opening-it-the-first-time",
+      expect(screen.getByRole("link", { name: "See how to install" }).getAttribute("href")).toBe(
+        "https://github.com/hrkmtsmt/wavi/blob/main/app/README.md#install",
       );
     });
   });

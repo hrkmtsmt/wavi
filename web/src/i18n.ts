@@ -1,4 +1,4 @@
-import { firstLaunchGuide } from "./site";
+import { installGuide } from "./site";
 
 /** Every word on the site, in each language. Components take one `Copy` and never hold text of their own. */
 export const locales = ["ja", "en"] as const;
@@ -141,10 +141,10 @@ export const copy: Record<Locale, Copy> = {
         { question: "開いた中身は、どこかに送られますか?", answer: "送りません。Waviに通信する機能はありません。" },
         { question: "どのMacで動きますか?", answer: "macOS 26以降で動きます。Windows版とLinux版はありません。" },
         {
-          question: "最初に開けないときは?",
+          question: "最初に開くとき、何か確認されますか?",
           answer:
-            "Appleの開発者署名を付けていないため、最初の一度だけmacOSに止められます。システム設定の「プライバシーとセキュリティ」で「このまま開く」を押すと、次からは普通に開きます。",
-          link: { text: "手順を見る(英語)", href: firstLaunchGuide },
+            "ダウンロードしたアプリを開いてよいか、macOSが最初の一度だけ確認します。「開く」を押してください。WaviはAppleの公証を受けています。",
+          link: { text: "インストール手順を見る(英語)", href: installGuide },
         },
         { question: "なんて読むの?", answer: "ワビとも、ウェイビーとも。揺れる名前なので、どちらでも。" },
       ],
@@ -219,10 +219,10 @@ export const copy: Record<Locale, Copy> = {
         { question: "Is what I open sent anywhere?", answer: "No. Wavi has no networking in it at all." },
         { question: "Which Macs does it run on?", answer: "macOS 26 or later. There is no Windows or Linux version." },
         {
-          question: "What if it won’t open the first time?",
+          question: "Will macOS ask anything the first time?",
           answer:
-            "Wavi isn’t signed with an Apple Developer ID, so macOS blocks it once. Click “Open Anyway” in System Settings → Privacy & Security, and from then on it opens normally.",
-          link: { text: "See the steps", href: firstLaunchGuide },
+            "Just once, whether to open an app downloaded from the internet. Click “Open”. Wavi is notarized by Apple.",
+          link: { text: "See how to install", href: installGuide },
         },
         { question: "How do you say it?", answer: "“Wabi” or “wavy”. The name sways, so either is fine." },
       ],
