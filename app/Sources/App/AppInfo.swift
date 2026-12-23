@@ -5,6 +5,11 @@ enum AppInfo {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
     }
 
-    /// The project website. Not decided yet (SPEC 7); the link stays inert until set.
-    static let siteURL: URL? = nil
+    /// The project website, in the language the app is shown in: Japanese at the root, English under /en/.
+    static func siteURL(for language: AppLanguage) -> URL {
+        switch language {
+        case .japanese: URL(string: "https://wavi.hrkmtsmt.dev/")!
+        case .english: URL(string: "https://wavi.hrkmtsmt.dev/en/")!
+        }
+    }
 }
