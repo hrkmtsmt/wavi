@@ -11,7 +11,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSMe
     /// The window's default size in the adopted design.
     static let defaultSize = NSSize(width: 900, height: 600)
 
-    init(store: DocumentStore, settings: AppSettings, defaultApps: DefaultApps) {
+    init(store: DocumentStore, settings: AppSettings, defaultApps: DefaultApps, updater: Updater?) {
         self.store = store
         self.settings = settings
 
@@ -35,7 +35,7 @@ final class DocumentWindowController: NSWindowController, NSWindowDelegate, NSMe
         window.delegate = self
 
         var closeTab: (TextDocument) -> Void = { _ in }
-        let root = DocumentWindowView(store: store, settings: settings, defaultApps: defaultApps) { document in
+        let root = DocumentWindowView(store: store, settings: settings, defaultApps: defaultApps, updater: updater) { document in
             closeTab(document)
         }
         let hosting = DropHostingView(rootView: root)

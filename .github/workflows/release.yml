@@ -2,6 +2,8 @@ name: Release
 
 # On every push to main, scripts/next-version.sh reads the Conventional Commits that changed app/ since the last vX.Y.Z tag and picks one bump for all of them; website and tooling commits never version the app. Pull requests are rebase-merged, so each one reaches main in a single push and becomes at most one release. When a bump is due, the app is built, signed with a Developer ID, notarized by Apple, and a release is published under the new tag with Wavi.dmg and Wavi.zip attached.
 #
+# It starts as a prerelease, which nobody is offered: the website's download link and the updater in the app (appcast.xml) both follow the latest release. Promote it once it has been tried; see app/README.md.
+#
 # Pushing a tag by hand (for example v1.0.0) publishes that version instead.
 on:
   push:
@@ -19,6 +21,8 @@ env:
   XCODE_APP: /Applications/Xcode_27.1.app
   APP: app/build/DerivedData/Build/Products/Release/Wavi.app
   TEAM_ID: 2Q6NP36K2W
+  # The public half of the key that signs updates, as printed by Sparkle's generate_keys. The private half is the secret SPARKLE_PRIVATE_KEY.
+  SPARKLE_PUBLIC_KEY: drPpTapsejcfc2L7i4/RFCIxnRlQAMSJAEEOcXhg6Bk=
 
 jobs:
   version:
@@ -50,6 +54,15 @@ jobs:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Check the update key
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$SPARKLE_PUBLIC_KEY" || -z "$SPARKLE_PRIVATE_KEY" ]]; then
+            echo "::error::The key that signs updates is not set up; see app/README.md"
+            exit 1
+          fi
 
       - name: Select Xcode
         run: sudo xcode-select -s "$XCODE_APP"
@@ -103,8 +116,23 @@ jobs:
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             CODE_SIGN_IDENTITY="Developer ID Application" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
+            ENABLE_HARDENED_RUNTIME=YES \
+            SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" \
             OTHER_CODE_SIGN_FLAGS="--timestamp" \
             CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+
+      # Xcode signs the framework but not the helpers inside it, and notarization rejects those as they come. Inside out, ending with the app, as each signature seals what it contains. https://sparkle-project.org/documentation/sandboxing/#code-signing
+      - name: Sign the updater's helpers
+        run: |
+          sign() { codesign -f -s "Developer ID Application" -o runtime --timestamp "$@"; }
+          sparkle="$APP/Contents/Frameworks/Sparkle.framework"
+          sign "$sparkle/Versions/B/XPCServices/Installer.xpc"
+          sign --preserve-metadata=entitlements "$sparkle/Versions/B/XPCServices/Downloader.xpc"
+          sign "$sparkle/Versions/B/Autoupdate"
+          sign "$sparkle/Versions/B/Updater.app"
+          sign "$sparkle"
+          sign "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
 
       - name: Notarize the app
         env:
@@ -125,7 +153,7 @@ jobs:
           app/Installer/make-dmg.sh "$APP" Wavi.dmg
           codesign -s "Developer ID Application" --timestamp -i com.hrkmtsmt.Wavi.dmg Wavi.dmg
 
-          # The zip stays for links to it from before the disk image. ditto keeps the bundle's symlinks, permissions and signature intact.
+          # The updater installs from the zip, and links from before the disk image point to it. ditto keeps the bundle's symlinks, permissions and signature intact.
           ditto -c -k --keepParent "$APP" Wavi.zip
 
       # The disk image is a download of its own, so it needs its own ticket.
@@ -146,11 +174,28 @@ jobs:
             shasum -a 256 "$file" > "$file.sha256"
           done
 
+      # Lists this version for the updater in the app, with the zip's signature.
+      - name: Appcast
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          mkdir "$RUNNER_TEMP/updates"
+          cp Wavi.zip "$RUNNER_TEMP/updates/"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | app/build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast \
+            --ed-key-file - \
+            --download-url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/" \
+            --link "https://github.com/$GITHUB_REPOSITORY/releases" \
+            -o appcast.xml \
+            "$RUNNER_TEMP/updates"
+          # Without a signature the app would refuse the update.
+          grep -q 'sparkle:edSignature=' appcast.xml
+
       # The tag is created here, after the build, so a failed build or notarization leaves no tag behind. A tag made with GITHUB_TOKEN does not start another run.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" Wavi.dmg Wavi.dmg.sha256 Wavi.zip Wavi.zip.sha256 \
+          gh release create "v$VERSION" Wavi.dmg Wavi.dmg.sha256 Wavi.zip Wavi.zip.sha256 appcast.xml \
+            --prerelease \
             --target "$GITHUB_SHA" \
             --generate-notes

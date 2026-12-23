@@ -51,9 +51,35 @@ Pull requests are rebase-merged, and each one becomes at most one release. On ea
 
 `release:` is not a Conventional Commits type. It lets a major version ship without a breaking change.
 
-The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub release with `Wavi.dmg` and `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
+The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub prerelease with `Wavi.dmg`, `Wavi.zip` and `appcast.xml`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
 
 The release notes are generated from pull request titles, which include website changes. After a release, add one or two sentences at the top that say what changed for someone using the app: `gh release edit vX.Y.Z --notes-file notes.md`, with the generated notes kept below.
+
+### Promote a release
+
+A new release is a prerelease, and nobody is offered it yet. Download its `Wavi.dmg`, try it, then make it the latest:
+
+```sh
+gh release edit vX.Y.Z --prerelease=false --latest
+```
+
+From then on the website downloads it, and every installed Wavi with automatic updates on installs it within about a day. There is no taking it back: an update only goes up, so fix a bad release with a newer one.
+
+### Automatic updates
+
+Wavi updates itself with [Sparkle](https://sparkle-project.org/documentation/), which reads `appcast.xml` from the latest release. Only releases carry the public key that turns the updater on, so local builds never update themselves.
+
+Set the key up once, with the tools Xcode downloads along with the package. `generate_keys` keeps the private key in the login keychain and prints the public one, which goes into `SPARKLE_PUBLIC_KEY` in `.github/workflows/release.yml`:
+
+```sh
+bin=build/DerivedData/SourcePackages/artifacts/sparkle/Sparkle/bin    # after a build with -derivedDataPath build/DerivedData
+$bin/generate_keys
+$bin/generate_keys -x sparkle-private-key && gh secret set SPARKLE_PRIVATE_KEY < sparkle-private-key; rm sparkle-private-key
+```
+
+Keep a backup of the private key somewhere safe, such as a password manager.
+
+### Secrets
 
 Signing and notarization need these repository secrets. Without them the release fails before anything is published.
 
@@ -64,6 +90,7 @@ Signing and notarization need these repository secrets. Without them the release
 | `APPLE_API_KEY_P8` | The App Store Connect API team key (`.p8`), as is |
 | `APPLE_API_KEY_ID` | Its key ID |
 | `APPLE_API_ISSUER_ID` | Its issuer ID |
+| `SPARKLE_PRIVATE_KEY` | The private key that signs updates, exported by `generate_keys -x` |
 
 Local builds stay ad-hoc signed and need none of this.
 
@@ -94,8 +121,12 @@ wv ./file.txt
 | `Sources/Features` | TabBar, StatusBar, HelpPanel, SettingsPanel, DropOverlay, Editor |
 | `Sources/Window` | DocumentWindow, the only window |
 | `Sources/Model` | Documents, encoding detection, settings, UI strings |
-| `Sources/Services` | `wv` installation and default-app settings |
+| `Sources/Services` | `wv` installation, default-app settings and automatic updates |
 
 ## Fonts
 
 JetBrains Mono and Gen Jyuu Gothic Monospace are bundled under the SIL Open Font License 1.1. The license texts ship in `Sources/Resources/Licenses`.
+
+## Libraries
+
+Sparkle is bundled under the MIT License. Its license text ships in the same folder.

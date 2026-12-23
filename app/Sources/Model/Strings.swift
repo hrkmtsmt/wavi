@@ -69,6 +69,10 @@ struct Strings {
     var automatic: String { t("自動", "Auto") }
     var languageTitle: String { t("言語", "Language") }
 
+    var updates: String { t("アップデート", "Updates") }
+    var updatesAutomatic: String { t("自動で入れる", "Install automatically") }
+    var updatesManual: String { t("自分で確認する", "Check by hand") }
+
     // Alerts
     func notText(_ name: String) -> String {
         t("「\(name)」はテキストファイルではないため、開けません。", "“\(name)” is not a text file, so Wavi can’t open it.")
@@ -95,6 +99,7 @@ struct Strings {
 
     // Menus
     var about: String { t("Wavi について", "About Wavi") }
+    var checkForUpdates: String { t("アップデートを確認…", "Check for Updates…") }
     var hide: String { t("Wavi を隠す", "Hide Wavi") }
     var hideOthers: String { t("ほかを隠す", "Hide Others") }
     var showAll: String { t("すべてを表示", "Show All") }

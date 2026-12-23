@@ -2,9 +2,9 @@ import AppKit
 
 /// The menu bar. Actions travel the responder chain to the text view and the DocumentWindowController.
 enum MainMenu {
-    static func make(strings: Strings) -> NSMenu {
+    static func make(strings: Strings, updater: Updater?) -> NSMenu {
         let main = NSMenu()
-        main.addItem(submenu(appMenu(strings)))
+        main.addItem(submenu(appMenu(strings, updater)))
         main.addItem(submenu(fileMenu(strings)))
         main.addItem(submenu(editMenu(strings)))
         let window = windowMenu(strings)
@@ -27,9 +27,14 @@ enum MainMenu {
         return item
     }
 
-    private static func appMenu(_ s: Strings) -> NSMenu {
+    private static func appMenu(_ s: Strings, _ updater: Updater?) -> NSMenu {
         let menu = NSMenu(title: "Wavi")
         menu.addItem(item(s.about, #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
+        if let updater {
+            let check = item(s.checkForUpdates, Updater.checkAction)
+            check.target = updater.menuTarget
+            menu.addItem(check)
+        }
         menu.addItem(.separator())
         menu.addItem(item(s.settings + "…", #selector(DocumentWindowController.toggleSettingsPanel(_:)), ","))
         menu.addItem(.separator())
