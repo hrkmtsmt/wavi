@@ -8,10 +8,10 @@ A light text viewer and editor for macOS — for when opening an editor is too m
 
 ## Install
 
-1. Download `Wavi.zip` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
-2. Double-click it to unzip, then move `Wavi.app` to `Applications`.
+1. Download `Wavi.dmg` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
+2. Double-click it, then drag Wavi onto the Applications folder in the window that appears.
 
-Each release also lists `Wavi.zip.sha256`; compare it with `shasum -a 256 Wavi.zip` to check the download.
+Each release also lists `Wavi.dmg.sha256`; compare it with `shasum -a 256 Wavi.dmg` to check the download.
 
 ## Build
 
