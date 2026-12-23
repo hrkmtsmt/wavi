@@ -80,9 +80,11 @@ jobs:
           rm "$certificate"
           security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
 
-          # Without Apple's intermediate certificate the identity doesn't count as valid.
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/DeveloperIDG2CA.cer" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
-          security add-certificates -k "$keychain" "$RUNNER_TEMP/DeveloperIDG2CA.cer"
+          # Without Apple's intermediate certificate the identity doesn't count as valid. The .p12 may already contain it, and adding it twice is an error.
+          if ! security find-certificate -c "Developer ID Certification Authority" "$keychain" > /dev/null 2>&1; then
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/DeveloperIDG2CA.cer" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+            security add-certificates -k "$keychain" "$RUNNER_TEMP/DeveloperIDG2CA.cer"
+          fi
 
           security list-keychains -d user -s "$keychain" login.keychain-db
           security find-identity -v -p codesigning "$keychain" | grep "Developer ID Application"
