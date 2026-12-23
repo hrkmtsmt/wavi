@@ -37,11 +37,7 @@ struct HelpPanel: View {
             }
         } footer: {
             Text("Wavi \(AppInfo.version)")
-            if let site = AppInfo.siteURL {
-                Link(strings.site, destination: site).foregroundStyle(Palette.inkSubtle).clickable()
-            } else {
-                Text(strings.site)
-            }
+            Link(strings.site, destination: AppInfo.siteURL(for: strings.language)).foregroundStyle(Palette.inkSubtle).clickable()
         }
         .onAppear { isCommandInstalled = CommandLineTool.isInstalled }
     }
