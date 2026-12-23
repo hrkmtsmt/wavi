@@ -35,6 +35,11 @@ const image = new URL("og.png", url).href;
         window.gtag = gtag;
         gtag("js", new Date());
         gtag("config", id);
+        // GA4's automatic file_download doesn't know .dmg (https://support.google.com/analytics/answer/9216061), and its name is reserved, so the download buttons send an event of their own.
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest("a.download");
+          if (link) gtag("event", "download", { link_id: link.id, link_url: link.href });
+        });
       }
     </script>
     <meta name="color-scheme" content="light dark" />

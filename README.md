@@ -13,7 +13,7 @@ A light, open-source text viewer and editor for macOS. Open a log or a JSON file
 [![App CI](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml/badge.svg)](https://github.com/hrkmtsmt/wavi/actions/workflows/app.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-[**Download**](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.zip) · [Website](https://wavi.hrkmtsmt.dev/en/) · [日本語](https://wavi.hrkmtsmt.dev)
+[**Download**](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.dmg) · [Website](https://wavi.hrkmtsmt.dev/en/) · [日本語](https://wavi.hrkmtsmt.dev)
 
 <img src=".github/screenshot.png" alt="Wavi showing a JSON file, with its size and line count in the status bar" width="800">
 
@@ -46,12 +46,12 @@ You downloaded a JSON payload, or someone pasted a stack trace in chat. You want
 
 Wavi needs macOS 26 or later on a Mac with Apple silicon.
 
-1. Download [`Wavi.zip`](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.zip) from the latest release.
-2. Unzip it and move `Wavi.app` to `Applications`.
+1. Download [`Wavi.dmg`](https://github.com/hrkmtsmt/wavi/releases/latest/download/Wavi.dmg) from the latest release.
+2. Open it and drag Wavi onto the Applications folder in the window that appears.
 
 Wavi is signed with an Apple Developer ID and notarized by Apple.
 
-Each release also lists `Wavi.zip.sha256` to check the download.
+Each release also lists `Wavi.dmg.sha256` to check the download.
 
 > [!IMPORTANT]
 > Wavi is free. The only official downloads are the [releases in this repository](https://github.com/hrkmtsmt/wavi/releases), linked from [wavi.hrkmtsmt.dev](https://wavi.hrkmtsmt.dev/en/). A copy sold or offered anywhere else, including app stores, is not made by the Wavi author.
