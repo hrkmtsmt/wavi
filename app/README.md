@@ -13,20 +13,7 @@ A light text viewer and editor for macOS — for when opening an editor is too m
 
 ### Opening it the first time
 
-Wavi is not signed with an Apple Developer ID, so macOS blocks it the first time and says it can't check the app for malicious software. Allow it once:
-
-1. Double-click `Wavi.app`. When macOS says it can't be opened, click **Done**.
-2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
-3. Next to the message about Wavi, click **Open Anyway**. The button is there for about an hour after step 1.
-4. Enter your login password, then click **Open Anyway** again.
-
-From then on Wavi opens normally. Right-click → Open no longer works for this since macOS 15.
-
-If you prefer Terminal, removing the download mark does the same:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Wavi.app
-```
+Wavi is signed with an Apple Developer ID and notarized by Apple. The first time, macOS only asks whether to open an app downloaded from the internet; click **Open**.
 
 Each release also lists `Wavi.zip.sha256`; compare it with `shasum -a 256 Wavi.zip` to check the download.
 
@@ -68,7 +55,19 @@ Pull requests are rebase-merged, and each one becomes at most one release. On ea
 
 `release:` is not a Conventional Commits type. It lets a major version ship without a breaking change.
 
-The workflow then builds the app and publishes a GitHub release with `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
+The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub release with `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
+
+Signing and notarization need these repository secrets. Without them the release fails before anything is published.
+
+| Secret | Contents |
+| --- | --- |
+| `APPLE_CERTIFICATE_P12_BASE64` | The Developer ID Application certificate and its private key, exported as `.p12`, in Base64 |
+| `APPLE_CERTIFICATE_PASSWORD` | The password of the `.p12` |
+| `APPLE_API_KEY_P8` | The App Store Connect API team key (`.p8`), as is |
+| `APPLE_API_KEY_ID` | Its key ID |
+| `APPLE_API_ISSUER_ID` | Its issuer ID |
+
+Local builds stay ad-hoc signed and need none of this.
 
 ## The `wv` command
 

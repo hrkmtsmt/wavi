@@ -44,11 +44,7 @@ You downloaded a JSON payload, or someone pasted a stack trace in chat. You want
 1. Download `Wavi.zip` from the [latest release](https://github.com/hrkmtsmt/wavi/releases/latest).
 2. Unzip it and move `Wavi.app` to `Applications`.
 
-Wavi is not signed with an Apple Developer ID, so macOS blocks it the first time. [app/README.md](app/README.md#opening-it-the-first-time) explains how to allow it once, or run:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Wavi.app
-```
+Wavi is signed with an Apple Developer ID and notarized by Apple. The first time, macOS only asks whether to open an app downloaded from the internet; click **Open**.
 
 Each release also lists `Wavi.zip.sha256` to check the download.
 
