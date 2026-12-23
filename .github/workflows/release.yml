@@ -1,6 +1,6 @@
 name: Release
 
-# On every push to main, scripts/next-version.sh reads the Conventional Commits that changed app/ since the last vX.Y.Z tag and picks one bump for all of them; website and tooling commits never version the app. Pull requests are rebase-merged, so each one reaches main in a single push and becomes at most one release. When a bump is due, the app is built, signed with a Developer ID, notarized by Apple, and a release is published under the new tag with Wavi.zip attached.
+# On every push to main, scripts/next-version.sh reads the Conventional Commits that changed app/ since the last vX.Y.Z tag and picks one bump for all of them; website and tooling commits never version the app. Pull requests are rebase-merged, so each one reaches main in a single push and becomes at most one release. When a bump is due, the app is built, signed with a Developer ID, notarized by Apple, and a release is published under the new tag with Wavi.dmg and Wavi.zip attached.
 #
 # Pushing a tag by hand (for example v1.0.0) publishes that version instead.
 on:
@@ -45,7 +45,7 @@ jobs:
     needs: version
     if: needs.version.outputs.version != ''
     runs-on: xcode-27
-    timeout-minutes: 60 # notarization alone may take up to 30
+    timeout-minutes: 90 # each of the two notarizations may take up to 30
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -106,42 +106,51 @@ jobs:
             OTHER_CODE_SIGN_FLAGS="--timestamp" \
             CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
 
-      - name: Notarize
+      - name: Notarize the app
         env:
           API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
           API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
         run: |
-          key="$RUNNER_TEMP/api-key.p8"
-          trap 'rm -f "$key"' EXIT
-          printf '%s\n' "$API_KEY_P8" > "$key"
-          credentials=(--key "$key" --key-id "$API_KEY_ID" --issuer "$API_ISSUER_ID")
-
           ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/submission.zip"
-          # Judge by the reported status, not only by the exit code.
-          xcrun notarytool submit "$RUNNER_TEMP/submission.zip" "${credentials[@]}" --wait --timeout 30m --output-format json > "$RUNNER_TEMP/notarization.json" || true
-          cat "$RUNNER_TEMP/notarization.json"
-          if [[ "$(jq -r .status "$RUNNER_TEMP/notarization.json")" != Accepted ]]; then
-            xcrun notarytool log "$(jq -r .id "$RUNNER_TEMP/notarization.json")" "${credentials[@]}" || true
-            echo "::error::Apple did not accept the app for notarization"
-            exit 1
-          fi
+          scripts/notarize.sh "$RUNNER_TEMP/submission.zip"
 
-          # The ticket goes on the app, since a zip can't carry one; it lets the app open offline too.
+          # The ticket goes on the app, since a zip can't carry one; it lets the app open offline too, also once it is copied out of the disk image.
           xcrun stapler staple "$APP"
           spctl -vvv --assess --type exec "$APP"
 
       - name: Package
         run: |
-          # ditto keeps the bundle's symlinks, permissions and signature intact.
+          brew install uv
+          app/Installer/make-dmg.sh "$APP" Wavi.dmg
+          codesign -s "Developer ID Application" --timestamp -i com.hrkmtsmt.Wavi.dmg Wavi.dmg
+
+          # The zip stays for links to it from before the disk image. ditto keeps the bundle's symlinks, permissions and signature intact.
           ditto -c -k --keepParent "$APP" Wavi.zip
-          shasum -a 256 Wavi.zip > Wavi.zip.sha256
+
+      # The disk image is a download of its own, so it needs its own ticket.
+      - name: Notarize the disk image
+        env:
+          API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          scripts/notarize.sh Wavi.dmg
+          xcrun stapler staple Wavi.dmg
+          spctl -vvv --assess --type open --context context:primary-signature Wavi.dmg
+
+      # After stapling, which changes the disk image.
+      - name: Checksums
+        run: |
+          for file in Wavi.dmg Wavi.zip; do
+            shasum -a 256 "$file" > "$file.sha256"
+          done
 
       # The tag is created here, after the build, so a failed build or notarization leaves no tag behind. A tag made with GITHUB_TOKEN does not start another run.
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" Wavi.zip Wavi.zip.sha256 \
+          gh release create "v$VERSION" Wavi.dmg Wavi.dmg.sha256 Wavi.zip Wavi.zip.sha256 \
             --target "$GITHUB_SHA" \
             --generate-notes

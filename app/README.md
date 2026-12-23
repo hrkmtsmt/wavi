@@ -51,7 +51,7 @@ Pull requests are rebase-merged, and each one becomes at most one release. On ea
 
 `release:` is not a Conventional Commits type. It lets a major version ship without a breaking change.
 
-The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub release with `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
+The workflow then builds the app, signs it with a Developer ID, has Apple notarize it, and publishes a GitHub release with `Wavi.dmg` and `Wavi.zip`, tagging the commit. Commits that only change the website or repo tooling never version the app. `scripts/next-version.sh` (at the repo root) prints the version it would pick; `scripts/test-next-version.sh` checks these rules. Pushing a `vX.Y.Z` tag by hand also publishes that version.
 
 The release notes are generated from pull request titles, which include website changes. After a release, add one or two sentences at the top that say what changed for someone using the app: `gh release edit vX.Y.Z --notes-file notes.md`, with the generated notes kept below.
 
@@ -66,6 +66,16 @@ Signing and notarization need these repository secrets. Without them the release
 | `APPLE_API_ISSUER_ID` | Its issuer ID |
 
 Local builds stay ad-hoc signed and need none of this.
+
+### The disk image
+
+`Installer/` makes `Wavi.dmg`, whose window asks to drag Wavi to Applications. `settings.py` places the icons and `background.swift` draws the arrow between them. To see a change, build the app in Release and run (needs `brew install uv`):
+
+```sh
+./Installer/make-dmg.sh path/to/Wavi.app build/Wavi.dmg && open build/Wavi.dmg
+```
+
+After changing `Installer/requirements.in`, run `uv pip compile Installer/requirements.in --python-version 3.11 --generate-hashes --no-header -o Installer/requirements.txt`.
 
 ## The `wv` command
 
