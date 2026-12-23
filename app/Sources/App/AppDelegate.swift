@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let settings = AppSettings()
     private let store = DocumentStore()
     private let defaultApps = DefaultApps()
+    private let updater = Updater()
     private var windowController: DocumentWindowController?
 
     static func main() {
@@ -19,12 +20,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         settings.applyAppearance()
         rebuildMenuOnLanguageChange()
-        windowController = DocumentWindowController(store: store, settings: settings, defaultApps: defaultApps)
+        windowController = DocumentWindowController(store: store, settings: settings, defaultApps: defaultApps, updater: updater)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         windowController?.showWindow(nil)
         NSApp.activate()
+        updater?.start()
         #if DEBUG
             DebugLaunch.apply(store: store)
         #endif
@@ -57,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func rebuildMenuOnLanguageChange() {
         withObservationTracking {
-            NSApp.mainMenu = MainMenu.make(strings: settings.strings)
+            NSApp.mainMenu = MainMenu.make(strings: settings.strings, updater: updater)
         } onChange: { [weak self] in
             Task { @MainActor in self?.rebuildMenuOnLanguageChange() }
         }

@@ -6,6 +6,7 @@ struct DocumentWindowView: View {
     let store: DocumentStore
     let settings: AppSettings
     let defaultApps: DefaultApps
+    let updater: Updater?
     let onCloseTab: (TextDocument) -> Void
 
     /// Header: 16 top + 40 tab bar. Footer: 40 status bar + 24 bottom. Body keeps 32 from both.
@@ -62,7 +63,7 @@ struct DocumentWindowView: View {
                 Group {
                     switch panel {
                     case .help: HelpPanel(strings: strings) { store.closePanel() }
-                    case .settings: SettingsPanel(settings: settings, defaultApps: defaultApps) { store.closePanel() }
+                    case .settings: SettingsPanel(settings: settings, defaultApps: defaultApps, updater: updater) { store.closePanel() }
                     }
                 }
                 .frame(maxHeight: .infinity, alignment: .top)

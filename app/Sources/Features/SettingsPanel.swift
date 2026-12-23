@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// SettingsPanel = Panel (Chips / Switch / PillGroup x2).
+/// SettingsPanel = Panel (Chips / Switch / PillGroup x2 / Switch).
 struct SettingsPanel: View {
     @Bindable var settings: AppSettings
     let defaultApps: DefaultApps
+    let updater: Updater?
     let onClose: () -> Void
     @State private var failed = false
 
@@ -46,6 +47,14 @@ struct SettingsPanel: View {
                     PillGroupItem(title: "English", isSelected: settings.language == .english) {
                         settings.language = .english
                     }
+                }
+            }
+            if let updater {
+                PanelSection(title: strings.updates) {
+                    Switch(
+                        isOn: Bindable(updater).updatesAutomatically,
+                        label: updater.updatesAutomatically ? strings.updatesAutomatic : strings.updatesManual
+                    )
                 }
             }
         }

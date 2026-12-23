@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     macOS: "26.0"
   createIntermediateGroups: true
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.1
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -31,6 +35,8 @@ targets:
         buildPhase: resources
       - path: Sources/Resources/wv
         buildPhase: resources
+    dependencies:
+      - package: Sparkle
     postBuildScripts:
       - name: Make wv executable
         basedOnDependencyAnalysis: false
@@ -42,7 +48,10 @@ targets:
         PRODUCT_NAME: Wavi
         INFOPLIST_FILE: Sources/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ENABLE_HARDENED_RUNTIME: YES
+        # The hardened runtime refuses to load Sparkle.framework into an ad-hoc signed app, so only releases, signed with a Developer ID, turn it on.
+        ENABLE_HARDENED_RUNTIME: NO
+        # The key that update signatures are checked against. Only releases set it, and without it the app has no updater, so that a local build or a fork never replaces itself with Wavi's release.
+        SPARKLE_PUBLIC_KEY: ""
         # `wv` is installed into /usr/local/bin and default apps are changed system-wide, so the app ships outside the App Store sandbox.
         ENABLE_APP_SANDBOX: NO
         COMBINE_HIDPI_IMAGES: YES

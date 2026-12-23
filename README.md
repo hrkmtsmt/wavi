@@ -51,6 +51,8 @@ Wavi needs macOS 26 or later on a Mac with Apple silicon.
 
 Wavi is signed with an Apple Developer ID and notarized by Apple.
 
+It checks GitHub for a new version once a day and installs it when you quit. That is the only time it goes online, and you can turn it off in Settings.
+
 Each release also lists `Wavi.dmg.sha256` to check the download.
 
 > [!IMPORTANT]
@@ -83,6 +85,7 @@ wv                           # bring Wavi to the front
 - The code and everything else in this repository: [MIT](LICENSE).
 - The Wavi icon and logo (`app/Sources/AppIcon.icon/` and `web/src/assets/logo.svg`): [CC BY 4.0](LICENSE-ASSETS). Use them freely with credit.
 - The bundled fonts, JetBrains Mono and Gen Jyuu Gothic: the SIL Open Font License, in [app/Sources/Resources/Licenses/](app/Sources/Resources/Licenses/).
+- [Sparkle](https://sparkle-project.org), which updates the app: the MIT License, in the same folder.
 
 ### The name
 
